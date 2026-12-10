@@ -1,0 +1,6 @@
+name = "lean-tr-law"
+version = "0.1.0"
+defaultTargets = ["TrLaw"]
+
+[[lean_lib]]
+name = "TrLaw"

@@ -1,0 +1,33 @@
+name: Lean 4 & Python CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan & Lean v4.21.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.21.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build TrLaw (0 sorry)
+        run: lake build
+
+      - name: Verify #print axioms
+        run: lake env lean TrLaw/Verify.lean
+
+      - name: Set up Python & Run Audit + Tests
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install pytest
+          python tools/lean_audit.py
+          python -m pytest tests -v

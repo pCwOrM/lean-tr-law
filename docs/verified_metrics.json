@@ -1,0 +1,33 @@
+{
+  "repo": "pCwOrM/lean-tr-law",
+  "toolchain": "leanprover/lean4:v4.21.0",
+  "files_checked": 21,
+  "total_theorems": 116,
+  "sorry_count": 0,
+  "violations": [],
+  "verified_axiom_checks": 16,
+  "per_file_theorems": {
+    "TrLaw/Acts/Anayasa1982.lean": 7,
+    "TrLaw/Acts/KVKK6698.lean": 9,
+    "TrLaw/Acts/TCK5237.lean": 6,
+    "TrLaw/Logic/Amend.lean": 5,
+    "TrLaw/Logic/AYM.lean": 4,
+    "TrLaw/Logic/Comply.lean": 11,
+    "TrLaw/Logic/DeonticTR.lean": 3,
+    "TrLaw/Logic/Grid.lean": 10,
+    "TrLaw/Logic/Hierarchy.lean": 6,
+    "TrLaw/Logic/Law.lean": 6,
+    "TrLaw/Logic/Measure.lean": 9,
+    "TrLaw/Logic/Norm.lean": 2,
+    "TrLaw/Logic/Reading.lean": 5,
+    "TrLaw/Logic/Refine.lean": 5,
+    "TrLaw/Logic/Resolution.lean": 11,
+    "TrLaw/Logic/Search.lean": 5,
+    "TrLaw/Logic/Sound.lean": 3,
+    "TrLaw/Logic/Time.lean": 3,
+    "TrLaw/Logic/Unify.lean": 0,
+    "TrLaw/Struct/Basic.lean": 6,
+    "TrLaw/Verify.lean": 0
+  },
+  "corpus_sha256": "a4162da48207692f489925c3d2a30d545776b1b5760b64836c8560f2c5374d3c"
+}

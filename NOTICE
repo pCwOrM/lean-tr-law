@@ -1,0 +1,48 @@
+lean-tr-law
+Copyright 2026 ITouch Systems (Cukurova University Technopark)
+
+Developed by ITouch Systems (Cukurova University Technopark)
+Contact: ask@answerr.me
+
+Project Team:
+1. Volkan Dagli
+2. Dr. Zerrin Dagli
+3. Daghan Dagli
+4. Bekirhan Dagli
+5. Semih Salar
+6. Av. Murat Emre Ozkaya
+7. Capt. Emrah Yurtseven
+
+Licensing Architecture (3-Layer Open-Core):
+- Open Core & Pilot Legislation (this repository): Apache License, Version 2.0.
+- Enterprise Runtime, Live Official Gazette / AYM API & Sector Compliance Packs
+  (WERR Constant-Storage routing, full Gunes Dili BSL 1.1 engine, Werracle
+  enterprise compliance): ITouch Systems Commercial / BSL 1.1.
+- Dual Data Channels:
+  - Channel A: Direct public statutory texts (resmigazete.gov.tr, mevzuat.gov.tr)
+    under Law No. 5846 (FSEK) Art. 31, plus boun-tabilab/TabiBERT (Apache-2.0).
+  - Channel B: Direct Hugging Face dataset connectors for morfagen
+    (ResmiGazete_Jsonl, Morfagen_TBMM_Tutanak) and boun-tabilab
+    (turkish_parliamentary_data, PosUD-BOUN, PosUD-IMST, MultiNLI-TR).
+
+Third-Party & Upstream Attributions:
+1. Universal Abstract Legal Logic Kernel
+   Modules: TrLaw/Logic/{Law,Norm,Sound,Comply,Resolution,Unify,Time,Amend,
+            Reading,Refine,Search,Measure,Grid}.lean
+   Adapted from lexifina/lean-us-law (https://github.com/lexifina/lean-us-law),
+   dedicated to the public domain under CC0-1.0.
+   Original Turkish Civil-Law extensions (Hierarchy.lean, AYM.lean, DeonticTR.lean)
+   and statutory graph modules (TrLaw/Struct/*, TrLaw/Acts/*) are copyright 2026
+   ITouch Systems (Cukurova University Technopark).
+
+2. Statutory Rational Arithmetic & Verbatim Quote Verification Patterns
+   Exact rational (num/den) representation and verbatim statutory quote checks
+   draw design inspiration from richardsondx/lean-canadian-law
+   (https://github.com/richardsondx/lean-canadian-law), licensed under MIT.
+
+3. Turkish Legal & Linguistic Datasets
+   Connector support is provided for:
+   - morfagen (https://huggingface.co/morfagen): ResmiGazete_Jsonl,
+     Morfagen_TBMM_Tutanak
+   - boun-tabilab (https://huggingface.co/boun-tabilab): TabiBERT,
+     turkish_parliamentary_data (GNACT), PosUD-BOUN, PosUD-IMST, MultiNLI-TR

@@ -1,0 +1,80 @@
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from tools.gunes_tr_law_parser import (
+    detect_deontic,
+    detect_overrides,
+    detect_status,
+    emit_lean_madde,
+    extract_cross_refs,
+    parse_statutory_text,
+)
+from tools.data_connectors import BounTabilabConnector, MorfagenConnector, OfficialMevzuatConnector
+from tools.lean_audit import audit_lean_files
+
+
+def test_parse_kvkk_m18_cross_refs_and_overrides():
+    text = (
+        "MADDE 18 – (1) Diğer kanunlarda yer alan hükümler saklı kalmak kaydıyla, "
+        "10 uncu maddesinde öngörülen aydınlatma yükümlülüğünü ve "
+        "9 uncu maddenin beşinci fıkrasında öngörülen bildirim yükümlülüğünü "
+        "yerine getirmeyenler hakkında idari para cezası uygulanır."
+    )
+    clauses = parse_statutory_text(text, kanun_no="6698")
+    assert len(clauses) == 1
+    c = clauses[0]
+    assert c.madde_id == "18"
+    assert c.durum == "yururlukte"
+    assert c.deontic == "must"
+    assert "sakliKalmakKaydiyla" in c.overrides
+    targets = [(r.madde_no, r.to_yol()) for r in c.cross_refs]
+    assert ("10", "1") in targets
+    assert ("9", "5") in targets
+    lean_code = emit_lean_madde(c)
+    assert "TrLaw.Struct.Madde" in lean_code
+    assert 'kanunNo := "6698"' in lean_code
+
+
+def test_parse_mulga_and_aym_status():
+    assert detect_status("MADDE 5 – (Mülga: 12/3/2024-7499/34 md.)") == "mulga"
+    assert detect_status("Bu fıkra Anayasa Mahkemesinin 2025/14 sayılı kararıyla iptal edilmiştir.") == "aymIptal"
+    assert detect_deontic("Kişisel veriler açık rıza olmaksızın yurt dışına aktarılamaz.") == "mustNot"
+    assert detect_deontic("Bu hüküm hakkında zamanaşımı uygulanmaz.") == "mayNot"
+    assert "bakilmaksizin" in detect_overrides("Diğer hükümlere bakılmaksızın işlem yapılır.")
+
+
+def test_morfagen_jsonl_schema_and_filters():
+    sample_line = (
+        '{"id": "20260102-1.htm", "tarih": "2026-01-02", "sayi": "33125", '
+        '"mukerrer": "", "bolum": "YARGI BÖLÜMÜ", "kategori": "ANAYASA MAHKEMESİ KARARI", '
+        '"baslik": "Anayasa Mahkemesinin 2025/101 E. 2026/14 K. Sayılı Kararı", '
+        '"url": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260102-1.htm", '
+        '"markdown": "MADDE 1 – İptal hükmü dokuz ay sonra yürürlüğe girer."}'
+    )
+    rec = MorfagenConnector.parse_jsonl_line(sample_line)
+    assert rec.tarih == "2026-01-02"
+    assert rec.source_channel == "channel_b_morfagen_rg"
+    aym = MorfagenConnector.filter_aym_decisions([rec])
+    assert len(aym) == 1
+    assert MorfagenConnector.filter_kanunlar([rec]) == []
+
+
+def test_channel_a_and_boun_tabilab_catalog():
+    rec = OfficialMevzuatConnector.normalize_raw("6698", "KVKK", "MADDE 1 – Amaç")
+    assert rec.source_channel == "channel_a_fsek31"
+    assert "mevzuat.gov.tr" in rec.url
+    cat = BounTabilabConnector.get_catalog()
+    assert cat["TabiBERT"]["license"] == "apache-2.0"
+    assert "PosUD-BOUN" in cat
+
+
+def test_lean_audit_zero_sorry_zero_violations():
+    res = audit_lean_files()
+    assert res["violations"] == []
+    assert res["sorry_count"] == 0
+    assert res["files_checked"] >= 21
+    assert res["total_theorems"] >= 90
+    assert res["verified_axiom_checks"] == 16
