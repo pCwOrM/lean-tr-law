@@ -101,7 +101,8 @@
   <header>
     <div class="brand">LEAN-<span>TR</span>-LAW</div>
     <div class="nav-actions">
-      <button class="btn primary" id="langBtn" onclick="toggleLang()">EN</button>
+      <a class="btn primary" id="ecoLink" href="ecosystem.html">Teknoloji Külliyatı &amp; Kaynakça</a>
+      <button class="btn" id="langBtn" onclick="toggleLang()">EN</button>
       <a class="btn" href="https://github.com/pCwOrM/lean-tr-law" target="_blank">GitHub Repo</a>
       <a class="btn" href="https://answerr.me" target="_blank">answerr.me</a>
     </div>
@@ -209,19 +210,19 @@
       Açık Çekirdek: <strong>Apache-2.0</strong> · Kurumsal Katman: <strong>ITouch Systems (BSL 1.1 / Ticari)</strong> · Hak Sahibi: <strong>ITouch Systems (Çukurova Üniversitesi Teknokent)</strong> · İletişim: <code>ask@answerr.me</code>
     </p>
     <div class="team-grid">
-      <div class="member"><span>1.</span> Volkan Dağlı</div>
-      <div class="member"><span>2.</span> Dr. Zerrin Dağlı</div>
-      <div class="member"><span>3.</span> Dağhan Dağlı</div>
-      <div class="member"><span>4.</span> Bekirhan Dağlı</div>
-      <div class="member"><span>5.</span> Semih Salar</div>
-      <div class="member"><span>6.</span> Av. Murat Emre Özkaya</div>
-      <div class="member"><span>7.</span> Capt. Emrah Yurtseven</div>
+      <div class="member">Volkan Dağlı</div>
+      <div class="member">Dr. Zerrin Dağlı</div>
+      <div class="member">Dağhan Dağlı</div>
+      <div class="member">Bekirhan Dağlı</div>
+      <div class="member">Semih Salar</div>
+      <div class="member">Av. Murat Emre Özkaya</div>
+      <div class="member">Capt. Emrah Yurtseven</div>
     </div>
   </section>
 
   <footer>
-    <span>ITouch Systems (Çukurova Üniversitesi Teknokent) · Önce edep, sonra ilim, ve açık bilim aşkı</span>
-    <span><a href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" style="color:var(--gold);">NOTICE (Lexifina CC0 · Richardson MIT · morfagen · boun-tabilab)</a></span>
+    <span id="footerSlogan">ITouch Systems (Çukurova Üniversitesi Teknokent) · Hukuk tahmin edilmez, kanıtlanır.</span>
+    <span><a href="ecosystem.html" style="color:var(--teal);margin-right:14px;">Teknoloji Külliyatı &amp; Yayınlar</a><a href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" style="color:var(--gold);">NOTICE</a></span>
   </footer>
 </div>
 
@@ -326,6 +327,11 @@ function toggleLang() {
     ? "Kaynakça ve Açık Bilim Teşekkürleri" : "References & Open-Science Acknowledgments";
   document.getElementById("hTeam").textContent = tr
     ? "Proje Ekibi, Kurumsal Çatı ve Lisans Mimarisi" : "Project Team, Rights Holder & Licensing Architecture";
+  document.getElementById("ecoLink").textContent = tr
+    ? "Teknoloji Külliyatı & Kaynakça" : "Technology Corpus & References";
+  document.getElementById("footerSlogan").textContent = tr
+    ? "ITouch Systems (Çukurova Üniversitesi Teknokent) · Hukuk tahmin edilmez, kanıtlanır."
+    : "ITouch Systems (Cukurova University Technopark) · Law is not guessed; it is proved.";
 }
 
 fetch("verified_metrics.json").then(r => r.ok ? r.json() : null).then(d => {

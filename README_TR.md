@@ -11,6 +11,7 @@
 `lean-tr-law`, Türk mevzuatını istatistiksel LLM tahminlerine bırakmak yerine doğrudan **Core Lean 4 tip kuramı çekirdeği** (`0 sorry`, `0` özel aksiyom, sıfır Mathlib) tarafından derlenip kanıtlanan biçimsel bir mantık ve O(1) yapı grafı olarak modeller.
 
 > **Etkileşimli Web Portalı:** [https://pcworm.github.io/lean-tr-law/](https://pcworm.github.io/lean-tr-law/)  
+> **Teknoloji Külliyatı ve Kaynakça:** [https://pcworm.github.io/lean-tr-law/ecosystem.html](https://pcworm.github.io/lean-tr-law/ecosystem.html)  
 > **İngilizce Dokümantasyon:** [README.md](README.md)
 
 ---
@@ -59,13 +60,13 @@ Files: 21 | Total: 116 (41 original TR + 75 adapted CC0) | Axiom checks: 16 | Vi
 - **İletişim:** `ask@answerr.me`
 
 **Proje Ekibi:**
-1. Volkan Dağlı
-2. Dr. Zerrin Dağlı
-3. Dağhan Dağlı
-4. Bekirhan Dağlı
-5. Semih Salar
-6. Av. Murat Emre Özkaya
-7. Capt. Emrah Yurtseven
+- Volkan Dağlı
+- Dr. Zerrin Dağlı
+- Dağhan Dağlı
+- Bekirhan Dağlı
+- Semih Salar
+- Av. Murat Emre Özkaya
+- Capt. Emrah Yurtseven
 
 ---
 

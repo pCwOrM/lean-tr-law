@@ -11,6 +11,7 @@
 `lean-tr-law` models Turkish statutory law not as probabilistic text for statistical LLMs, but as a **machine-checked formal type system and O(1) structural reference graph** compiled directly by Core Lean 4 (`0 sorry`, `0` custom axioms, zero Mathlib).
 
 > **Interactive Portal:** [https://pcworm.github.io/lean-tr-law/](https://pcworm.github.io/lean-tr-law/)  
+> **Technology Corpus & References:** [https://pcworm.github.io/lean-tr-law/ecosystem.html](https://pcworm.github.io/lean-tr-law/ecosystem.html)  
 > **Turkish Documentation:** [README_TR.md](README_TR.md)
 
 ---
@@ -58,13 +59,13 @@ Files: 21 | Total: 116 (41 original TR + 75 adapted CC0) | Axiom checks: 16 | Vi
 - **Contact:** `ask@answerr.me`
 
 **Project Team:**
-1. Volkan Dagli
-2. Dr. Zerrin Dagli
-3. Daghan Dagli
-4. Bekirhan Dagli
-5. Semih Salar
-6. Av. Murat Emre Ozkaya
-7. Capt. Emrah Yurtseven
+- Volkan Dagli
+- Dr. Zerrin Dagli
+- Daghan Dagli
+- Bekirhan Dagli
+- Semih Salar
+- Av. Murat Emre Ozkaya
+- Capt. Emrah Yurtseven
 
 ---
 

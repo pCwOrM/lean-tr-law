@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lean-tr-law | Teknoloji Külliyatı, Yayınlar ve Kaynakça</title>
+<style>
+  :root {
+    --bg: #070C17;
+    --panel: #0F172A;
+    --panel-2: #142038;
+    --ink: #F8FAFC;
+    --muted: #94A3B8;
+    --gold: #E5B763;
+    --teal: #5EEAD4;
+    --border: rgba(148, 163, 184, 0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 85% 10%, rgba(200,147,59,0.14), transparent 45%),
+                radial-gradient(circle at 10% 80%, rgba(20,184,166,0.12), transparent 45%),
+                var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 28px 20px 60px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 28px;
+  }
+  .brand { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); }
+  .brand span { color: var(--gold); }
+  .nav-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border); background: var(--panel); color: var(--ink);
+    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.88rem;
+    text-decoration: none; font-weight: 600; transition: 0.15s;
+  }
+  .btn:hover { border-color: var(--gold); color: var(--gold); }
+  .btn.primary { background: rgba(229,183,99,0.16); border-color: var(--gold); color: var(--gold); }
+
+  .hero { margin-bottom: 28px; }
+  .hero h1 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.15; margin-bottom: 10px; }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero p { color: #CBD5E1; max-width: 860px; font-size: 1.02rem; }
+  .slogan-pill {
+    display: inline-block; margin-top: 12px; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid rgba(94,234,212,0.4); background: rgba(20,184,166,0.12);
+    color: var(--teal); font-weight: 700; font-size: 0.88rem;
+  }
+
+  .section { margin-bottom: 28px; }
+  .section-title { font-size: 1.25rem; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+  .section-sub { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .card.teal { border-top: 3px solid var(--teal); }
+  .card.gold { border-top: 3px solid var(--gold); }
+  .card h3 { font-size: 1.02rem; color: var(--ink); }
+  .card p { font-size: 0.88rem; color: #CBD5E1; line-height: 1.45; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag-link {
+    font-size: 0.8rem; font-weight: 700; color: var(--teal); text-decoration: none;
+    border: 1px solid rgba(94,234,212,0.3); padding: 4px 10px; border-radius: 6px;
+    background: rgba(20,184,166,0.08);
+  }
+  .tag-link.gold { color: var(--gold); border-color: rgba(229,183,99,0.35); background: rgba(229,183,99,0.08); }
+  .tag-link:hover { opacity: 0.85; }
+
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
+  .member { background: var(--panel-2); border: 1px solid var(--border); border-radius: 9px; padding: 10px 13px; font-size: 0.9rem; }
+  footer {
+    margin-top: 34px; border-top: 1px solid var(--border); padding-top: 18px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    font-size: 0.86rem; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html">LEAN-<span>TR</span>-LAW</a>
+    <div class="nav-actions">
+      <a class="btn primary" id="homeLink" href="index.html">Ana Portal ve Simülatörler</a>
+      <button class="btn" id="langBtn" onclick="toggleLang()">EN</button>
+      <a class="btn" href="https://github.com/pCwOrM/lean-tr-law" target="_blank">GitHub Repo</a>
+      <a class="btn" href="https://answerr.me" target="_blank">answerr.me</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 id="heroTitle"><em>Teknoloji Külliyatı</em>, Yayınlar ve Açık Kaynak Referanslar</h1>
+    <p id="heroSub">
+      lean-tr-law; deterministik Türkçe morfoloji, sabit-depolamalı (O(1) / 24-Bayt) yönlendirme, Lean 4 doğrulama araçları ve açık veri topluluklarının birleşimi üzerinde yükselir.
+    </p>
+    <div class="slogan-pill" id="sloganPill">Hukuk tahmin edilmez, kanıtlanır.</div>
+  </section>
+
+  <!-- SECTION 1: TECH STACK -->
+  <section class="section">
+    <h2 class="section-title" id="sec1Title">1. Kullandığımız Çekirdek Teknoloji Repolarımız</h2>
+    <p class="section-sub" id="sec1Sub">Üretim ve doğrulama hattımızda doğrudan görev alan açık kaynaklı araç ve motorlarımız.</p>
+    <div class="cards">
+      <div class="card gold">
+        <div>
+          <h3>gunes-dili</h3>
+          <p>1 Ek = 1 İşlev DFA determinizmi ve <code>GunesDiliProof.lean</code> ile Türkçe mevzuat morfoloji ön-ucu.</p>
+        </div>
+        <div class="links">
+          <a class="tag-link gold" href="https://github.com/pCwOrM/gunes-dili" target="_blank">GitHub</a>
+          <a class="tag-link" href="https://pcworm.github.io/gunes-dili/" target="_blank">Portal</a>
+          <a class="tag-link" href="https://doi.org/10.5281/zenodo.23273006" target="_blank">Zenodo DOI</a>
+        </div>
+      </div>
+
+      <div class="card teal">
+        <div>
+          <h3>werr &amp; answerr.me</h3>
+          <p>Sabit-Depolamalı (O(1) / 24-Bayt) Karmaşık Kuadratik Sınır Dinamiği ve &lt; 3 ms System-1 madde yönlendirici.</p>
+        </div>
+        <div class="links">
+          <a class="tag-link gold" href="https://github.com/pCwOrM/werr" target="_blank">GitHub</a>
+          <a class="tag-link" href="https://answerr.me" target="_blank">answerr.me</a>
+          <a class="tag-link" href="https://doi.org/10.5281/zenodo.24664572" target="_blank">Zenodo DOI</a>
+        </div>
+      </div>
+
+      <div class="card gold">
+        <div>
+          <h3>hermes-verifiable-math</h3>
+          <p>Kesin rasyonel CAS, IEEE-754 kayan nokta koruması ve CI üzerinde <code>0 sorry / 0 custom axiom</code> denetçisi.</p>
+        </div>
+        <div class="links">
+          <a class="tag-link gold" href="https://github.com/pCwOrM/hermes-verifiable-math" target="_blank">GitHub</a>
+          <a class="tag-link" href="https://arxiv.org/abs/2611.11641" target="_blank">arXiv:2611.11641</a>
+        </div>
+      </div>
+
+      <div class="card teal">
+        <div>
+          <h3>hermes-fractal-memory</h3>
+          <p>Anayasa (×1.00), Kanunlar (×0.96) ve Somut Olay (×0.82) katmanlarını tutan vektörsüz 3-halkalı hafıza.</p>
+        </div>
+        <div class="links">
+          <a class="tag-link gold" href="https://github.com/pCwOrM/hermes-fractal-memory" target="_blank">GitHub</a>
+        </div>
+      </div>
+
+      <div class="card gold">
+        <div>
+          <h3>werr-lean-triage</h3>
+          <p>Resmî Gazete ve torba kanun değişikliklerinde kırılan Lean 4 atıf ve teoremlerini mekanik sınıflandıran triage motoru.</p>
+        </div>
+        <div class="links">
+          <a class="tag-link gold" href="https://github.com/pCwOrM/werr-lean-triage" target="_blank">GitHub</a>
+        </div>
+      </div>
+
+      <div class="card teal">
+        <div>
+          <h3>werr-pi-guard &amp; hermes-werracle-guard</h3>
+          <p>EN/TR prompt-injection zırhı (<code>receipt_sha256</code>) ve 7518 sayılı Kripto Varlık / SPK / MASAK uyum köprüsü.</p>
+        </div>
+        <div class="links">
+          <a class="tag-link gold" href="https://github.com/pCwOrM/werr-pi-guard" target="_blank">werr-pi-guard</a>
+          <a class="tag-link" href="https://github.com/pCwOrM/hermes-werracle-guard" target="_blank">werracle-guard</a>
+          <a class="tag-link" href="https://doi.org/10.5281/zenodo.23623588" target="_blank">Zenodo DOI</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CORPUS & PUBLICATIONS -->
+  <section class="section">
+    <h2 class="section-title" id="sec2Title">2. Bilimsel Külliyat ve İlgili Lean 4 Yayınlarımız</h2>
+    <p class="section-sub" id="sec2Sub">24 doğrulanmış eser, 22 Zenodo DOI ve 17 Lean 4 doğrulamalı çalışmadan oluşan külliyat dizini.</p>
+    <div class="cards">
+      <div class="card gold">
+        <div>
+          <h3>Ana Bilimsel Külliyat Portalı (24 Eser)</h3>
+          <p>Tüm yayınlar, BibTeX kayıtları, Zenodo DOI bağlantıları ve Lean 4 teorem kayıt defteri.</p>
+        </div>
+        <div class="links">
+          <a class="tag-link gold" href="https://pcworm.github.io/fractal-neural-synthesis/corpus.html" target="_blank">Corpus Showcase</a>
+          <a class="tag-link" href="https://github.com/pCwOrM/fractal-neural-synthesis" target="_blank">GitHub</a>
+        </div>
+      </div>
+
+      <div class="card teal">
+        <div>
+          <h3>gap-lean4-port (100 Teorem, 0 sorry)</h3>
+          <p>GAP sisteminin Lean 4 formalizasyonu ve permütasyon/yörünge-dengeleyici ispatları.</p>
+        </div>
+        <div class="links">
+          <a class="tag-link gold" href="https://arxiv.org/abs/2609.38492" target="_blank">arXiv:2609.38492</a>
+          <a class="tag-link" href="https://doi.org/10.5281/zenodo.23045503" target="_blank">Zenodo DOI</a>
+          <a class="tag-link" href="https://github.com/pCwOrM/gap-lean4-port" target="_blank">GitHub</a>
+        </div>
+      </div>
+
+      <div class="card gold">
+        <div>
+          <h3>integer-mult-bounds &amp; Erdős #30 Lean 4 Yayınları</h3>
+          <p>Biçimsel sayısal sınır ve Sidon kümesi Lean 4 doğrulama yayınları (açık Zenodo arşivleri).</p>
+        </div>
+        <div class="links">
+          <a class="tag-link gold" href="https://arxiv.org/abs/2610.14263" target="_blank">arXiv:2610.14263</a>
+          <a class="tag-link" href="https://doi.org/10.5281/zenodo.25064340" target="_blank">Zenodo 25064340</a>
+          <a class="tag-link" href="https://doi.org/10.5281/zenodo.25069726" target="_blank">Zenodo 25069726</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: UPSTREAM FORMAL LAW -->
+  <section class="section">
+    <h2 class="section-title" id="sec3Title">3. Faydalandığımız Öncü Biçimsel Hukuk Çalışmaları (Referans ve Teşekkür)</h2>
+    <p class="section-sub" id="sec3Sub">Evrensel mantık çekirdeğimiz ve rasyonel hukuk desenlerimiz bu iki öncü açık bilim çalışmasına dayanmaktadır.</p>
+    <div class="cards">
+      <div class="card teal">
+        <div>
+          <h3>lexifina / lean-us-law (CC0-1.0)</h3>
+          <p><code>TrLaw/Logic/</code> altındaki 13 dosyalık evrensel soyut hukuk mantığı çekirdeğinin (<code>75</code> uyarlanmış <code>0 sorry</code> teorem) kaynağı.</p>
+        </div>
+        <div class="links">
+          <a class="tag-link gold" href="https://github.com/lexifina/lean-us-law" target="_blank">github.com/lexifina/lean-us-law</a>
+        </div>
+      </div>
+
+      <div class="card gold">
+        <div>
+          <h3>richardsondx / lean-canadian-law (MIT)</h3>
+          <p>Kayan noktasız kesin rasyonel kesir (<code>num/den</code>) ve birebir resmi kanun alıntısı doğrulama desenleri için ilham kaynağı.</p>
+        </div>
+        <div class="links">
+          <a class="tag-link gold" href="https://github.com/richardsondx/lean-canadian-law" target="_blank">github.com/richardsondx/lean-canadian-law</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: HF DATASETS -->
+  <section class="section">
+    <h2 class="section-title" id="sec4Title">4. Türkçe Hukuk ve Dil Veri Setleri (Referans ve Teşekkür)</h2>
+    <p class="section-sub" id="sec4Sub">Doğrudan bağlayıcılarımızla kullandığımız Resmî Gazete, TBMM ve Türkçe dil kaynakları için gönülden teşekkür ederiz.</p>
+    <div class="cards">
+      <div class="card gold">
+        <div>
+          <h3>morfagen (Hugging Face)</h3>
+          <p>2005-2026 dönemini kapsayan 84.507 maddelik <code>ResmiGazete_Jsonl</code>, <code>ResmiGazete</code>, <code>ResmiGazete_PDF</code> (21.943 PDF), <code>Morfagen_TBMM_Tutanak</code> (1937-2024, 1,4M sayfa) ve <code>OngunOCR</code>.</p>
+        </div>
+        <div class="links">
+          <a class="tag-link gold" href="https://huggingface.co/morfagen" target="_blank">huggingface.co/morfagen</a>
+          <a class="tag-link" href="https://huggingface.co/datasets/morfagen/ResmiGazete_Jsonl" target="_blank">ResmiGazete_Jsonl</a>
+          <a class="tag-link" href="https://huggingface.co/datasets/morfagen/Morfagen_TBMM_Tutanak" target="_blank">TBMM_Tutanak</a>
+        </div>
+      </div>
+
+      <div class="card teal">
+        <div>
+          <h3>boun-tabilab · Boğaziçi Üniversitesi TABILAB</h3>
+          <p><code>TabiBERT</code> (<code>arXiv:2512.23065</code>, Apache-2.0), <code>turkish_parliamentary_data</code> (GNACT), <code>PosUD-BOUN</code>, <code>PosUD-IMST</code>, <code>MultiNLI-TR</code>, <code>SNLI-TR</code> ve <code>Scifact-TR</code>.</p>
+        </div>
+        <div class="links">
+          <a class="tag-link gold" href="https://huggingface.co/boun-tabilab" target="_blank">huggingface.co/boun-tabilab</a>
+          <a class="tag-link" href="https://huggingface.co/boun-tabilab/TabiBERT" target="_blank">TabiBERT</a>
+          <a class="tag-link" href="https://huggingface.co/datasets/boun-tabilab/turkish_parliamentary_data" target="_blank">GNACT</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="card" style="margin-top:8px;">
+    <h3 id="teamTitle" style="color:var(--gold);margin-bottom:6px;">Proje Ekibi ve Kurumsal Çatı</h3>
+    <p id="teamSub" style="font-size:0.88rem;color:var(--muted);">ITouch Systems (Çukurova Üniversitesi Teknokent) · ask@answerr.me</p>
+    <div class="team-grid">
+      <div class="member">Volkan Dağlı</div>
+      <div class="member">Dr. Zerrin Dağlı</div>
+      <div class="member">Dağhan Dağlı</div>
+      <div class="member">Bekirhan Dağlı</div>
+      <div class="member">Semih Salar</div>
+      <div class="member">Av. Murat Emre Özkaya</div>
+      <div class="member">Capt. Emrah Yurtseven</div>
+    </div>
+  </section>
+
+  <footer>
+    <span id="footerSlogan">ITouch Systems (Çukurova Üniversitesi Teknokent) · Hukuk tahmin edilmez, kanıtlanır.</span>
+    <span><a href="index.html" style="color:var(--teal);">index.html</a> · <a href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" style="color:var(--gold);">NOTICE</a></span>
+  </footer>
+</div>
+
+<script>
+let curLang = "tr";
+function toggleLang() {
+  curLang = curLang === "tr" ? "en" : "tr";
+  const tr = curLang === "tr";
+  document.getElementById("langBtn").textContent = tr ? "EN" : "TR";
+  document.getElementById("homeLink").textContent = tr ? "Ana Portal ve Simülatörler" : "Main Portal & Simulators";
+  document.getElementById("heroTitle").innerHTML = tr
+    ? "<em>Teknoloji Külliyatı</em>, Yayınlar ve Açık Kaynak Referanslar"
+    : "<em>Technology Corpus</em>, Publications &amp; Open References";
+  document.getElementById("heroSub").textContent = tr
+    ? "lean-tr-law; deterministik Türkçe morfoloji, sabit-depolamalı (O(1) / 24-Bayt) yönlendirme, Lean 4 doğrulama araçları ve açık veri topluluklarının birleşimi üzerinde yükselir."
+    : "lean-tr-law builds on deterministic Turkish morphology, constant-storage (O(1) / 24-Byte) routing, Lean 4 verification tools, and open legal data communities.";
+  document.getElementById("sloganPill").textContent = tr ? "Hukuk tahmin edilmez, kanıtlanır." : "Law is not guessed; it is proved.";
+  document.getElementById("sec1Title").textContent = tr ? "1. Kullandığımız Çekirdek Teknoloji Repolarımız" : "1. Core Technology Repositories";
+  document.getElementById("sec2Title").textContent = tr ? "2. Bilimsel Külliyat ve İlgili Lean 4 Yayınlarımız" : "2. Scientific Corpus & Related Lean 4 Publications";
+  document.getElementById("sec3Title").textContent = tr ? "3. Faydalandığımız Öncü Biçimsel Hukuk Çalışmaları (Referans ve Teşekkür)" : "3. Upstream Formal Law Kernels (References & Thanks)";
+  document.getElementById("sec4Title").textContent = tr ? "4. Türkçe Hukuk ve Dil Veri Setleri (Referans ve Teşekkür)" : "4. Turkish Legal & Linguistic Datasets (References & Thanks)";
+  document.getElementById("teamTitle").textContent = tr ? "Proje Ekibi ve Kurumsal Çatı" : "Project Team & Rights Holder";
+  document.getElementById("footerSlogan").textContent = tr
+    ? "ITouch Systems (Çukurova Üniversitesi Teknokent) · Hukuk tahmin edilmez, kanıtlanır."
+    : "ITouch Systems (Cukurova University Technopark) · Law is not guessed; it is proved.";
+}
+</script>
+</body>
+</html>
