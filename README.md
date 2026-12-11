@@ -4,7 +4,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Zero_Mathlib)-purple.svg)](lean-toolchain)
-[![Theorems: 116 Verified](https://img.shields.io/badge/Verified_Theorems-116_(0_sorry)-brightgreen.svg)](TrLaw/Verify.lean)
+[![Theorems: 116 Verified](https://img.shields.io/badge/Verified_Theorems-116_(41_Original_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
 [![Live Portal](https://img.shields.io/badge/GitHub_Pages-Interactive_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
 [![Turkish README](https://img.shields.io/badge/Dil-Türkçe_README-C8933B.svg)](README_TR.md)
 
@@ -27,7 +27,7 @@ python -m pytest tests -v
 
 **Observed Output (`tools/lean_audit.py`):**
 ```text
-Files: 21 | Theorems: 116 | Axiom checks: 16 | Violations: 0
+Files: 21 | Total: 116 (41 original TR + 75 adapted CC0) | Axiom checks: 16 | Violations: 0
 ```
 
 ---
@@ -65,3 +65,14 @@ Files: 21 | Theorems: 116 | Axiom checks: 16 | Violations: 0
 5. Semih Salar
 6. Av. Murat Emre Ozkaya
 7. Capt. Emrah Yurtseven
+
+---
+
+## References & Acknowledgments
+
+We gratefully acknowledge the open-science communities and researchers whose datasets, models, and foundational formal-law kernels empower and accelerate this project:
+
+- **[morfagen](https://huggingface.co/morfagen):** Warm thanks for curating and openly sharing the comprehensive Turkish legislative and parliamentary archives [`morfagen/ResmiGazete_Jsonl`](https://huggingface.co/datasets/morfagen/ResmiGazete_Jsonl) (2005-2026, 84,507 items), [`morfagen/ResmiGazete`](https://huggingface.co/datasets/morfagen/ResmiGazete), [`morfagen/ResmiGazete_PDF`](https://huggingface.co/datasets/morfagen/ResmiGazete_PDF), [`morfagen/Morfagen_TBMM_Tutanak`](https://huggingface.co/datasets/morfagen/Morfagen_TBMM_Tutanak) (1937-2024, 1.4M pages), and [`morfagen/OngunOCR`](https://huggingface.co/spaces/morfagen/OngunOCR).
+- **[boun-tabilab](https://huggingface.co/boun-tabilab) (Bogazici University TABILAB):** Warm thanks for [`boun-tabilab/TabiBERT`](https://huggingface.co/boun-tabilab/TabiBERT) (`arXiv:2512.23065`, Apache-2.0), [`boun-tabilab/turkish_parliamentary_data`](https://huggingface.co/datasets/boun-tabilab/turkish_parliamentary_data) (GNACT), [`PosUD-BOUN`](https://huggingface.co/datasets/boun-tabilab/PosUD-BOUN), [`PosUD-IMST`](https://huggingface.co/datasets/boun-tabilab/PosUD-IMST), [`MultiNLI-TR`](https://huggingface.co/datasets/boun-tabilab/MultiNLI-TR), [`SNLI-TR`](https://huggingface.co/datasets/boun-tabilab/SNLI-TR), and [`Scifact-TR`](https://huggingface.co/datasets/boun-tabilab/Scifact-TR).
+- **[lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) (`CC0-1.0`):** Upstream source of the 13-file universal abstract legal logic kernel (`75` adapted `0 sorry` theorems in `TrLaw/Logic/`).
+- **[richardsondx/lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (`MIT`):** Inspiration for float-free statutory rational arithmetic (`num/den`) and verbatim statutory quote verification.

@@ -36,7 +36,7 @@ def prevailing (L : Law Case Out) (prefer : Rule Case Out → Rule Case Out → 
 /-- If wherever two rules of the law cover a case with clashing outcomes one is preferred to the other, and no
 outcome clashes with itself, the law read with the preference is consistent. -/
 theorem prevailing_consistent (L : Law Case Out) (prefer : Rule Case Out → Rule Case Out → Prop)
-    (irrefl : ∀ o, ¬ L.clash o o)
+    (_irrefl : ∀ o, ¬ L.clash o o)
     (ordered : ∀ c, ∀ r₁ ∈ L.rules, ∀ r₂ ∈ L.rules, r₁.covers c → r₂.covers c →
       L.clash (r₁.yields c) (r₂.yields c) → prefer r₁ r₂ ∨ prefer r₂ r₁) :
     (L.prevailing prefer).Consistent := by
@@ -138,7 +138,7 @@ def Defs.plain {Term Val : Type} (D : Defs Term Val) (ord : Term → Val) : Defs
 
 /-- Read in plain sense, any definitions fix their meaning... -/
 theorem Defs.plain_determined {Term Val : Type} (D : Defs Term Val) (ord : Term → Val) : (D.plain ord).Determined :=
-  fun m₁ m₂ s₁ s₂ t => (s₁ t).trans (s₂ t).symm
+  fun _m₁ _m₂ s₁ s₂ t => (s₁ t).trans (s₂ t).symm
 
 /-- ...and admit one. So a circle the ordinary sense of its words can break is a drafting fault, not a genuine one. -/
 theorem Defs.plain_satisfiable {Term Val : Type} (D : Defs Term Val) (ord : Term → Val) : (D.plain ord).Satisfiable :=

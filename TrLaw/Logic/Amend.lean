@@ -54,7 +54,7 @@ def dead_gap (L : Law Case Out) (dom : Case → Prop) (r : Rule Case Out) (hr : 
 /-- **Redundancy is not unsoundness.** Adding a rule that, wherever it applies, only repeats what a rule already in force
 says keeps a consistent law consistent. So a duplicated provision, an exception that excepts nothing new, or a limit looser
 than one already binding is untidy drafting, not a logic fault. -/
-theorem redundant_consistent (L : Law Case Out) (r : Rule Case Out) (irrefl : ∀ o, ¬ L.clash o o) (hc : L.Consistent)
+theorem redundant_consistent (L : Law Case Out) (r : Rule Case Out) (_irrefl : ∀ o, ¬ L.clash o o) (hc : L.Consistent)
     (repeats : ∀ c, r.covers c → ∃ r₀ ∈ L.rules, r₀.covers c ∧ r₀.yields c = r.yields c) :
     (⟨r :: L.rules, L.clash⟩ : Law Case Out).Consistent := by
   have lift : ∀ c o, (⟨r :: L.rules, L.clash⟩ : Law Case Out).Yields c o → L.Yields c o := by

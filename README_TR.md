@@ -4,7 +4,7 @@
 
 [![Lisans: Apache-2.0](https://img.shields.io/badge/Lisans-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Sıfır_Mathlib)-purple.svg)](lean-toolchain)
-[![Doğrulanmış Teorem: 116](https://img.shields.io/badge/Doğrulanmış_Teorem-116_(0_sorry)-brightgreen.svg)](TrLaw/Verify.lean)
+[![Doğrulanmış Teorem: 116](https://img.shields.io/badge/Doğrulanmış_Teorem-116_(41_Özgün_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
 [![Canlı Portal](https://img.shields.io/badge/GitHub_Pages-Etkileşimli_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
 [![English README](https://img.shields.io/badge/Lang-English_README-C8933B.svg)](README.md)
 
@@ -28,7 +28,7 @@ python tools/data_connectors.py --sample-morfagen 2026 --limit 3
 
 **Gözlemlenen Çıktı (`tools/lean_audit.py`):**
 ```text
-Files: 21 | Theorems: 116 | Axiom checks: 16 | Violations: 0
+Files: 21 | Total: 116 (41 original TR + 75 adapted CC0) | Axiom checks: 16 | Violations: 0
 ```
 
 ---
@@ -66,3 +66,14 @@ Files: 21 | Theorems: 116 | Axiom checks: 16 | Violations: 0
 5. Semih Salar
 6. Av. Murat Emre Özkaya
 7. Capt. Emrah Yurtseven
+
+---
+
+## Kaynakça ve Teşekkür
+
+Bu çalışmanın veri, dil modeli ve biçimsel hukuk mantığı temellerine açık bilim ruhuyla katkı sağlayan tüm topluluklara ve araştırmacılara gönülden teşekkür ederiz:
+
+- **[morfagen](https://huggingface.co/morfagen):** 2005-2026 dönemini kapsayan 84.507 maddelik [`morfagen/ResmiGazete_Jsonl`](https://huggingface.co/datasets/morfagen/ResmiGazete_Jsonl), [`morfagen/ResmiGazete`](https://huggingface.co/datasets/morfagen/ResmiGazete), [`morfagen/ResmiGazete_PDF`](https://huggingface.co/datasets/morfagen/ResmiGazete_PDF), 1,4 milyon sayfalık [`morfagen/Morfagen_TBMM_Tutanak`](https://huggingface.co/datasets/morfagen/Morfagen_TBMM_Tutanak) (1937-2024) ve [`morfagen/OngunOCR`](https://huggingface.co/spaces/morfagen/OngunOCR) arşivlerini titizlikle derleyip açık bilime sundukları için teşekkür ederiz.
+- **[boun-tabilab](https://huggingface.co/boun-tabilab) (Boğaziçi Üniversitesi TABILAB):** Türkçe uzun-bağlam temel modeli [`boun-tabilab/TabiBERT`](https://huggingface.co/boun-tabilab/TabiBERT) (`arXiv:2512.23065`, Apache-2.0), [`boun-tabilab/turkish_parliamentary_data`](https://huggingface.co/datasets/boun-tabilab/turkish_parliamentary_data) (GNACT), [`PosUD-BOUN`](https://huggingface.co/datasets/boun-tabilab/PosUD-BOUN), [`PosUD-IMST`](https://huggingface.co/datasets/boun-tabilab/PosUD-IMST), [`MultiNLI-TR`](https://huggingface.co/datasets/boun-tabilab/MultiNLI-TR), [`SNLI-TR`](https://huggingface.co/datasets/boun-tabilab/SNLI-TR) ve [`Scifact-TR`](https://huggingface.co/datasets/boun-tabilab/Scifact-TR) kaynakları için teşekkür ederiz.
+- **[lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) (`CC0-1.0`):** `TrLaw/Logic/` altındaki 13 dosyalık evrensel soyut hukuk mantığı çekirdeği (`75` uyarlanmış `0 sorry` teorem) için teşekkür ederiz.
+- **[richardsondx/lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (`MIT`):** Kayan noktasız kesin rasyonel kesir (`num/den`) ve birebir resmi metin alıntısı doğrulama desenleri için teşekkür ederiz.

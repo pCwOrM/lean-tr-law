@@ -37,7 +37,7 @@ FIKRA_START_RE = re.compile(r"^\s*\((\d+)\)\s+", re.MULTILINE)
 BENT_START_RE = re.compile(r"^\s*([a-zçğıöşü]{1,2})\)\s+", re.MULTILINE)
 
 CROSS_REF_RE = re.compile(
-    r"(?:(\d{3,5})\s+sayılı\s+(?:[A-ZÇĞİÖŞÜa-zçğıöşü\s]{2,40}?)Kanun(?:un|u|a|da|dan)?\s+)?"
+    r"(?:(\d{3,5})\s+sayılı\s+(?:[A-ZÇĞİÖŞÜa-zçğıöşü\s]{0,45}?)(?:Kanun(?:unun|un|u|a|da|dan)?|Anayasa(?:sının|nın|sı|ya|da|dan)?)\s+)?"
     r"(\d+)\s*(?:[’']?(?:inci|ıncı|üncü|uncu|nci|ncı|ncü|ncu))?\s+madde(?:sinin|sine|sinde|sinden|si|nin|ne|nde|nden|yi|ye|de|den|n)?\s*"
     r"(?:(?:(\d+|" + "|".join(ORDINAL_WORDS.keys()) + r")\.?\s*fıkra(?:sı|sının|sına|sında|sından)?)\s*)?"
     r"(?:(?:\(([a-zçğıöşü0-9]{1,3})\)|([a-zçğıöşü])\s+bendi(?:nin|ne|nde|nden)?))?",

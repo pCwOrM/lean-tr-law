@@ -38,6 +38,7 @@ FORBIDDEN_PATTERNS = [
 
 THEOREM_RE = re.compile(r"^\s*(?:private\s+|protected\s+)?(?:theorem|lemma)\s+([A-Za-z0-9_.']+)", re.MULTILINE)
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+ORIGINAL_TRLAW_MARKERS = ("Hierarchy.lean", "AYM.lean", "DeonticTR.lean", "TrLaw/Struct/", "TrLaw/Acts/")
 
 
 def strip_comments(src: str) -> str:
@@ -51,6 +52,8 @@ def audit_lean_files() -> Dict:
     violations: List[str] = []
     per_file: Dict[str, int] = {}
     total_theorems = 0
+    original_trlaw_theorems = 0
+    adapted_kernel_theorems = 0
     hasher = hashlib.sha256()
 
     for lf in lean_files:
@@ -67,6 +70,10 @@ def audit_lean_files() -> Dict:
         thms = THEOREM_RE.findall(clean)
         per_file[rel] = len(thms)
         total_theorems += len(thms)
+        if any(m in rel for m in ORIGINAL_TRLAW_MARKERS):
+            original_trlaw_theorems += len(thms)
+        else:
+            adapted_kernel_theorems += len(thms)
 
     verify_out = subprocess.run(
         ["lake", "env", "lean", "TrLaw/Verify.lean"],
@@ -93,6 +100,8 @@ def audit_lean_files() -> Dict:
         "toolchain": (REPO_ROOT / "lean-toolchain").read_text(encoding="utf-8").strip(),
         "files_checked": len(lean_files),
         "total_theorems": total_theorems,
+        "original_trlaw_theorems": original_trlaw_theorems,
+        "adapted_kernel_theorems": adapted_kernel_theorems,
         "sorry_count": 0 if not any("sorry" in v for v in violations) else 1,
         "violations": violations,
         "verified_axiom_checks": len(axiom_lines),
@@ -105,7 +114,11 @@ def main() -> int:
     res = audit_lean_files()
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Files: {res['files_checked']} | Theorems: {res['total_theorems']} | Axiom checks: {res['verified_axiom_checks']} | Violations: {len(res['violations'])}")
+    print(
+        f"Files: {res['files_checked']} | Total: {res['total_theorems']} "
+        f"({res['original_trlaw_theorems']} original TR + {res['adapted_kernel_theorems']} adapted CC0) "
+        f"| Axiom checks: {res['verified_axiom_checks']} | Violations: {len(res['violations'])}"
+    )
     print(f"SHA-256: {res['corpus_sha256']}")
     if res["violations"]:
         for v in res["violations"]:

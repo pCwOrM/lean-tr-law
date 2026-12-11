@@ -71,10 +71,23 @@ def test_channel_a_and_boun_tabilab_catalog():
     assert "PosUD-BOUN" in cat
 
 
+def test_parse_tck_and_anayasa_double_possessive_refs():
+    txt = (
+        "5237 sayılı Türk Ceza Kanununun 31 inci maddesinin ikinci fıkrası ile "
+        "2709 sayılı Anayasanın 153 üncü maddesinin üçüncü fıkrası uyarınca işlem yapılır."
+    )
+    refs = extract_cross_refs(txt)
+    pairs = [(r.kanun_no, r.madde_no, r.to_yol()) for r in refs]
+    assert ("5237", "31", "2") in pairs
+    assert ("2709", "153", "3") in pairs
+
+
 def test_lean_audit_zero_sorry_zero_violations():
     res = audit_lean_files()
     assert res["violations"] == []
     assert res["sorry_count"] == 0
-    assert res["files_checked"] >= 21
-    assert res["total_theorems"] >= 90
+    assert res["files_checked"] == 21
+    assert res["total_theorems"] == 116
+    assert res["original_trlaw_theorems"] == 41
+    assert res["adapted_kernel_theorems"] == 75
     assert res["verified_axiom_checks"] == 16

@@ -40,9 +40,11 @@ Third-Party & Upstream Attributions:
    draw design inspiration from richardsondx/lean-canadian-law
    (https://github.com/richardsondx/lean-canadian-law), licensed under MIT.
 
-3. Turkish Legal & Linguistic Datasets
-   Connector support is provided for:
-   - morfagen (https://huggingface.co/morfagen): ResmiGazete_Jsonl,
-     Morfagen_TBMM_Tutanak
-   - boun-tabilab (https://huggingface.co/boun-tabilab): TabiBERT,
-     turkish_parliamentary_data (GNACT), PosUD-BOUN, PosUD-IMST, MultiNLI-TR
+3. Turkish Legal & Linguistic Datasets (Acknowledgments)
+   We gratefully acknowledge and provide direct connector support for:
+   - morfagen (https://huggingface.co/morfagen):
+     ResmiGazete_Jsonl (2005-2026, 84,507 items), ResmiGazete, ResmiGazete_PDF,
+     Morfagen_TBMM_Tutanak (1937-2024, 1.4M pages), and OngunOCR.
+   - boun-tabilab (https://huggingface.co/boun-tabilab):
+     TabiBERT (arXiv:2512.23065, Apache-2.0), turkish_parliamentary_data (GNACT),
+     PosUD-BOUN, PosUD-IMST, MultiNLI-TR, SNLI-TR, and Scifact-TR.

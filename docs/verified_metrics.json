@@ -3,6 +3,8 @@
   "toolchain": "leanprover/lean4:v4.21.0",
   "files_checked": 21,
   "total_theorems": 116,
+  "original_trlaw_theorems": 41,
+  "adapted_kernel_theorems": 75,
   "sorry_count": 0,
   "violations": [],
   "verified_axiom_checks": 16,
@@ -29,5 +31,5 @@
     "TrLaw/Struct/Basic.lean": 6,
     "TrLaw/Verify.lean": 0
   },
-  "corpus_sha256": "a4162da48207692f489925c3d2a30d545776b1b5760b64836c8560f2c5374d3c"
+  "corpus_sha256": "9d1ac1a1518950d8cdeecc76f1d5219872b4818f8eb08ee737b5587d7d5c6df2"
 }

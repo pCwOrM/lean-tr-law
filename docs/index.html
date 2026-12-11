@@ -117,7 +117,7 @@
   <section class="kpi-row">
     <div class="kpi">
       <div class="val" id="kpiThms">116</div>
-      <div class="lbl" id="lblThms">Doğrulanmış Lean 4 Teoremi (0 sorry)</div>
+      <div class="lbl" id="lblThms">Doğrulanmış Lean 4 Teoremi (41 Özgün TR + 75 CC0, 0 sorry)</div>
     </div>
     <div class="kpi teal">
       <div class="val" id="kpiFiles">21</div>
@@ -185,10 +185,23 @@
       <h2 id="hParser">4. Güneş Dili Türkçe Hukuk Ayrıştırıcı (gunes_tr_law_parser.py)</h2>
       <p class="desc" id="dParser">Resmî mevzuat cümlesinden deterministik atıf, istisna ve deontik kip çıkarımı.</p>
       <label for="lawTxt">Mevzuat Metni</label>
-      <textarea id="lawTxt" oninput="evalParser()">MADDE 18 – (1) Diğer kanunlarda yer alan hükümler saklı kalmak kaydıyla, 9 uncu maddenin beşinci fıkrasında öngörülen bildirim yükümlülüğünü yerine getirmeyenler hakkında idari para cezası uygulanır.</textarea>
+      <textarea id="lawTxt" oninput="evalParser()">MADDE 18 - (1) Diğer kanunlarda yer alan hükümler saklı kalmak kaydıyla, 9 uncu maddenin beşinci fıkrasında öngörülen bildirim yükümlülüğünü yerine getirmeyenler hakkında idari para cezası uygulanır.</textarea>
       <div class="out-box" id="outParser"></div>
     </div>
   </div>
+
+  <section class="card" style="margin-bottom:18px;">
+    <h2 id="hRefs">Kaynakça ve Açık Bilim Teşekkürleri</h2>
+    <p class="desc" id="dRefs">
+      Bu çalışmada açık veri ve biçimsel çekirdek katkılarıyla projemize güç katan araştırmacı ve topluluklara teşekkür ederiz:
+    </p>
+    <div class="team-grid">
+      <div class="member"><strong><a href="https://huggingface.co/morfagen" target="_blank" style="color:var(--gold);">morfagen</a></strong><br><span style="color:#CBD5E1;font-weight:400;font-size:0.82rem;">ResmiGazete_Jsonl (2005-2026), ResmiGazete_PDF, Morfagen_TBMM_Tutanak (1,4M s.)</span></div>
+      <div class="member"><strong><a href="https://huggingface.co/boun-tabilab" target="_blank" style="color:var(--gold);">boun-tabilab</a></strong><br><span style="color:#CBD5E1;font-weight:400;font-size:0.82rem;">TabiBERT (Apache-2.0), GNACT, PosUD-BOUN/IMST, MultiNLI-TR</span></div>
+      <div class="member"><strong><a href="https://github.com/lexifina/lean-us-law" target="_blank" style="color:var(--teal);">lexifina/lean-us-law</a></strong><br><span style="color:#CBD5E1;font-weight:400;font-size:0.82rem;">Evrensel 13 Dosyalık Hukuk Çekirdeği (CC0-1.0)</span></div>
+      <div class="member"><strong><a href="https://github.com/richardsondx/lean-canadian-law" target="_blank" style="color:var(--teal);">richardsondx/lean-canadian-law</a></strong><br><span style="color:#CBD5E1;font-weight:400;font-size:0.82rem;">Kesin Rasyonel &amp; Alıntı Desenleri (MIT)</span></div>
+    </div>
+  </section>
 
   <section class="card">
     <h2 id="hTeam">Proje Ekibi, Kurumsal Çatı ve Lisans Mimarisi</h2>
@@ -286,17 +299,33 @@ function evalParser() {
 function toggleLang() {
   curLang = curLang === "tr" ? "en" : "tr";
   document.getElementById("langBtn").textContent = curLang === "tr" ? "EN" : "TR";
-  document.getElementById("heroTitle").innerHTML = curLang === "tr"
+  const tr = curLang === "tr";
+  document.getElementById("heroTitle").innerHTML = tr
     ? "Türk Mevzuatı İçin <em>Makine Onaylı</em> Biçimsel Doğrulama"
     : "<em>Machine-Checked</em> Formal Verification for Turkish Law";
-  document.getElementById("lblThms").textContent = curLang === "tr"
-    ? "Doğrulanmış Lean 4 Teoremi (0 sorry)" : "Verified Lean 4 Theorems (0 sorry)";
-  document.getElementById("lblFiles").textContent = curLang === "tr"
+  document.getElementById("heroSub").textContent = tr
+    ? "Saf Core Lean 4 (v4.21.0, sıfır Mathlib, 0 sorry), Güneş Dili deterministik Türkçe morfoloji ayrıştırıcısı ve Sabit-Depolamalı (O(1) / 24-Bayt) WERR mimarisiyle Kelsen normlar hiyerarşisi, AYM m.153/3 ertelemeli iptal takibi ve kesin rasyonel hukuk matematiği."
+    : "Pure Core Lean 4 (v4.21.0, zero Mathlib, 0 sorry), Gunes Dili deterministic Turkish morphology parser, and Constant-Storage (O(1) / 24-Byte) WERR routing for Kelsen norm hierarchy, Constitutional Court Art. 153(3) deferred annulments, and float-free statutory math.";
+  document.getElementById("lblThms").textContent = tr
+    ? "Doğrulanmış Lean 4 Teoremi (41 Özgün TR + 75 CC0, 0 sorry)" : "Verified Lean 4 Theorems (41 Original TR + 75 CC0, 0 sorry)";
+  document.getElementById("lblFiles").textContent = tr
     ? "Derlenen Lean 4 Modülü (Sıfır Mathlib)" : "Lean 4 Modules Compiled (Zero Mathlib)";
-  document.getElementById("lblAxioms").textContent = curLang === "tr"
+  document.getElementById("lblAxioms").textContent = tr
     ? "Standart Aksiyom Denetimi (#print axioms)" : "Standard Axiom Audit (#print axioms)";
-  document.getElementById("lblSha").textContent = curLang === "tr"
+  document.getElementById("lblSha").textContent = tr
     ? "Külliyat SHA-256 Mührü" : "Corpus SHA-256 Seal";
+  document.getElementById("hKelsen").textContent = tr
+    ? "1. Kelsen Normlar Hiyerarşisi Çözücü (Hierarchy.lean)" : "1. Kelsen Norm Hierarchy Resolver (Hierarchy.lean)";
+  document.getElementById("hAYM").textContent = tr
+    ? "2. AYM m.153/3 Ertelemeli İptal Simülatörü (AYM.lean)" : "2. Constitutional Court Art. 153(3) Deferral Simulator (AYM.lean)";
+  document.getElementById("hTCK").textContent = tr
+    ? "3. TCK m.31 Yaş Izgarası & Kesin Kesir Hesabı (TCK5237.lean)" : "3. Penal Code Art. 31 Age Grid & Rational Math (TCK5237.lean)";
+  document.getElementById("hParser").textContent = tr
+    ? "4. Güneş Dili Türkçe Hukuk Ayrıştırıcı (gunes_tr_law_parser.py)" : "4. Gunes Dili Turkish Legal Parser (gunes_tr_law_parser.py)";
+  document.getElementById("hRefs").textContent = tr
+    ? "Kaynakça ve Açık Bilim Teşekkürleri" : "References & Open-Science Acknowledgments";
+  document.getElementById("hTeam").textContent = tr
+    ? "Proje Ekibi, Kurumsal Çatı ve Lisans Mimarisi" : "Project Team, Rights Holder & Licensing Architecture";
 }
 
 fetch("verified_metrics.json").then(r => r.ok ? r.json() : null).then(d => {
