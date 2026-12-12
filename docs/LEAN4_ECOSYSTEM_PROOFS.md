@@ -1,11 +1,11 @@
 # WERR / Dagli Lab Canonical Lean 4 Science & Law Bridge Proofs
 
-> **Schema:** `werr.lean4_science_bridge.v3` | **Generated (UTC):** `2026-12-12T11:54:40Z` | **Zero-Sorry Verified:** `True`
+> **Schema:** `werr.lean4_science_bridge.v3` | **Generated (UTC):** `2026-12-12T12:13:31Z` | **Zero-Sorry Verified:** `True`
 
 ## Summary Metrics
 
-- **Original Verified Corpus:** `15` suites | `88` files | **`1,296` machine-checked theorems** (`0 real sorry`)
-- **Indexed External Axiom-Free Reference Libraries (Cited Separately with Upstream Licenses):** `4` libraries | `74` files | **`1,726` verified theorems**
+- **Original Verified Corpus:** `15` suites | `93` files | **`1,369` machine-checked theorems** (`0 real sorry`)
+- **Indexed External Axiom-Free Reference Libraries (Cited Separately with Upstream Licenses):** `4` libraries | `69` files | **`1,653` verified theorems**
 - **Total Searchable `0 sorry` Theorems:** **`3,022`** across **`11` preserved disciplines** and **`5` verified formal bridges**
 
 ## 1. Original Verified Suites (`0 real sorry`)
@@ -26,7 +26,7 @@
 | `erdos30-sidon-renewal` | `combinatorics-number-theory` | 2 | **70** | https://zenodo.org/records/25064340 |
 | `erdos30-sidon-galois-lasserre` | `combinatorics-number-theory` | 1 | **51** | https://zenodo.org/records/25069726 |
 | `werr-science-bridge` | `cross-domain-bridge` | 1 | **34** | https://github.com/pCwOrM/fractal-neural-synthesis |
-| `lean-tr-law` | `formal-law-turkish` | 20 | **276** | https://github.com/pCwOrM/lean-tr-law |
+| `lean-tr-law` | `formal-law-turkish` | 25 | **349** | https://github.com/pCwOrM/lean-tr-law |
 
 ## 2. Indexed External Axiom-Free Reference Suites (Upstream Libraries)
 
@@ -35,7 +35,7 @@
 | `lean-geometry-pde` | `geometry-pde` | `MIT` | 37 | **659** | https://github.com/richardsondx/lean-geometry-pde |
 | `deepmind-paperlib-werr-core` | `multi-domain-deepmind` | `Apache-2.0` | 15 | **630** | https://github.com/google-deepmind/formal-papers |
 | `operatorphoenix-quadro-vc` | `formal-verification-ai` | `Apache-2.0 / CC-BY-4.0` | 4 | **289** | https://github.com/OperatorPhoenix/lean4-standalone-proofs |
-| `lexifina-lean-us-law-logic` | `formal-law-universal` | `CC0-1.0` | 18 | **148** | https://github.com/lexifina/lean-us-law |
+| `lexifina-lean-us-law-logic` | `formal-law-universal` | `CC0-1.0` | 13 | **75** | https://github.com/lexifina/lean-us-law |
 
 ## 3. Verified Formal Bridge Links (`WerrScienceBridge` & `Lean-TR-Law`)
 

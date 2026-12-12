@@ -385,7 +385,8 @@ on standard Lean 4 foundations (`propext`, `Classical.choice`, `Quot.sound`) or 
 #print axioms TrLaw.Logic.Law.withDefault_complete
 #print axioms TrLaw.Logic.Law.consistent_unique
 #print axioms TrLaw.Logic.Law.specialis_pair
-#print axioms TrLaw.Logic.Law.specialis_pair
+#print axioms TrLaw.Logic.Law.specialis_pair'
+#print axioms TrLaw.Logic.decide_congr'
 #print axioms TrLaw.Logic.Law.unordered_pair
 #print axioms TrLaw.Logic.Defs.plain_determined
 #print axioms TrLaw.Logic.Defs.plain_satisfiable

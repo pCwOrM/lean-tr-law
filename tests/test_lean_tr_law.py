@@ -90,7 +90,7 @@ def test_lean_audit_zero_sorry_zero_violations():
     assert res["total_theorems"] == 424
     assert res["original_trlaw_theorems"] == 349
     assert res["adapted_kernel_theorems"] == 75
-    assert res["verified_axiom_checks"] == 421
+    assert res["verified_axiom_checks"] == 422
     assert res["negative_controls_total"] == 27
     assert res["negative_controls_passed"] == 27
     assert res["golden_vectors_total"] == 371
@@ -109,8 +109,41 @@ def test_lean_audit_zero_sorry_zero_violations():
     assert spots["iccpr_art53_refs"] == [48]
     assert spots["echr_art1_refs"] == []
     assert spots["echr_art15_non_derogable_refs"] == [2, 3, 4, 7]
-    assert res["corpus_audit"]["resmi_gazete_corpus"]["laws_parsed"] >= 200
+    assert res["corpus_audit"]["resmi_gazete_corpus"]["laws_parsed"] == 250
+    assert res["corpus_audit"]["resmi_gazete_corpus"]["laws_consecutive_from_1"] == 236
+    assert res["corpus_audit"]["resmi_gazete_corpus"]["intra_law_refs_checked"] == 14
+    assert res["corpus_audit"]["resmi_gazete_corpus"]["intra_law_refs_dangling_candidates"] == 0
     assert res["corpus_audit"]["resmi_gazete_corpus"]["aym_annulment_pairs"] >= 100
+
+
+def test_data_connectors_aym_turkish_casing_and_full_catalog():
+    from tools.data_connectors import GazetteRecord, MorfagenConnector, get_full_dataset_catalog
+
+    rec_lower = GazetteRecord(
+        record_id="aym-tr-case",
+        tarih="2026-01-01",
+        sayi="33000",
+        mukerrer="",
+        bolum="ANAYASA MAHKEMESİ",
+        kategori="Anayasa Mahkemesi Kararı",
+        baslik="Anayasa Mahkemesi E.2025/1, K.2026/1",
+        url="https://www.resmigazete.gov.tr/eskiler/2026/01/20260101-1.pdf",
+        markdown="HÜKÜM",
+        source_channel="channel_b_morfagen_rg",
+    )
+    assert len(MorfagenConnector.filter_aym_decisions([rec_lower])) == 1
+
+    catalog = get_full_dataset_catalog()
+    assert set(catalog.keys()) == {
+        "channel_a1_official_tr",
+        "channel_a2_official_treaties",
+        "channel_b1_morfagen",
+        "channel_b2_boun_tabilab",
+    }
+    assert len(catalog["channel_a2_official_treaties"]) == 6
+    assert "ResmiGazete_Jsonl" in catalog["channel_b1_morfagen"]
+    assert "TabiBERT" in catalog["channel_b2_boun_tabilab"]
+    assert "Scifact-TR" in catalog["channel_b2_boun_tabilab"]
 
 
 def test_system2_router_auto_fallback_and_zero_key():

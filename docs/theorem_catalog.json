@@ -1709,35 +1709,35 @@
       "name": "rg_laws_nonempty",
       "module": "TrLaw.Corpus.ResmiGazeteAudit",
       "file": "TrLaw/Corpus/ResmiGazeteAudit.lean",
-      "line": 433,
+      "line": 567,
       "origin": "original_trlaw"
     },
     {
       "name": "rg_aym_ledger_nonempty",
       "module": "TrLaw.Corpus.ResmiGazeteAudit",
       "file": "TrLaw/Corpus/ResmiGazeteAudit.lean",
-      "line": 435,
+      "line": 569,
       "origin": "original_trlaw"
     },
     {
       "name": "rg_intra_refs_audit_exact",
       "module": "TrLaw.Corpus.ResmiGazeteAudit",
       "file": "TrLaw/Corpus/ResmiGazeteAudit.lean",
-      "line": 437,
+      "line": 571,
       "origin": "original_trlaw"
     },
     {
       "name": "rg_aym_collisions_verified_in_ledger",
       "module": "TrLaw.Corpus.ResmiGazeteAudit",
       "file": "TrLaw/Corpus/ResmiGazeteAudit.lean",
-      "line": 440,
+      "line": 574,
       "origin": "original_trlaw"
     },
     {
       "name": "rg_consecutive_laws_count",
       "module": "TrLaw.Corpus.ResmiGazeteAudit",
       "file": "TrLaw/Corpus/ResmiGazeteAudit.lean",
-      "line": 443,
+      "line": 577,
       "origin": "original_trlaw"
     },
     {

@@ -83,6 +83,48 @@ class MorfagenConnector:
     RG_JSONL_TEMPLATE = "https://huggingface.co/datasets/morfagen/ResmiGazete_Jsonl/resolve/main/data/{year}.jsonl"
     TBMM_DATASET_ID = "morfagen/Morfagen_TBMM_Tutanak"
 
+    CATALOG: Dict[str, Dict[str, str]] = {
+        "ResmiGazete_Jsonl": {
+            "hf_id": "morfagen/ResmiGazete_Jsonl",
+            "channel": "channel_b1_morfagen",
+            "kind": "dataset",
+            "license": "open-hf",
+            "role": "2005-2026 Official Gazette JSONL archive (84,507 records; 2022-2026 audited in ResmiGazeteAudit.lean)",
+        },
+        "ResmiGazete": {
+            "hf_id": "morfagen/ResmiGazete",
+            "channel": "channel_b1_morfagen",
+            "kind": "dataset",
+            "license": "open-hf",
+            "role": "Structured Turkish Official Gazette corpus",
+        },
+        "ResmiGazete_PDF": {
+            "hf_id": "morfagen/ResmiGazete_PDF",
+            "channel": "channel_b1_morfagen",
+            "kind": "dataset",
+            "license": "open-hf",
+            "role": "Official Gazette primary PDF archive",
+        },
+        "Morfagen_TBMM_Tutanak": {
+            "hf_id": "morfagen/Morfagen_TBMM_Tutanak",
+            "channel": "channel_b1_morfagen",
+            "kind": "dataset",
+            "license": "open-hf",
+            "role": "TBMM parliamentary minutes (1937-2024, 1.4M pages) for legislative intent research",
+        },
+        "OngunOCR": {
+            "hf_id": "morfagen/OngunOCR",
+            "channel": "channel_b1_morfagen",
+            "kind": "tool",
+            "license": "open-hf",
+            "role": "Turkish legal OCR pipeline for historical Gazette scans",
+        },
+    }
+
+    @classmethod
+    def get_catalog(cls) -> Dict[str, Dict[str, str]]:
+        return dict(cls.CATALOG)
+
     @staticmethod
     def parse_jsonl_line(line: str) -> GazetteRecord:
         obj = json.loads(line)
@@ -102,7 +144,7 @@ class MorfagenConnector:
     @classmethod
     def stream_year(cls, year: int, limit: Optional[int] = None, timeout: int = 30) -> Iterator[GazetteRecord]:
         url = cls.RG_JSONL_TEMPLATE.format(year=year)
-        req = urllib.request.Request(url, headers={"User-Agent": "lean-tr-law/0.3.3"})
+        req = urllib.request.Request(url, headers={"User-Agent": "lean-tr-law/0.4.1"})
         count = 0
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             for raw_line in resp:
@@ -116,10 +158,14 @@ class MorfagenConnector:
 
     @staticmethod
     def filter_aym_decisions(records: List[GazetteRecord]) -> List[GazetteRecord]:
+        def _is_aym(text: str) -> bool:
+            up = text.replace("i", "I").replace("İ", "I").upper()
+            return "ANAYASA MAHKEMES" in up
+
         return [
             r for r in records
-            if "ANAYASA MAHKEMESİ" in r.kategori.upper()
-            or "ANAYASA MAHKEMESİ" in r.baslik.upper()
+            if _is_aym(r.kategori)
+            or _is_aym(r.baslik)
             or r.bolum.upper() == "YARGI BÖLÜMÜ"
         ]
 
@@ -134,39 +180,136 @@ class BounTabilabConnector:
     CATALOG: Dict[str, Dict[str, str]] = {
         "TabiBERT": {
             "hf_id": "boun-tabilab/TabiBERT",
+            "channel": "channel_b2_boun_tabilab",
             "kind": "model",
             "license": "apache-2.0",
             "role": "Long-context Turkish ModernBERT encoder (Apache-2.0 licensed optional semantic pre-filter)",
         },
         "GNACT": {
             "hf_id": "boun-tabilab/turkish_parliamentary_data",
+            "channel": "channel_b2_boun_tabilab",
             "kind": "dataset",
             "license": "cc-by-nc-sa-4.0",
             "role": "Grand National Assembly Corpus of Turkiye (1920-present legislative history)",
         },
         "PosUD-BOUN": {
             "hf_id": "boun-tabilab/PosUD-BOUN",
+            "channel": "channel_b2_boun_tabilab",
             "kind": "dataset",
             "license": "academic-ud",
             "role": "Morphology & lemma benchmark for gunes_tr_law_parser.py",
         },
         "PosUD-IMST": {
             "hf_id": "boun-tabilab/PosUD-IMST",
+            "channel": "channel_b2_boun_tabilab",
             "kind": "dataset",
             "license": "academic-ud",
             "role": "Secondary Turkish UD morphology benchmark",
         },
         "MultiNLI-TR": {
             "hf_id": "boun-tabilab/MultiNLI-TR",
+            "channel": "channel_b2_boun_tabilab",
             "kind": "dataset",
             "license": "academic",
             "role": "392K Turkish entailment/contradiction benchmark for Lean vs NLI comparison",
+        },
+        "SNLI-TR": {
+            "hf_id": "boun-tabilab/SNLI-TR",
+            "channel": "channel_b2_boun_tabilab",
+            "kind": "dataset",
+            "license": "academic",
+            "role": "Turkish natural language inference benchmark for normative entailment testing",
+        },
+        "Scifact-TR": {
+            "hf_id": "boun-tabilab/Scifact-TR",
+            "channel": "channel_b2_boun_tabilab",
+            "kind": "dataset",
+            "license": "academic",
+            "role": "Turkish claim-evidence verification benchmark",
         },
     }
 
     @classmethod
     def get_catalog(cls) -> Dict[str, Dict[str, str]]:
         return dict(cls.CATALOG)
+
+
+class TreatySourceCatalog:
+    """Channel A2: Official UN Treaty Collection, UN Documents, and Council of Europe primary PDFs."""
+
+    CATALOG: Dict[str, Dict[str, str]] = {
+        "UN_ICCPR_OP": {
+            "url": "https://treaties.un.org/doc/publication/unts/volume%20999/volume-999-i-14668-english.pdf",
+            "channel": "channel_a2_official_treaties",
+            "kind": "primary-pdf",
+            "license": "public-treaty",
+            "role": "ICCPR (53 articles) & First Optional Protocol (14 articles), UNTS Vol. 999",
+        },
+        "UN_GC29": {
+            "url": "https://documents.un.org/api/symbol/access?s=CCPR/C/21/Rev.1/Add.11&l=en&t=pdf",
+            "channel": "channel_a2_official_treaties",
+            "kind": "primary-pdf",
+            "license": "public-un-doc",
+            "role": "UN HRC General Comment No. 29 (States of Emergency, Art. 4)",
+        },
+        "UN_GC32": {
+            "url": "https://documents.un.org/api/symbol/access?s=CCPR/C/GC/32&l=en&t=pdf",
+            "channel": "channel_a2_official_treaties",
+            "kind": "primary-pdf",
+            "license": "public-un-doc",
+            "role": "UN HRC General Comment No. 32 (Fair Trial, Art. 14)",
+        },
+        "UN_GC34": {
+            "url": "https://documents.un.org/api/symbol/access?s=CCPR/C/GC/34&l=en&t=pdf",
+            "channel": "channel_a2_official_treaties",
+            "kind": "primary-pdf",
+            "license": "public-un-doc",
+            "role": "UN HRC General Comment No. 34 (Freedom of Opinion & Expression, Art. 19)",
+        },
+        "COE_ECHR_EN": {
+            "url": "https://www.echr.coe.int/documents/d/echr/convention_ENG",
+            "channel": "channel_a2_official_treaties",
+            "kind": "primary-pdf",
+            "license": "public-treaty",
+            "role": "European Convention on Human Rights (English, 59 articles)",
+        },
+        "COE_ECHR_TR": {
+            "url": "https://www.echr.coe.int/documents/d/echr/convention_TUR",
+            "channel": "channel_a2_official_treaties",
+            "kind": "primary-pdf",
+            "license": "public-treaty",
+            "role": "Avrupa Insan Haklari Sozlesmesi (Turkish, 59 articles, 1:1 EN parity)",
+        },
+    }
+
+    @classmethod
+    def get_catalog(cls) -> Dict[str, Dict[str, str]]:
+        return dict(cls.CATALOG)
+
+
+def get_full_dataset_catalog() -> Dict[str, Dict[str, Dict[str, str]]]:
+    """Return all categorized dataset/model sources across Channels A & B."""
+    return {
+        "channel_a1_official_tr": {
+            "mevzuat_gov_tr": {
+                "url": "https://www.mevzuat.gov.tr",
+                "channel": "channel_a1_official_tr",
+                "kind": "official-statute-portal",
+                "license": "FSEK-m31-public-domain",
+                "role": "Consolidated Turkish statutes & 39 SHA-256 verbatim anchors",
+            },
+            "resmigazete_gov_tr": {
+                "url": "https://www.resmigazete.gov.tr",
+                "channel": "channel_a1_official_tr",
+                "kind": "official-gazette",
+                "license": "FSEK-m31-public-domain",
+                "role": "Daily Official Gazette & Constitutional Court rulings",
+            },
+        },
+        "channel_a2_official_treaties": TreatySourceCatalog.get_catalog(),
+        "channel_b1_morfagen": MorfagenConnector.get_catalog(),
+        "channel_b2_boun_tabilab": BounTabilabConnector.get_catalog(),
+    }
 
 
 def main() -> int:

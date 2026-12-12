@@ -274,11 +274,8 @@ def main() -> int:
     DATA_JSON.write_text(raw_json, encoding="utf-8")
     DOCS_JSON.write_text(raw_json, encoding="utf-8")
 
-    # Emit compact, fast-compiling Lean 4 module
-    # Keep article lists compact as (kanunNo, maxArt, articles) for laws referenced in intra_refs
-    intra_laws = {r["kanun_no"] for r in uniq_intra}
-    lean_laws = [parsed_laws[k] for k in sorted(parsed_laws) if k in intra_laws or parsed_laws[k]["consecutive_from_1"]]
-    lean_laws_list = lean_laws[:120]  # bounded for fast zero-Mathlib `by decide`
+    # Emit complete Lean 4 module covering ALL 250 parsed laws (1:1 parity with data/rg_corpus_audit.json)
+    lean_laws_list = [parsed_laws[k] for k in sorted(parsed_laws)]
 
     lean_law_entries = "\n  , ".join(
         f"⟨{lw['kanun_no']}, {lw['articles']}⟩" for lw in lean_laws_list

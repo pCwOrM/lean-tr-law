@@ -6,7 +6,7 @@ import TrLaw.Logic.Norm
 Copyright 2026 ITouch Systems (Cukurova University Technopark).
 Licensed under the Apache License, Version 2.0.
 
-Implements a bounded Route C legal-reasoning layer that keeps open-textured judicial
+Implements a bounded four-valued legal-reasoning layer that keeps open-textured judicial
 discretion (`acikDoku`), missing factual premises (`eksikOlgu`), and statutory
 normative gaps (`normBoslugu`) strictly distinct from legal violations (`ihlal`)
 and compliance (`saglandi`).

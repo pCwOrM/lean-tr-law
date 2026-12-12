@@ -7,7 +7,7 @@
   "adapted_kernel_theorems": 75,
   "sorry_count": 0,
   "violations": [],
-  "verified_axiom_checks": 421,
+  "verified_axiom_checks": 422,
   "negative_controls_total": 27,
   "negative_controls_passed": 27,
   "golden_vectors_total": 371,
@@ -127,5 +127,5 @@
     "TrLaw/Struct/Basic.lean": 10,
     "TrLaw/Verify.lean": 0
   },
-  "corpus_sha256": "3eb741952e29a292f6f71cd645031fdd7bfaccb290c104e727e2d2f1872d58ef"
+  "corpus_sha256": "f307669d320e0047bbd1edb07c64a69058491bfe3aa96bfc9fd8657f420f0f3f"
 }

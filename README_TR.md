@@ -36,7 +36,7 @@ python -m pytest tests -v
 
 **Gözlemlenen Çıktı (`tools/lean_audit.py`):**
 ```text
-Files: 38 | Total: 424 (349 original TR + 75 adapted CC0) | Axiom checks: 421 | NegControls: 27/27 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
+Files: 38 | Total: 424 (349 original TR + 75 adapted CC0) | Axiom checks: 422 | NegControls: 27/27 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
 ```
 
 ---
