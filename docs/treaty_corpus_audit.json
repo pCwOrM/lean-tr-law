@@ -1,5 +1,5 @@
 {
-  "schema": "lean-tr-law.treaty_corpus_audit.v1",
+  "schema": "lean-tr-law.treaty_corpus_audit.v2",
   "sources": [
     {
       "id": "UN_ICCPR_OP",
@@ -61,14 +61,37 @@
     "gc34_paragraphs": 52
   },
   "cross_references": {
-    "iccpr_internal_total": 40,
+    "iccpr_internal_total": 20,
     "iccpr_internal_unresolved": 0,
-    "echr_internal_total": 68,
+    "echr_internal_total": 33,
     "echr_internal_unresolved": 0,
-    "gc_to_iccpr_total": 173,
+    "gc_to_iccpr_total": 152,
     "gc_to_iccpr_unresolved": 0,
-    "total_checked": 281,
-    "total_resolved": 281,
+    "total_checked": 205,
+    "total_resolved": 205,
+    "source_text_grounded": 205,
+    "manual_spot_checks": {
+      "iccpr_art4_non_derogable_refs": [
+        6,
+        7,
+        8,
+        11,
+        15,
+        16,
+        18
+      ],
+      "iccpr_art20_refs": [],
+      "iccpr_art53_refs": [
+        48
+      ],
+      "echr_art1_refs": [],
+      "echr_art15_non_derogable_refs": [
+        2,
+        3,
+        4,
+        7
+      ]
+    },
     "unresolved_samples": []
   }
 }

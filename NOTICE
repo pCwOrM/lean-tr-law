@@ -56,8 +56,14 @@ Third-Party & Upstream Attributions:
    pinning, and bounded four-valued open-texture boundaries.
 
 5. Community Code Review & Bug Reports (Acknowledgments)
-   We gratefully acknowledge Shasta (@promptitative,
-   https://x.com/promptitative/status/2131593408133112274) for identifying
-   the singleton reading-space reason erasure in
-   `TrLaw.Logic.Hukum.yorumUzayiDegerlendir` (OpenTexture.lean) and suggesting
-   the `| [r] => eval r` fix.
+   - Shasta (@promptitative,
+     https://x.com/promptitative/status/2131593408133112274) for identifying
+     the singleton reading-space reason erasure in
+     `TrLaw.Logic.Hukum.yorumUzayiDegerlendir` (OpenTexture.lean) and suggesting
+     the `| [r] => eval r` fix.
+   - Lukasz Szoszkiewicz (@lszoszk, Adam Mickiewicz University,
+     https://github.com/pCwOrM/lean-tr-law/issues/1) for identifying UNTS Vol. 999
+     reservation leakage and Art. 4(2) parenthetical truncation in
+     `TrLaw/Corpus/TreatyAudit.lean`, and recommending source-article grounding
+     checks (which led to bi-directional kernel verification across ICCPR, ECHR,
+     and UN HRC General Comments plus negative controls NC26-NC27).

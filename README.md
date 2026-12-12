@@ -4,13 +4,13 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Zero_Mathlib)-purple.svg)](lean-toolchain)
-[![Theorems: 416 Verified](https://img.shields.io/badge/Verified_Theorems-416_(341_Original_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
+[![Theorems: 424 Verified](https://img.shields.io/badge/Verified_Theorems-424_(349_Original_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
 [![Scope: What Lean Proves](https://img.shields.io/badge/Scope-What_Lean_Proves-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
-[![Negative Controls: 25/25](https://img.shields.io/badge/Negative_Controls-25%2F25_Rejected-10b981.svg)](NegativeControls)
+[![Negative Controls: 27/27](https://img.shields.io/badge/Negative_Controls-27%2F27_Rejected-10b981.svg)](NegativeControls)
 [![Live Portal](https://img.shields.io/badge/GitHub_Pages-Interactive_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
 [![Turkish README](https://img.shields.io/badge/Dil-Türkçe_README-C8933B.svg)](README_TR.md)
 
-`lean-tr-law` models Turkish statutory law as a **machine-checked formal type system, O(1) structural reference graph, universally quantified L3 statutory calculators, and bounded Route C open-texture logic** compiled directly by Core Lean 4 (`0 sorry`, `0` custom axioms, `0` `native_decide`, zero Mathlib).
+`lean-tr-law` models Turkish statutory law as a **machine-checked formal type system, O(1) structural reference graph, universally quantified executable statutory calculators, and bounded four-valued open-texture logic** compiled directly by Core Lean 4 (`0 sorry`, `0` custom axioms, `0` `native_decide`, zero Mathlib).
 
 * Official Legislative Sources (FSEK Art. 31): `mevzuat.gov.tr` and `resmigazete.gov.tr` (public domain legislative texts under Law No. 5846 Art. 31), pinned with **39/39 SHA-256 verbatim source anchors** in [data/source_anchors.json](data/source_anchors.json).
 * Epistemic Boundary & Reproducibility: [WHAT_LEAN_PROVES.md](WHAT_LEAN_PROVES.md) | [REPRODUCE.md](REPRODUCE.md)
@@ -36,7 +36,7 @@ python -m pytest tests -v
 
 **Observed Output (`tools/lean_audit.py`):**
 ```text
-Files: 38 | Total: 416 (341 original TR + 75 adapted CC0) | Axiom checks: 413 | NegControls: 25/25 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
+Files: 38 | Total: 424 (349 original TR + 75 adapted CC0) | Axiom checks: 421 | NegControls: 27/27 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
 ```
 
 ---
@@ -51,7 +51,7 @@ Files: 38 | Total: 416 (341 original TR + 75 adapted CC0) | Axiom checks: 413 | 
    - `OpenTexture.lean`: Proof-carrying four-valued verdict (`saglandi` / `ihlal` / `belirsiz (.acikDoku | .eksikOlgu | .normBoslugu)` / `catisma`) and finite reading-space evaluator (`yorumUzayiDegerlendir`), keeping open-textured judicial discretion strictly distinct from `false`.
    - `AlgebraicLaw.lean`: Kelsen strict partial order (`irrefl`, `asymm`, `trans`), exact `RatTR` equivalence and ordered algebra, formal Galois connection between obligations and compliant sets (`galois_baglantisi`), WERR `Z/9Z` principal-ideal closure (`zmod9_ideal_add_closed`, `zmod9_ideal_mul_closed`), and general 4-tier piecewise step monotonicity.
    - `Struct/Basic.lean`: Position-witnessed (`idx : Option Nat`) O(1) verification of Turkish `Madde` / `Fikra` / `Bent` cross-references.
-3. Hand-Written Statutory & Treaty-Body Modules (`TrLaw/Acts/`, `341` Original TR Theorems Total with Core Extensions):
+3. Hand-Written Statutory, Treaty-Body & Corpus-Audit Modules (`TrLaw/Acts/` & `TrLaw/Corpus/`, `349` Original TR Theorems Total with Core Extensions):
    - `HumanRightsTreatyBody.lean`: Hand-written Lean 4 models of selected rules from UN HRC General Comments (`GC No. 29`, `GC No. 32`, `GC No. 34` absolute Art. 19(1) opinion), Individual Views (`OP-ICCPR Art. 5` + 180-day follow-up + Art. 46 vs Views bindingness distinction), Concluding Observations (`ICCPR Art. 40` follow-up grades `A`–`E`), and ECHR multi-article bridges (`Art. 35` Protocol No. 15 180d->120d tightening, `Arts. 8–11` isomorphism with `GC No. 34`, inter-regime *lis pendens* mutex, and `Art. 46` -> Turkish `CMK m.311/1-f` / `HMK m.375/1-i` 365-day retrial bridge).
    - `Anayasa1982.lean`: Core constitutional hierarchy (`m.11`, `m.90/5`, `m.104/17`, `m.153/3`) and live 270-day AYM annulment gap/repair proofs.
    - `AnayasaM90AIHS.lean`: AY m.90/5 human-rights treaty supremacy over domestic statutes, non-derogable core overlap (`AY m.15/2`, `ECHR m.15/2`, `ICCPR m.4/2`), AY m.148/3 30-day individual application evaluator, and a 16-cell parametric reading space.
@@ -65,8 +65,10 @@ Files: 38 | Total: 416 (341 original TR + 75 adapted CC0) | Axiom checks: 413 | 
    - `VUK213KDV3065.lean`: Tax Procedure Law 5-year assessment/retention subsumption (`VUK m.114/253` vs `TTK m.82`), tax loss penalty ordering (`m.344`), and exact rational VAT brackets (`1%`, `10%`, `20%`).
    - `FSEK5846TKHK6502.lean`: 70-year copyright term (`m.27`), permanent exemption of official legislation (`m.31`), and Consumer Protection distance withdrawal (`14` / `365` days, `m.48`) and defect presumption (`m.10`, `m.12`).
    - `SurelerHMK6100.lean`: National holidays (Law No. 2429) and Civil Procedure (HMK 6100 m.93/102/104) business-day rollover and judicial recess 7-day extension proofs.
+   - `TrLaw/Corpus/TreatyAudit.lean` (`tools/build_treaty_corpus.py`): Parses 6 official UN/CoE PDFs pinned by SHA-256 (`53/53` ICCPR, `14/14` OP-ICCPR, `59/59` ECHR EN/TR parity, GC 29/32/34) and proves BOTH target existence (`refTargetExists`) and literal verbatim source-text containment (`refGroundedInSource`) for all `205/205` extracted cross-references (`20` ICCPR + `33` ECHR + `152` GC-to-ICCPR), plus explicit regression proofs for ICCPR Art. 4/20/53 and ECHR Art. 1/15.
+   - `TrLaw/Corpus/ResmiGazeteAudit.lean` (`tools/build_rg_corpus_audit.py`): Scans 5 years (`2022-2026`, `16,388` records) of `morfagen/ResmiGazete_Jsonl`, parsing `250` Laws (`146` standalone + `104` amendment) and `700` norm-review AYM decisions (`254` annulment pairs), verifying `14/14` standalone intra-law citations and `13` parser-extracted AYM collision candidates (explicitly marked for legal review against consolidated `mevzuat.gov.tr` texts).
 4. Negative Controls, Differential Parity & Frontier System-2 Auto-Fallback Router:
-   - `NegativeControls/NC01..NC25`: 25 deliberately false legal claims rejected by the Lean 4 kernel (`25/25` verified in CI).
+   - `NegativeControls/NC01..NC27`: 27 deliberately false legal claims rejected by the Lean 4 kernel (`27/27` verified in CI, including `NC26`-`NC27` rejecting fabricated treaty citations not present in source article text).
    - `TrLaw/Eval.lean` + `tools/verify_golden.py`: Compiled `lake exe trlaw_eval` binary verified against Python on **371/371** golden test vectors.
    - `tools/system2_router.py` & `docs/js/system2_router.js`: Grounded in Lean 4 System-1 (`docs/theorem_catalog.json`), running multi-model/multi-key Gemini + OpenRouter auto-fallback cascades with a guaranteed zero-key deterministic Lean 4 brief.
 
@@ -76,7 +78,7 @@ Files: 38 | Total: 416 (341 original TR + 75 adapted CC0) | Axiom checks: 413 | 
 
 - `TrLaw/Acts/` contains hand-written formal models of selected statutory and treaty-body provisions (pinned against `39` verbatim official SHA-256 excerpts in [data/source_anchors.json](data/source_anchors.json)), not an automated full-statute or full-treaty corpus audit.
 - Open-textured judicial standards (good faith, just cause, constitutional proportionality, collision fault shares) remain explicitly marked as `.belirsiz .acikDoku` in `TrLaw/Logic/OpenTexture.lean` and are never treated as machine-decidable (`WHAT_LEAN_PROVES.md`).
-- All runtime checks (`25/25` kernel-rejected negative controls, `371/371` differential golden vectors, and `0` unverified LLM-only claims) are reported separately in [docs/verified_metrics.json](docs/verified_metrics.json).
+- All runtime checks (`27/27` kernel-rejected negative controls, `371/371` differential golden vectors, and `0` unverified LLM-only claims) are reported separately in [docs/verified_metrics.json](docs/verified_metrics.json).
 
 ---
 
@@ -108,3 +110,4 @@ We gratefully acknowledge the open-science communities and researchers whose dat
 - [richardsondx/lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (`MIT`): Inspiration for float-free statutory rational arithmetic (`num/den`) and verbatim statutory quote verification.
 - [mfurkanakinci/lean-turkish-law](https://github.com/mfurkanakinci/lean-turkish-law) (`MIT`): Peer Turkish formal-law project whose open-science benchmarks for negative controls, source-anchor pinning, and bounded open-texture boundaries informed best practices in Phase 2.
 - **Shasta ([`@promptitative`](https://x.com/promptitative/status/2131593408133112274)):** Community code review that identified the singleton `BelirsizlikSebebi` erasure in `yorumUzayiDegerlendir` (`TrLaw/Logic/OpenTexture.lean`) and suggested `| [r] => eval r`.
+- **Lukasz Szoszkiewicz ([`@lszoszk`](https://github.com/pCwOrM/lean-tr-law/issues/1), Adam Mickiewicz University):** Peer review in Issue #1 identifying UNTS Vol. 999 reservation leakage and Art. 4(2) parenthetical truncation in `TrLaw/Corpus/TreatyAudit.lean`, and recommending source-article text grounding (implemented in v0.4.1 with bi-directional kernel verification across ICCPR, ECHR, and UN HRC General Comments plus `NC26`-`NC27`).

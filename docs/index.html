@@ -6,22 +6,22 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://openrouter.ai http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <title>lean-tr-law | Türk Mevzuatı İçin Makine Onaylı Doğrulama Stüdyosu</title>
-<meta name="description" content="Machine-checked legal verification studio for Turkish statutory law in pure Core Lean 4 (v4.21.0, zero Mathlib, 0 sorry): 416 theorems (341 original TR + 75 CC0-1.0), 413/413 axiom audits, 25/25 negative controls, 371/371 golden parity vectors, Official Gazette and UN/CoE corpus audits.">
+<meta name="description" content="Machine-checked legal verification studio for Turkish statutory law in pure Core Lean 4 (v4.21.0, zero Mathlib, 0 sorry): 424 theorems (349 original TR + 75 CC0-1.0), 421/421 axiom audits, 27/27 negative controls, 371/371 golden parity vectors, Official Gazette and source-grounded UN/CoE corpus audits.">
 <link rel="canonical" href="https://pcworm.github.io/lean-tr-law/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="lean-tr-law">
 <meta property="og:url" content="https://pcworm.github.io/lean-tr-law/">
-<meta property="og:title" content="lean-tr-law v0.4.0 | Machine-Checked Turkish Statutory Law in Core Lean 4">
-<meta property="og:description" content="416 kernel-checked theorems (341 original TR + 75 CC0-1.0), 0 sorry, 413/413 axiom audits, 25/25 negative controls, 371/371 parity vectors, Official Gazette &amp; UN/CoE PDF corpus audits.">
+<meta property="og:title" content="lean-tr-law v0.4.1 | Machine-Checked Turkish Statutory Law in Core Lean 4">
+<meta property="og:description" content="424 kernel-checked theorems (349 original TR + 75 CC0-1.0), 0 sorry, 421/421 axiom audits, 27/27 negative controls, 371/371 parity vectors, Official Gazette &amp; source-grounded UN/CoE PDF corpus audits.">
 <meta property="og:image" content="https://pcworm.github.io/lean-tr-law/assets/og-card.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="lean-tr-law v0.4.0 verification studio summary card showing 416 theorems, 413/413 axiom audits, 25/25 negative controls, and 371/371 golden parity vectors in Core Lean 4">
+<meta property="og:image:alt" content="lean-tr-law v0.4.1 verification studio summary card showing 424 theorems, 421/421 axiom audits, 27/27 negative controls, and 371/371 golden parity vectors in Core Lean 4">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@pCwOrM">
-<meta name="twitter:title" content="lean-tr-law v0.4.0 | Machine-Checked Turkish Statutory Law in Core Lean 4">
-<meta name="twitter:description" content="416 kernel-checked theorems (341 original TR + 75 CC0-1.0), 0 sorry, 413/413 axiom audits, 25/25 negative controls, 371/371 parity vectors, Official Gazette &amp; UN/CoE PDF corpus audits.">
+<meta name="twitter:title" content="lean-tr-law v0.4.1 | Machine-Checked Turkish Statutory Law in Core Lean 4">
+<meta name="twitter:description" content="424 kernel-checked theorems (349 original TR + 75 CC0-1.0), 0 sorry, 421/421 axiom audits, 27/27 negative controls, 371/371 parity vectors, Official Gazette &amp; source-grounded UN/CoE PDF corpus audits.">
 <meta name="twitter:image" content="https://pcworm.github.io/lean-tr-law/assets/og-card.png">
 <meta name="twitter:image:alt" content="lean-tr-law v0.4.0 verification studio summary card">
 <link rel="stylesheet" href="css/portal.css">
@@ -30,7 +30,7 @@
 <div class="wrap">
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.4.0</span></a>
+      <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.4.1</span></a>
       <button class="menu-toggle" id="menuToggleBtn" aria-expanded="false" onclick="toggleMobileMenu()" data-tr="Menü" data-en="Menu">Menü</button>
       <nav class="nav-links" id="portalNavLinks">
         <a class="btn primary active-page" href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a>
@@ -60,19 +60,19 @@
 
   <section class="kpi-row">
     <div class="kpi">
-      <div class="val" id="kpiThms">416</div>
-      <div class="lbl" id="lblThms" data-tr="341 Özgün TR + 75 CC0 (0 sorry)" data-en="341 Original TR + 75 CC0 (0 sorry)">341 Özgün TR + 75 CC0 (0 sorry)</div>
+      <div class="val" id="kpiThms">424</div>
+      <div class="lbl" id="lblThms" data-tr="349 Özgün TR + 75 CC0 (0 sorry)" data-en="349 Original TR + 75 CC0 (0 sorry)">349 Özgün TR + 75 CC0 (0 sorry)</div>
     </div>
     <div class="kpi teal">
       <div class="val" id="kpiFiles">38</div>
       <div class="lbl" id="lblFiles" data-tr="Derlenen Lean 4 Modülü (Sıfır Mathlib)" data-en="Lean 4 Modules (Zero Mathlib)">Derlenen Lean 4 Modülü (Sıfır Mathlib)</div>
     </div>
     <div class="kpi">
-      <div class="val" id="kpiAxioms">413 / 413</div>
+      <div class="val" id="kpiAxioms">421 / 421</div>
       <div class="lbl" id="lblAxioms" data-tr="Standart Aksiyom Denetimi (#print axioms)" data-en="Standard Axiom Audit (#print axioms)">Standart Aksiyom Denetimi (#print axioms)</div>
     </div>
     <div class="kpi teal">
-      <div class="val" id="kpiNC">25/25 · 371/371</div>
+      <div class="val" id="kpiNC">27/27 · 371/371</div>
       <div class="lbl" id="lblNC" data-tr="Negatif Kontrol &amp; Altın Vektör" data-en="Negative Controls &amp; Golden Parity">Negatif Kontrol &amp; Altın Vektör</div>
     </div>
     <div class="kpi">
@@ -367,7 +367,7 @@
 
     <div class="card teal-top">
       <h2 data-tr="Uluslararası Antlaşma Külliyatı Denetimi (UNTS · UN Docs · CoE)" data-en="International Treaty Corpus Audit (UNTS · UN Docs · CoE)">Uluslararası Antlaşma Külliyatı Denetimi (UNTS · UN Docs · CoE)</h2>
-      <p class="desc" id="treatyCorpusSummary" data-tr="6 resmî PDF ayrıştırıldı: 53/53 ICCPR, 14/14 OP-ICCPR, 59/59 AİHS EN↔TR eşliği, 281/281 atıf çözümlendi (TreatyAudit.lean)." data-en="6 official PDFs parsed: 53/53 ICCPR, 14/14 OP-ICCPR, 59/59 ECHR EN↔TR parity, 281/281 cross-references resolved (TreatyAudit.lean).">6 resmî PDF ayrıştırıldı: 53/53 ICCPR, 14/14 OP-ICCPR, 59/59 AİHS EN↔TR eşliği, 281/281 atıf çözümlendi (<code>TreatyAudit.lean</code>).</p>
+      <p class="desc" id="treatyCorpusSummary" data-tr="6 resmî PDF ayrıştırıldı: 53/53 ICCPR, 14/14 OP-ICCPR, 59/59 AİHS EN↔TR eşliği, 205/205 atıf hem hedef varlığı hem kaynak madde metninde birebir geçme şartıyla Lean 4 çekirdeğinde kanıtlandı (TreatyAudit.lean)." data-en="6 official PDFs parsed: 53/53 ICCPR, 14/14 OP-ICCPR, 59/59 ECHR EN↔TR parity, 205/205 cross-references proved in Lean 4 for BOTH target existence and literal source-article containment (TreatyAudit.lean).">6 resmî PDF ayrıştırıldı: 53/53 ICCPR, 14/14 OP-ICCPR, 59/59 AİHS EN↔TR eşliği, 205/205 atıf hem hedef varlığı hem kaynak madde metninde birebir geçme şartıyla Lean 4 çekirdeğinde kanıtlandı (<code>TreatyAudit.lean</code>).</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th data-tr="Belge" data-en="Document">Belge</th><th data-tr="Sayfa" data-en="Pages">Sayfa</th><th data-tr="SHA-256 Özeti" data-en="SHA-256 Digest">SHA-256 Özeti</th><th data-tr="Resmî PDF" data-en="Official PDF">Resmî PDF</th></tr></thead>

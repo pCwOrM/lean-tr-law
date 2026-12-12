@@ -4,13 +4,13 @@
 
 [![Lisans: Apache-2.0](https://img.shields.io/badge/Lisans-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Sıfır_Mathlib)-purple.svg)](lean-toolchain)
-[![Doğrulanmış Teorem: 416](https://img.shields.io/badge/Doğrulanmış_Teorem-416_(341_Özgün_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
+[![Doğrulanmış Teorem: 424](https://img.shields.io/badge/Doğrulanmış_Teorem-424_(349_Özgün_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
 [![Kapsam: Lean Neyi Kanıtlar](https://img.shields.io/badge/Kapsam-Lean_Neyi_Kanıtlar-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
-[![Negatif Kontrol: 25/25](https://img.shields.io/badge/Negatif_Kontrol-25%2F25_Reddedildi-10b981.svg)](NegativeControls)
+[![Negatif Kontrol: 27/27](https://img.shields.io/badge/Negatif_Kontrol-27%2F27_Reddedildi-10b981.svg)](NegativeControls)
 [![Canlı Portal](https://img.shields.io/badge/GitHub_Pages-Etkileşimli_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
 [![English README](https://img.shields.io/badge/Lang-English_README-C8933B.svg)](README.md)
 
-`lean-tr-law`, Türk mevzuatını istatistiksel LLM tahminlerine bırakmak yerine doğrudan **Core Lean 4 tip kuramı çekirdeği** (`0 sorry`, `0` özel aksiyom, `0` `native_decide`, sıfır Mathlib) tarafından derlenip kanıtlanan biçimsel bir mantık, O(1) yapı grafı, evrensel L3 hesaplayıcıları ve sınırlı Rota C açık doku mantığı olarak modeller.
+`lean-tr-law`, Türk mevzuatını istatistiksel LLM tahminlerine bırakmak yerine doğrudan **Core Lean 4 tip kuramı çekirdeği** (`0 sorry`, `0` özel aksiyom, `0` `native_decide`, sıfır Mathlib) tarafından derlenip kanıtlanan biçimsel bir mantık, O(1) yapı grafı, evrensel çalıştırılabilir kanun hesaplayıcıları ve sınırlı dört değerli açık doku mantığı olarak modeller.
 
 * Resmî Mevzuat Kaynakları (FSEK m.31): `mevzuat.gov.tr` ve `resmigazete.gov.tr` (5846 sayılı FSEK m.31 gereği telif dışı resmî metinler), [data/source_anchors.json](data/source_anchors.json) içinde **39/39 SHA-256 birebir kaynak çıpası** ile mühürlenmiştir.
 * Kapsam Sınırı ve Tekrarlanabilirlik: [WHAT_LEAN_PROVES.md](WHAT_LEAN_PROVES.md) | [REPRODUCE.md](REPRODUCE.md)
@@ -36,7 +36,7 @@ python -m pytest tests -v
 
 **Gözlemlenen Çıktı (`tools/lean_audit.py`):**
 ```text
-Files: 38 | Total: 416 (341 original TR + 75 adapted CC0) | Axiom checks: 413 | NegControls: 25/25 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
+Files: 38 | Total: 424 (349 original TR + 75 adapted CC0) | Axiom checks: 421 | NegControls: 27/27 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
 ```
 
 ---
@@ -51,7 +51,7 @@ Files: 38 | Total: 416 (341 original TR + 75 adapted CC0) | Axiom checks: 413 | 
    - `OpenTexture.lean`: 4-değerli kanıt-taşıyan hüküm tipi (`saglandi`, `ihlal`, `belirsiz (.acikDoku | .eksikOlgu | .normBoslugu)`, `catisma`) ve sonlu yorum uzayı değerlendiricisi (`yorumUzayiDegerlendir`).
    - `AlgebraicLaw.lean`: 6-katmanlı Kelsen hiyerarşisinin katı kısmi sıralaması, kesin `RatTR` denklik/sıralama cebiri, formal Galois bağlantısı (`galois_baglantisi`), WERR `Z/9Z` asal ideal kapalılığı ve genel 4-basamaklı kademeli monotonluk.
    - `Struct/Basic.lean`: `idx : Option Nat` pozisyon tanığıyla O(1) atıf doğrulama (`Atif.tum_saglam`).
-3. El Yazması Kanun ve Antlaşma Organı Modülleri (`TrLaw/Acts/`, Çekirdek Uzantılarla Birlikte `341` Özgün TR Teoremi):
+3. El Yazması Kanun, Antlaşma Organı ve Külliyat Denetimi Modülleri (`TrLaw/Acts/` ve `TrLaw/Corpus/`, Çekirdek Uzantılarla Birlikte `349` Özgün TR Teoremi):
    - `HumanRightsTreatyBody.lean`: BM İnsan Hakları Komitesi Genel Yorumları (`GC No. 29`, `GC No. 32`, `GC No. 34` mutlak m.19/1 kanaat hakkı), Bireysel Başvuru Görüşleri (`OP-ICCPR m.5` + 180 günlük takip + bağlayıcılık ayrımı), Sonuç Gözlemleri (`ICCPR m.40` takip notları `A`–`E`) ve AİHS çok-maddeli köprüleri (`m.35` Protokol 15 ile 180->120 gün daralması, `m.8–11` ile `GC No. 34` izomorfizmi, rejimler arası derdestlik dışlaması ve `m.46` -> `CMK m.311/1-f` / `HMK m.375/1-i` 365 günlük yargılamanın yenilenmesi köprüsü) için seçilmiş kuralların el yazması Lean 4 modelleri.
    - `Anayasa1982.lean`: m.11, m.90/5, m.104/17, m.153/3 hiyerarşi ve 270 günlük AYM erteleme boşluğu/onarım ispatları.
    - `AnayasaM90AIHS.lean`: AY m.90/5 temel hak antlaşmalarının kanunlara üstünlüğü, AY m.15/2 × AİHS m.15/2 × ICCPR m.4/2 dokunulmaz çekirdek haklar örtüşmesi, AY m.148/3 30 günlük bireysel başvuru değerlendiricisi ve 16 hücreli parametrik yorum uzayı.
@@ -65,8 +65,10 @@ Files: 38 | Total: 416 (341 original TR + 75 adapted CC0) | Axiom checks: 413 | 
    - `VUK213KDV3065.lean`: VUK m.114/253 5 yıllık sürelerin TTK m.82 (10 yıl) altında kapsanması, m.344 vergi ziyaı katsayıları ve KDV m.28 kesin rasyonel oranları (`%1`, `%10`, `%20`).
    - `FSEK5846TKHK6502.lean`: FSEK m.27 (70 yıl) ve m.31 resmî mevzuat serbestisi; TKHK m.48 mesafeli sözleşme cayma hakkı (`14` / `365` gün) ve m.10/12 ayıp karinesi.
    - `SurelerHMK6100.lean`: 2429 s.K. ulusal bayramlar ve HMK 6100 m.93/102/104 adli tatil + 7 günlük süre uzaması ispatları.
+   - `TrLaw/Corpus/TreatyAudit.lean` (`tools/build_treaty_corpus.py`): SHA-256 ile mühürlü 6 resmî BM/Avrupa Konseyi PDF'ini ayrıştırır (`53/53` ICCPR, `14/14` OP-ICCPR, `59/59` AİHS EN/TR eşliği, GC 29/32/34) ve çıkarılan `205/205` atfın tamamında (`20` ICCPR + `33` AİHS + `152` GC→ICCPR) hem hedef madde varlığını (`refTargetExists`) hem de kaynak madde metninde birebir geçme şartını (`refGroundedInSource`) Lean 4 çekirdeğinde kanıtlar.
+   - `TrLaw/Corpus/ResmiGazeteAudit.lean` (`tools/build_rg_corpus_audit.py`): `morfagen/ResmiGazete_Jsonl` 2022–2026 dönemini (`16.388` kayıt, `250` Kanun, `700` norm denetimi AYM kararı, `254` iptal çifti) tarayıp `14/14` müstakil kanun içi atfı ve `13` ayrıştırıcı kaynaklı AYM çakışma adayını (konsolide `mevzuat.gov.tr` metinlerine karşı hukukçu doğrulamasına tabi aday olarak) denetler.
 4. Negatif Kontroller, Çapraz Eşitlik ve Frontier Sistem-2 Yönlendirici:
-   - `NegativeControls/NC01..NC25`: Lean 4 çekirdeğinin reddettiği 25 kasıtlı yanlış iddia (`25/25` CI doğrulamalı).
+   - `NegativeControls/NC01..NC27`: Lean 4 çekirdeğinin reddettiği 27 kasıtlı yanlış iddia (`27/27` CI doğrulamalı; `NC26`–`NC27` kaynak metinde geçmeyen sahte antlaşma atıflarını çekirdekten reddeder).
    - `TrLaw/Eval.lean` + `tools/verify_golden.py`: `lake exe trlaw_eval` ikilisi ile Python arasında **371/371** altın vektör eşitliği.
    - `tools/system2_router.py` & `docs/js/system2_router.js`: Lean 4 Sistem-1 dayanaklı, 8-modelli Gemini + OpenRouter otomatik yedeklemeli Frontier Sistem-2 yönlendirici (sıfır-anahtar fallback garantili).
    - `tools/gunes_tr_law_parser.py` & `tools/data_connectors.py`: Deterministik `O(L)` Türkçe ayrıştırıcı + Kanal A (`mevzuat.gov.tr` / `resmigazete.gov.tr` + `TabiBERT`) ve Kanal B (`morfagen` + `boun-tabilab`) bağlayıcıları.
@@ -108,3 +110,4 @@ Bu çalışmanın veri, dil modeli, kıyaslama ve biçimsel hukuk mantığı tem
 - **[richardsondx/lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (`MIT`):** Kayan noktasız kesin rasyonel kesir (`num/den`) ve birebir resmi metin alıntısı doğrulama desenleri için.
 - **[mfurkanakinci/lean-turkish-law](https://github.com/mfurkanakinci/lean-turkish-law) (`MIT`):** Negatif kontroller, kaynak SHA-256 çıpaları ve sınırlı dört değerli açık doku sınırları alanındaki açık bilim kıyaslama pratikleri için.
 - **Shasta ([`@promptitative`](https://x.com/promptitative/status/2131593408133112274)):** `TrLaw/Logic/OpenTexture.lean` içindeki `yorumUzayiDegerlendir` fonksiyonunda tekil okuma `BelirsizlikSebebi` silinmesini tespit edip `| [r] => eval r` düzeltmesini önerdiği topluluk kod incelemesi için.
+- **Łukasz Szoszkiewicz ([`@lszoszk`](https://github.com/pCwOrM/lean-tr-law/issues/1), Adam Mickiewicz Üniversitesi):** Issue #1 kapsamında `TrLaw/Corpus/TreatyAudit.lean` içindeki UNTS Vol. 999 çekince sızması ile m.4(2) parantez kesintisini tespit ettiği ve kaynak-madde metin topraklamasını önerdiği (v0.4.1'de çift yönlü çekirdek doğrulaması ve `NC26`–`NC27` ile uygulanan) hakem incelemesi için.

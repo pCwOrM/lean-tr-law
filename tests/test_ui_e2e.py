@@ -128,7 +128,7 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
         page.on("pageerror", lambda err: page_errors.append(str(err)))
 
         page.goto(f"{portal_url}/index.html", wait_until="networkidle")
-        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '416'")
+        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '424'")
 
         # Tab 1: System-2 Query & Key management
         page.locator("button:has-text('TMK Saklı Pay')").click()
@@ -207,13 +207,13 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
         page.locator("button.tab-btn[onclick*='tabCatalog']").click()
         metrics = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
         assert metrics["sw"] <= metrics["iw"] + 1
-        assert "416 / 416" in page.locator("#thmCountLbl").inner_text()
+        assert "424 / 424" in page.locator("#thmCountLbl").inner_text()
 
         page.locator("#thmOrigin").select_option("original_trlaw")
-        assert "341 / 416" in page.locator("#thmCountLbl").inner_text()
+        assert "349 / 424" in page.locator("#thmCountLbl").inner_text()
 
         page.locator("#thmOrigin").select_option("adapted_cc0")
-        assert "75 / 416" in page.locator("#thmCountLbl").inner_text()
+        assert "75 / 424" in page.locator("#thmCountLbl").inner_text()
 
         page.locator("#thmOrigin").select_option("all")
         page.locator("#thmSearch").fill("Hierarchy")
@@ -364,7 +364,7 @@ def test_bilingual_tr_en_completeness(portal_url: str) -> None:
 
         # 1) Live TR -> EN -> TR switching on index.html
         page.goto(f"{portal_url}/index.html", wait_until="networkidle")
-        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '416'")
+        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '424'")
         assert "Özgün TR" in page.locator("#lblThms").inner_text()
         page.locator("#langBtn").click()
         assert "Original TR" in page.locator("#lblThms").inner_text()

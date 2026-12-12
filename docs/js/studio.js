@@ -450,8 +450,8 @@
       const ins = treatyAuditData.instruments;
       const cr = treatyAuditData.cross_references;
       $("treatyCorpusSummary").textContent = isEn
-        ? `${(treatyAuditData.sources || []).length} official PDFs: ${ins.iccpr_articles}/53 ICCPR, ${ins.op_iccpr_articles}/14 OP-ICCPR, ${ins.echr_en_articles}/${ins.echr_tr_articles} ECHR EN↔TR parity, GC 29/32/34 (${ins.gc29_paragraphs}/${ins.gc32_paragraphs}/${ins.gc34_paragraphs} paras), ${cr.total_resolved}/${cr.total_checked} cross-references resolved.`
-        : `${(treatyAuditData.sources || []).length} resmî PDF: ${ins.iccpr_articles}/53 ICCPR, ${ins.op_iccpr_articles}/14 OP-ICCPR, ${ins.echr_en_articles}/${ins.echr_tr_articles} AİHS EN↔TR eşliği, GC 29/32/34 (${ins.gc29_paragraphs}/${ins.gc32_paragraphs}/${ins.gc34_paragraphs} paragraf), ${cr.total_resolved}/${cr.total_checked} atıf çözümlendi.`;
+        ? `${(treatyAuditData.sources || []).length} official PDFs: ${ins.iccpr_articles}/53 ICCPR, ${ins.op_iccpr_articles}/14 OP-ICCPR, ${ins.echr_en_articles}/${ins.echr_tr_articles} ECHR EN↔TR parity, GC 29/32/34 (${ins.gc29_paragraphs}/${ins.gc32_paragraphs}/${ins.gc34_paragraphs} paras), ${cr.total_resolved}/${cr.total_checked} cross-references proved (target + verbatim source-text grounded).`
+        : `${(treatyAuditData.sources || []).length} resmî PDF: ${ins.iccpr_articles}/53 ICCPR, ${ins.op_iccpr_articles}/14 OP-ICCPR, ${ins.echr_en_articles}/${ins.echr_tr_articles} AİHS EN↔TR eşliği, GC 29/32/34 (${ins.gc29_paragraphs}/${ins.gc32_paragraphs}/${ins.gc34_paragraphs} paragraf), ${cr.total_resolved}/${cr.total_checked} atıf hedef + kaynak madde metniyle çift yönlü kanıtlandı.`;
     }
   }
 

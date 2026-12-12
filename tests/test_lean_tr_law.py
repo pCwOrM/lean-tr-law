@@ -87,18 +87,28 @@ def test_lean_audit_zero_sorry_zero_violations():
     assert res["violations"] == []
     assert res["sorry_count"] == 0
     assert res["files_checked"] == 38
-    assert res["total_theorems"] == 416
-    assert res["original_trlaw_theorems"] == 341
+    assert res["total_theorems"] == 424
+    assert res["original_trlaw_theorems"] == 349
     assert res["adapted_kernel_theorems"] == 75
-    assert res["verified_axiom_checks"] == 413
-    assert res["negative_controls_total"] == 25
-    assert res["negative_controls_passed"] == 25
+    assert res["verified_axiom_checks"] == 421
+    assert res["negative_controls_total"] == 27
+    assert res["negative_controls_passed"] == 27
     assert res["golden_vectors_total"] == 371
     assert res["golden_vectors_passed"] == 371
     assert res["source_anchors_total"] == 39
     assert res["source_anchors_verified"] == 39
-    assert res["corpus_audit"]["treaty_corpus"]["instruments"]["iccpr_articles"] == 53
-    assert res["corpus_audit"]["treaty_corpus"]["instruments"]["echr_en_tr_parity"] is True
+    tc = res["corpus_audit"]["treaty_corpus"]
+    assert tc["instruments"]["iccpr_articles"] == 53
+    assert tc["instruments"]["echr_en_tr_parity"] is True
+    assert tc["cross_references"]["total_checked"] == 205
+    assert tc["cross_references"]["total_resolved"] == 205
+    assert tc["cross_references"]["source_text_grounded"] == 205
+    spots = tc["cross_references"]["manual_spot_checks"]
+    assert spots["iccpr_art4_non_derogable_refs"] == [6, 7, 8, 11, 15, 16, 18]
+    assert spots["iccpr_art20_refs"] == []
+    assert spots["iccpr_art53_refs"] == [48]
+    assert spots["echr_art1_refs"] == []
+    assert spots["echr_art15_non_derogable_refs"] == [2, 3, 4, 7]
     assert res["corpus_audit"]["resmi_gazete_corpus"]["laws_parsed"] >= 200
     assert res["corpus_audit"]["resmi_gazete_corpus"]["aym_annulment_pairs"] >= 100
 

@@ -1,7 +1,7 @@
 {
   "repo": "pCwOrM/lean-tr-law",
-  "total_theorems": 416,
-  "original_trlaw_theorems": 341,
+  "total_theorems": 424,
+  "original_trlaw_theorems": 349,
   "adapted_kernel_theorems": 75,
   "theorems": [
     {
@@ -1741,52 +1741,108 @@
       "origin": "original_trlaw"
     },
     {
+      "name": "isPrefixChars_drop_implies_containsChars",
+      "module": "TrLaw.Corpus.TreatyAudit",
+      "file": "TrLaw/Corpus/TreatyAudit.lean",
+      "line": 56,
+      "origin": "original_trlaw"
+    },
+    {
       "name": "iccpr_53_articles_parsed",
       "module": "TrLaw.Corpus.TreatyAudit",
       "file": "TrLaw/Corpus/TreatyAudit.lean",
-      "line": 324,
+      "line": 549,
       "origin": "original_trlaw"
     },
     {
       "name": "op_iccpr_14_articles_parsed",
       "module": "TrLaw.Corpus.TreatyAudit",
       "file": "TrLaw/Corpus/TreatyAudit.lean",
-      "line": 327,
+      "line": 552,
       "origin": "original_trlaw"
     },
     {
       "name": "echr_en_tr_59_articles_parity",
       "module": "TrLaw.Corpus.TreatyAudit",
       "file": "TrLaw/Corpus/TreatyAudit.lean",
-      "line": 330,
+      "line": 555,
       "origin": "original_trlaw"
     },
     {
       "name": "iccpr_internal_refs_audit",
       "module": "TrLaw.Corpus.TreatyAudit",
       "file": "TrLaw/Corpus/TreatyAudit.lean",
-      "line": 333,
+      "line": 558,
       "origin": "original_trlaw"
     },
     {
       "name": "echr_internal_refs_audit",
       "module": "TrLaw.Corpus.TreatyAudit",
       "file": "TrLaw/Corpus/TreatyAudit.lean",
-      "line": 335,
+      "line": 560,
       "origin": "original_trlaw"
     },
     {
       "name": "gc_to_iccpr_refs_audit",
       "module": "TrLaw.Corpus.TreatyAudit",
       "file": "TrLaw/Corpus/TreatyAudit.lean",
-      "line": 337,
+      "line": 562,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "iccpr_art4_derogation_refs_complete",
+      "module": "TrLaw.Corpus.TreatyAudit",
+      "file": "TrLaw/Corpus/TreatyAudit.lean",
+      "line": 564,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "iccpr_art20_has_no_internal_refs",
+      "module": "TrLaw.Corpus.TreatyAudit",
+      "file": "TrLaw/Corpus/TreatyAudit.lean",
+      "line": 568,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "iccpr_art53_cites_only_art48",
+      "module": "TrLaw.Corpus.TreatyAudit",
+      "file": "TrLaw/Corpus/TreatyAudit.lean",
+      "line": 572,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "echr_art1_has_no_internal_refs",
+      "module": "TrLaw.Corpus.TreatyAudit",
+      "file": "TrLaw/Corpus/TreatyAudit.lean",
+      "line": 576,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "echr_art15_derogation_refs_complete",
+      "module": "TrLaw.Corpus.TreatyAudit",
+      "file": "TrLaw/Corpus/TreatyAudit.lean",
+      "line": 580,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "fabricated_iccpr_art20_ref_rejected",
+      "module": "TrLaw.Corpus.TreatyAudit",
+      "file": "TrLaw/Corpus/TreatyAudit.lean",
+      "line": 584,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "fabricated_echr_art1_ref_rejected",
+      "module": "TrLaw.Corpus.TreatyAudit",
+      "file": "TrLaw/Corpus/TreatyAudit.lean",
+      "line": 588,
       "origin": "original_trlaw"
     },
     {
       "name": "treaty_corpus_refs_nonempty",
       "module": "TrLaw.Corpus.TreatyAudit",
       "file": "TrLaw/Corpus/TreatyAudit.lean",
-      "line": 339,
+      "line": 591,
       "origin": "original_trlaw"
     },
     {
