@@ -69,7 +69,7 @@ def test_all_pages_responsive_and_clean(portal_url: str, vp_name: str, viewport:
                 const iw = window.innerWidth;
                 const sw = document.documentElement.scrollWidth;
                 const bad = [];
-                document.querySelectorAll("h1,h2,h3,p,a,button,table,pre,.card,.status-pill,.kpi,.member,.flow-step,input,select,textarea,code").forEach(el => {
+                document.querySelectorAll("h1,h2,h3,p,a,button,table,pre,.card,.status-pill,.kpi,.member,.flow-step,input,select,textarea,code,video,img,iframe,.video-shell").forEach(el => {
                     if (el.offsetParent === null) return;
                     const r = el.getBoundingClientRect();
                     if (r.right > iw + 2 && !el.closest(".table-wrap") && !el.closest("pre") && !el.closest(".out-box")) {
@@ -432,7 +432,7 @@ def test_deep_mobile_ergonomics_all_tabs_and_accordions(portal_url: str) -> None
       const clipped = [];
       const smallTargets = [];
       const iosZoomInputs = [];
-      document.querySelectorAll('h1,h2,h3,p,a,button,input,select,textarea,pre,.card,.kpi,.badge,.member,code').forEach(el => {
+      document.querySelectorAll('h1,h2,h3,p,a,button,input,select,textarea,pre,.card,.kpi,.badge,.member,code,video,img,iframe,.video-shell').forEach(el => {
         const r = el.getBoundingClientRect();
         if (r.width === 0 || r.height === 0) return;
         const st = getComputedStyle(el);

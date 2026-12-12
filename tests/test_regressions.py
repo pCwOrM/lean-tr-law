@@ -253,6 +253,7 @@ def test_regression_internal_html_links_and_anchors_valid():
                 page_part, anchor = href.split("#", 1)
             else:
                 page_part, anchor = href, ""
+            page_part = page_part.split("?", 1)[0]
             if page_part.endswith(".html"):
                 if page_part not in pages:
                     broken.append((src_name, href))
