@@ -16,6 +16,7 @@ from playwright.sync_api import sync_playwright
 DOCS_DIR = Path(__file__).resolve().parent.parent / "docs"
 PAGES = ["index.html", "kilavuz.html", "teknoloji.html", "halk-dili.html", "ecosystem.html"]
 VIEWPORTS = [
+    ("xs-mobile", {"width": 320, "height": 568}),
     ("mobile", {"width": 375, "height": 812}),
     ("tablet", {"width": 768, "height": 1024}),
     ("desktop", {"width": 1440, "height": 900}),
@@ -63,22 +64,50 @@ def test_all_pages_responsive_and_clean(portal_url: str, vp_name: str, viewport:
 
         for pg in PAGES:
             page.goto(f"{portal_url}/{pg}", wait_until="networkidle")
-            metrics = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
+            page.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
+            metrics = page.evaluate("""() => {
+                const iw = window.innerWidth;
+                const sw = document.documentElement.scrollWidth;
+                const bad = [];
+                document.querySelectorAll("h1,h2,h3,p,a,button,table,pre,.card,.status-pill,.kpi,.member,.flow-step,input,select,textarea,code").forEach(el => {
+                    if (el.offsetParent === null) return;
+                    const r = el.getBoundingClientRect();
+                    if (r.right > iw + 2 && !el.closest(".table-wrap") && !el.closest("pre") && !el.closest(".out-box")) {
+                        bad.push({tag: el.tagName, cls: String(el.className), right: Math.round(r.right), iw});
+                    }
+                });
+                const smallTaps = [];
+                if (iw === 375) {
+                    document.querySelectorAll("button, .btn, .tab-btn, .preset-btn, summary, .copy-btn").forEach(el => {
+                        if (el.offsetParent === null) return;
+                        const r = el.getBoundingClientRect();
+                        if (r.height > 0 && r.height < 36) {
+                            smallTaps.push({tag: el.tagName, cls: String(el.className), h: Math.round(r.height), txt: (el.innerText||"").slice(0,25)});
+                        }
+                    });
+                }
+                return {sw, iw, bad, smallTaps};
+            }""")
             assert metrics["sw"] <= metrics["iw"] + 1, (
                 f"Horizontal overflow on {pg} at {vp_name}: scrollWidth={metrics['sw']} > innerWidth={metrics['iw']}"
             )
+            assert not metrics["bad"], f"Element overflow on {pg} at {vp_name}: {metrics['bad']}"
+            assert not metrics["smallTaps"], f"Small touch targets (<36px) on {pg}: {metrics['smallTaps']}"
+
             body_text = page.inner_text("body")
             assert "ticari" not in body_text.lower(), f"Forbidden word 'Ticari' found on {pg}"
             assert "commercial" not in body_text.lower(), f"Forbidden word 'Commercial' found on {pg}"
             if pg in ("teknoloji.html", "ecosystem.html"):
                 assert "BSL 1.1" in body_text, f"BSL 1.1 missing on {pg}"
 
-            if vp_name == "mobile":
+            if viewport["width"] <= 860:
                 toggle = page.locator("#menuToggleBtn")
                 nav = page.locator("#portalNavLinks")
                 assert toggle.is_visible(), f"Mobile menu toggle hidden on {pg}"
                 toggle.click()
                 assert "open" in (nav.get_attribute("class") or ""), f"Mobile menu did not open on {pg}"
+                open_sw = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
+                assert open_sw["sw"] <= open_sw["iw"] + 1, f"Overflow with mobile menu open on {pg} at {vp_name}"
                 toggle.click()
 
         assert not console_errors, f"Console errors at {vp_name}: {console_errors}"
@@ -251,4 +280,59 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
 
         assert not console_errors, f"Console errors during functional test: {console_errors}"
         assert not page_errors, f"Page errors during functional test: {page_errors}"
+        browser.close()
+
+
+def test_all_subpages_interactive_links_copy_and_i18n(portal_url: str) -> None:
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(viewport={"width": 375, "height": 812})
+        page = context.new_page()
+
+        # 1) Verify every internal *.html link across all 5 pages resolves HTTP 200
+        seen_links: set[str] = set()
+        for pg in PAGES:
+            page.goto(f"{portal_url}/{pg}", wait_until="networkidle")
+            hrefs = page.evaluate("() => Array.from(document.querySelectorAll('a[href]')).map(a => a.getAttribute('href'))")
+            for h in hrefs:
+                if h and not h.startswith(("http://", "https://", "mailto:", "javascript:", "data:", "#")):
+                    target = h.split("#")[0].strip()
+                    if target and target.endswith((".html", ".json", ".css", ".js")) and target not in seen_links:
+                        seen_links.add(target)
+                        resp = page.request.get(f"{portal_url}/{target}")
+                        assert resp.status == 200, f"Broken internal link {target} from {pg}"
+
+        # 2) Copy buttons on kilavuz.html
+        page.goto(f"{portal_url}/kilavuz.html", wait_until="networkidle")
+        copy_btns = page.locator("button.copy-btn")
+        assert copy_btns.count() >= 2
+        copy_btns.first.click()
+        assert copy_btns.first.inner_text().strip() in ("Kopyalandı", "Hazır", "Copied", "Ready")
+
+        # 3) TR/EN toggle on all 4 subpages + restore to TR
+        for sub in ["kilavuz.html", "teknoloji.html", "halk-dili.html", "ecosystem.html"]:
+            page.goto(f"{portal_url}/{sub}", wait_until="networkidle")
+            h1_tr = page.locator("h1").inner_text()
+            if not page.locator("#langBtn").is_visible():
+                page.locator("#menuToggleBtn").click()
+            page.locator("#langBtn").click()
+            h1_en = page.locator("h1").inner_text()
+            assert h1_en != h1_tr, f"h1 did not translate to EN on {sub}"
+            if not page.locator("#langBtn").is_visible():
+                page.locator("#menuToggleBtn").click()
+            page.locator("#langBtn").click()
+            assert page.locator("h1").inner_text() == h1_tr, f"h1 did not restore to TR on {sub}"
+
+        # 4) Toggle every accordion on kilavuz.html and halk-dili.html
+        for acc_page in ["kilavuz.html", "halk-dili.html"]:
+            page.goto(f"{portal_url}/{acc_page}", wait_until="networkidle")
+            cnt = page.locator("details.acc").count()
+            assert cnt >= 4
+            for idx in range(cnt):
+                det = page.locator("details.acc").nth(idx)
+                before = det.get_attribute("open") is not None
+                det.locator("summary").click()
+                after = det.get_attribute("open") is not None
+                assert after != before, f"Accordion #{idx} failed to toggle on {acc_page}"
+
         browser.close()

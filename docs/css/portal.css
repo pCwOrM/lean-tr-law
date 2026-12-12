@@ -371,7 +371,7 @@ footer {
   color: var(--muted);
 }
 
-code { background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px; color: var(--teal); }
+code { background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px; color: var(--teal); overflow-wrap: anywhere; }
 
 /* Status Strip, Focus Accessibility, Code Copy & Footer Links */
 .status-strip {
@@ -406,22 +406,31 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .copy-wrap { position: relative; margin-top: 10px; }
-.copy-wrap pre.code-block { margin-top: 0; padding-top: 38px; }
+.copy-wrap pre.code-block { margin-top: 0; padding-top: 48px; }
 .copy-btn {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  min-height: 28px;
-  padding: 3px 10px;
+  top: 6px;
+  right: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
   border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--panel-2);
   color: var(--teal);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
 }
 .copy-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+details.acc summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.preset-btn { min-height: 36px; }
 
 .footer-links {
   display: flex;
