@@ -13,6 +13,9 @@
     const isTr = lang === "tr";
     document.documentElement.lang = lang;
 
+    const titleAttr = isTr ? document.body.getAttribute("data-title-tr") : document.body.getAttribute("data-title-en");
+    if (titleAttr) document.title = titleAttr;
+
     document.querySelectorAll("[data-tr][data-en]").forEach(el => {
       const val = isTr ? el.getAttribute("data-tr") : el.getAttribute("data-en");
       if (el.hasAttribute("data-html")) {
@@ -24,6 +27,10 @@
 
     document.querySelectorAll("[data-placeholder-tr][data-placeholder-en]").forEach(el => {
       el.placeholder = isTr ? el.getAttribute("data-placeholder-tr") : el.getAttribute("data-placeholder-en");
+    });
+
+    document.querySelectorAll("button.copy-btn").forEach(btn => {
+      btn.textContent = isTr ? "Kopyala" : "Copy";
     });
 
     const langBtn = document.getElementById("langBtn");

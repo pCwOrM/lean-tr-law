@@ -92,8 +92,8 @@
 
   function deterministicFallback(query, matched, metrics, lang) {
     const sha = (metrics && metrics.corpus_sha256) ? metrics.corpus_sha256.slice(0, 12) : "verified";
-    const total = (metrics && metrics.total_theorems) || 350;
-    const orig = (metrics && metrics.original_trlaw_theorems) || 275;
+    const total = (metrics && metrics.total_theorems) || 396;
+    const orig = (metrics && metrics.original_trlaw_theorems) || 321;
     const list = matched.length
       ? matched.slice(0, 6).map(t => `- ${t.module}.${t.name} (${t.file}#L${t.line})`).join("\n")
       : "- TrLaw.Logic.OpenTexture.belirsiz_asla_ihlal_degil (TrLaw/Logic/OpenTexture.lean)";

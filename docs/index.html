@@ -6,12 +6,12 @@
 <title>lean-tr-law | Türk Mevzuatı İçin Makine Onaylı Doğrulama Stüdyosu</title>
 <link rel="stylesheet" href="css/portal.css">
 </head>
-<body>
+<body data-title-tr="lean-tr-law | Türk Mevzuatı İçin Makine Onaylı Doğrulama Stüdyosu" data-title-en="lean-tr-law | Machine-Checked Legal Verification Studio for Turkish Law">
 <div class="wrap">
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.3.3 · Route A+B+C</span></a>
-      <button class="menu-toggle" id="menuToggleBtn" aria-expanded="false" onclick="toggleMobileMenu()">Menü</button>
+      <button class="menu-toggle" id="menuToggleBtn" aria-expanded="false" onclick="toggleMobileMenu()" data-tr="Menü" data-en="Menu">Menü</button>
       <nav class="nav-links" id="portalNavLinks">
         <a class="btn primary active-page" href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a>
         <a class="btn" href="kilavuz.html" data-tr="Kullanım Kılavuzu" data-en="User Guide">Kullanım Kılavuzu</a>
@@ -81,21 +81,21 @@
         <h2 data-tr="Frontier Sistem-2 Otomatik Yedeklemeli Hukuk Sorgusu" data-en="Frontier System-2 Auto-Fallback Legal Query">Frontier Sistem-2 Otomatik Yedeklemeli Hukuk Sorgusu</h2>
         <p class="desc" data-tr="WerrOzan çoklu-model yedekleme zinciri (429/503 otomatik geçiş + 180s bekleme) ve answerr.me ikili biliş mimarisi. Anahtar girilmezse Sistem-1 Lean 4 deterministik özeti cevapsız bırakmaz." data-en="WerrOzan multi-model fallback cascade (429/503 auto-switch + 180s cooldown) paired with answerr.me dual-cognition grounding. Without keys, System-1 Lean 4 deterministic brief guarantees a verified answer.">WerrOzan çoklu-model yedekleme zinciri (429/503 otomatik geçiş + 180s bekleme) ve answerr.me ikili biliş mimarisi. Anahtar girilmezse Sistem-1 Lean 4 deterministik özeti cevapsız bırakmaz.</p>
         <div class="pill-row">
-          <button class="preset-btn" onclick="setPresetQuery('Eş ve altsoy birlikte mirasçıysa saklı pay ve tasarruf nisabı oranı nedir?')">TMK Saklı Pay</button>
-          <button class="preset-btn" onclick="setPresetQuery('AY m.90/5 kapsamında AİHS ile iç hukuk kanunu çatışırsa hangisi uygulanır?')">AY m.90/5 × AİHS</button>
-          <button class="preset-btn" onclick="setPresetQuery('4857 sayılı İş Kanunu m.53 uyarınca 51 yaşındaki işçinin yıllık izin tabanı kaç gündür?')">4857 Yıllık İzin</button>
-          <button class="preset-btn" onclick="setPresetQuery('TCK m.7/2 uyarınca suç tarihindeki 24 ay ile karar tarihindeki 36 ay cezadan hangisi uygulanır?')">TCK m.7/2 Lehe Kanun</button>
-          <button class="preset-btn" onclick="setPresetQuery('HMK m.102 adli tatile denk gelen süre ne zaman sona erer?')">HMK Adli Tatil</button>
-          <button class="preset-btn" onclick="setPresetQuery('BM İnsan Hakları Komitesi GC No. 34 kanaat özgürlüğü ve AİHS Protokol 15 süresi nedir?')">BM HRC GC 34 × Protokol 15</button>
-          <button class="preset-btn" onclick="setPresetQuery('TMK m.1 uyarınca kanun boşluğunda Yargıtay HGK ve CGK kararlarının hiyerarşideki yeri nedir?')">Yargıtay HGK/CGK &amp; TMK m.1</button>
+          <button class="preset-btn" onclick="setPresetQuery('Eş ve altsoy birlikte mirasçıysa saklı pay ve tasarruf nisabı oranı nedir?')" data-tr="TMK Saklı Pay" data-en="TMK Reserved Share">TMK Saklı Pay</button>
+          <button class="preset-btn" onclick="setPresetQuery('AY m.90/5 kapsamında AİHS ile iç hukuk kanunu çatışırsa hangisi uygulanır?')" data-tr="AY m.90/5 × AİHS" data-en="Art. 90/5 × ECHR">AY m.90/5 × AİHS</button>
+          <button class="preset-btn" onclick="setPresetQuery('4857 sayılı İş Kanunu m.53 uyarınca 51 yaşındaki işçinin yıllık izin tabanı kaç gündür?')" data-tr="4857 Yıllık İzin" data-en="Law 4857 Annual Leave">4857 Yıllık İzin</button>
+          <button class="preset-btn" onclick="setPresetQuery('TCK m.7/2 uyarınca suç tarihindeki 24 ay ile karar tarihindeki 36 ay cezadan hangisi uygulanır?')" data-tr="TCK m.7/2 Lehe Kanun" data-en="TCK Art. 7/2 Lex Mitior">TCK m.7/2 Lehe Kanun</button>
+          <button class="preset-btn" onclick="setPresetQuery('HMK m.102 adli tatile denk gelen süre ne zaman sona erer?')" data-tr="HMK Adli Tatil" data-en="HMK Judicial Recess">HMK Adli Tatil</button>
+          <button class="preset-btn" onclick="setPresetQuery('BM İnsan Hakları Komitesi GC No. 34 kanaat özgürlüğü ve AİHS Protokol 15 süresi nedir?')" data-tr="BM HRC GC 34 × Protokol 15" data-en="UN HRC GC 34 × Prot. 15">BM HRC GC 34 × Protokol 15</button>
+          <button class="preset-btn" onclick="setPresetQuery('TMK m.1 uyarınca kanun boşluğunda Yargıtay HGK ve CGK kararlarının hiyerarşideki yeri nedir?')" data-tr="Yargıtay HGK/CGK &amp; TMK m.1" data-en="Yargıtay HGK/CGK &amp; TMK Art. 1">Yargıtay HGK/CGK &amp; TMK m.1</button>
         </div>
         <label for="s2Query" data-tr="Hukuki Sorgu / Mevzuat Sorusu" data-en="Legal Query / Statutory Question">Hukuki Sorgu / Mevzuat Sorusu</label>
         <textarea id="s2Query">Eş ve altsoy birlikte mirasçıysa TMK m.499 ve m.506 uyarınca yasal miras payı, saklı pay ve tasarruf nisabı oranları nedir?</textarea>
         <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
           <button class="btn primary" id="s2RunBtn" onclick="runS2Query()" data-tr="Sistem-1 + Sistem-2 Çalıştır" data-en="Run System-1 + System-2">Sistem-1 + Sistem-2 Çalıştır</button>
-          <span class="badge teal" id="s2SourcePill" style="align-self:center;">Hazır (Zero-Key + Auto-Fallback)</span>
+          <span class="badge teal" id="s2SourcePill" style="align-self:center;" data-tr="Hazır (Zero-Key + Auto-Fallback)" data-en="Ready (Zero-Key + Auto-Fallback)">Hazır (Zero-Key + Auto-Fallback)</span>
         </div>
-        <div class="out-box" id="s2Output">Sorgu çalıştırıldığında Lean 4 çekirdek dayanakları ve Frontier Sistem-2 yanıtı burada görünür.</div>
+        <div class="out-box" id="s2Output" data-tr="Sorgu çalıştırıldığında Lean 4 çekirdek dayanakları ve Frontier Sistem-2 yanıtı burada görünür." data-en="Run a query to view Lean 4 kernel grounding and the Frontier System-2 response here.">Sorgu çalıştırıldığında Lean 4 çekirdek dayanakları ve Frontier Sistem-2 yanıtı burada görünür.</div>
         <label data-tr="Model Geçiş İzi (Failover Trace)" data-en="Model Failover Trace">Model Geçiş İzi (Failover Trace)</label>
         <div class="out-box" id="s2Trace" style="font-size:0.78rem;color:var(--muted);">-</div>
       </div>
@@ -104,7 +104,7 @@
         <h2 data-tr="Sistem-1 Lean 4 Dayanakları &amp; İsteğe Bağlı BYOK Ayarları" data-en="System-1 Lean 4 Grounding &amp; Optional BYOK Settings">Sistem-1 Lean 4 Dayanakları &amp; İsteğe Bağlı BYOK Ayarları</h2>
         <p class="desc" data-tr="API anahtarları yalnızca tarayıcınızın localStorage alanında tutulur; sunucuya veya depoya asla kaydedilmez." data-en="API keys stay strictly in browser localStorage and are never sent to or stored in any repository.">API anahtarları yalnızca tarayıcınızın <code>localStorage</code> alanında tutulur; sunucuya veya depoya asla kaydedilmez.</p>
         <label data-tr="Eşleşen Çekirdek Onaylı Teoremler" data-en="Matched Kernel-Verified Theorems">Eşleşen Çekirdek Onaylı Teoremler</label>
-        <div id="s2Grounding" style="min-height:68px;padding:8px;background:var(--panel-2);border-radius:8px;border:1px solid var(--border);font-size:0.84rem;color:var(--teal);">
+        <div id="s2Grounding" style="min-height:68px;padding:8px;background:var(--panel-2);border-radius:8px;border:1px solid var(--border);font-size:0.84rem;color:var(--teal);" data-tr="Henüz sorgu çalıştırılmadı." data-en="No query executed yet.">
           Henüz sorgu çalıştırılmadı.
         </div>
         <label for="s2GeminiKey">Google Gemini API Key (8-Model Auto-Fallback)</label>
@@ -112,7 +112,7 @@
         <label for="s2OrKey">OpenRouter API Key (:free / Frontier Auto-Fallback)</label>
         <input type="password" id="s2OrKey" placeholder="İsteğe bağlı (sk-or-...)" data-placeholder-tr="İsteğe bağlı (sk-or-...)" data-placeholder-en="Optional (sk-or-...)">
         <label for="s2Endpoint" data-tr="Özel Yerel Sunucu (tools/system2_router.py --serve)" data-en="Custom Local Server (tools/system2_router.py --serve)">Özel Yerel Sunucu (tools/system2_router.py --serve)</label>
-        <input type="text" id="s2Endpoint" placeholder="Örn: http://127.0.0.1:8590/v1/query">
+        <input type="text" id="s2Endpoint" placeholder="Örn: http://127.0.0.1:8590/v1/query" data-placeholder-tr="Örn: http://127.0.0.1:8590/v1/query" data-placeholder-en="e.g. http://127.0.0.1:8590/v1/query">
         <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
           <button class="btn teal" onclick="saveS2Keys()" data-tr="Tarayıcıda Kaydet" data-en="Save in Browser">Tarayıcıda Kaydet</button>
           <button class="btn" onclick="clearS2Keys()" data-tr="Temizle" data-en="Clear">Temizle</button>
@@ -126,147 +126,147 @@
   <section id="tabSims" class="tab-panel">
     <div class="grid-2">
       <div class="card">
-        <h2>1. Kelsen Normlar Hiyerarşisi (Hierarchy.lean)</h2>
+        <h2 data-tr="1. Kelsen Normlar Hiyerarşisi (Hierarchy.lean)" data-en="1. Kelsen Norm Hierarchy (Hierarchy.lean)">1. Kelsen Normlar Hiyerarşisi (Hierarchy.lean)</h2>
         <label for="normA">Norm A</label>
         <select id="normA" onchange="evalHierarchy()">
-          <option value="5">Anayasa (5)</option>
-          <option value="4">AY m.90/5 İnsan Hakları Andlaşması (4)</option>
-          <option value="3:kanun" selected>Kanun / OHAL CBK (3)</option>
-          <option value="3:yibk">Yargıtay YİBK (3 · 2797 m.45 Eş Basamak)</option>
-          <option value="3:hgk">Yargıtay HGK (3 · TMK m.1 / HMK m.373)</option>
-          <option value="3:cgk">Yargıtay CGK (3 · CMK m.307 / TCK m.2)</option>
-          <option value="2">Olağan CBK (2)</option>
-          <option value="1">Yönetmelik (1)</option>
-          <option value="0">Tebliğ (0)</option>
+          <option value="5" data-tr="Anayasa (5)" data-en="Constitution (5)">Anayasa (5)</option>
+          <option value="4" data-tr="AY m.90/5 İnsan Hakları Andlaşması (4)" data-en="Constitution Art. 90/5 HR Treaty (4)">AY m.90/5 İnsan Hakları Andlaşması (4)</option>
+          <option value="3:kanun" selected data-tr="Kanun / OHAL CBK (3)" data-en="Statute / Emergency Decree (3)">Kanun / OHAL CBK (3)</option>
+          <option value="3:yibk" data-tr="Yargıtay YİBK (3 · 2797 m.45 Eş Basamak)" data-en="Yargıtay YIBK (3 · Equal Tier)">Yargıtay YİBK (3 · 2797 m.45 Eş Basamak)</option>
+          <option value="3:hgk" data-tr="Yargıtay HGK (3 · TMK m.1 / HMK m.373)" data-en="Yargıtay HGK (3 · TMK Art. 1 / HMK Art. 373)">Yargıtay HGK (3 · TMK m.1 / HMK m.373)</option>
+          <option value="3:cgk" data-tr="Yargıtay CGK (3 · CMK m.307 / TCK m.2)" data-en="Yargıtay CGK (3 · CMK Art. 307 / TCK Art. 2)">Yargıtay CGK (3 · CMK m.307 / TCK m.2)</option>
+          <option value="2" data-tr="Olağan CBK (2)" data-en="Ordinary Presidential Decree (2)">Olağan CBK (2)</option>
+          <option value="1" data-tr="Yönetmelik (1)" data-en="Regulation (1)">Yönetmelik (1)</option>
+          <option value="0" data-tr="Tebliğ (0)" data-en="Communique (0)">Tebliğ (0)</option>
         </select>
         <label for="normB">Norm B</label>
         <select id="normB" onchange="evalHierarchy()">
-          <option value="5">Anayasa (5)</option>
-          <option value="4">AY m.90/5 İnsan Hakları Andlaşması (4)</option>
-          <option value="3:kanun">Kanun / OHAL CBK (3)</option>
-          <option value="3:yibk">Yargıtay YİBK (3 · 2797 m.45 Eş Basamak)</option>
-          <option value="3:hgk">Yargıtay HGK (3 · TMK m.1 / HMK m.373)</option>
-          <option value="3:cgk">Yargıtay CGK (3 · CMK m.307 / TCK m.2)</option>
-          <option value="2" selected>Olağan CBK (2)</option>
-          <option value="1">Yönetmelik (1)</option>
-          <option value="0">Tebliğ (0)</option>
+          <option value="5" data-tr="Anayasa (5)" data-en="Constitution (5)">Anayasa (5)</option>
+          <option value="4" data-tr="AY m.90/5 İnsan Hakları Andlaşması (4)" data-en="Constitution Art. 90/5 HR Treaty (4)">AY m.90/5 İnsan Hakları Andlaşması (4)</option>
+          <option value="3:kanun" data-tr="Kanun / OHAL CBK (3)" data-en="Statute / Emergency Decree (3)">Kanun / OHAL CBK (3)</option>
+          <option value="3:yibk" data-tr="Yargıtay YİBK (3 · 2797 m.45 Eş Basamak)" data-en="Yargıtay YIBK (3 · Equal Tier)">Yargıtay YİBK (3 · 2797 m.45 Eş Basamak)</option>
+          <option value="3:hgk" data-tr="Yargıtay HGK (3 · TMK m.1 / HMK m.373)" data-en="Yargıtay HGK (3 · TMK Art. 1 / HMK Art. 373)">Yargıtay HGK (3 · TMK m.1 / HMK m.373)</option>
+          <option value="3:cgk" data-tr="Yargıtay CGK (3 · CMK m.307 / TCK m.2)" data-en="Yargıtay CGK (3 · CMK Art. 307 / TCK Art. 2)">Yargıtay CGK (3 · CMK m.307 / TCK m.2)</option>
+          <option value="2" selected data-tr="Olağan CBK (2)" data-en="Ordinary Presidential Decree (2)">Olağan CBK (2)</option>
+          <option value="1" data-tr="Yönetmelik (1)" data-en="Regulation (1)">Yönetmelik (1)</option>
+          <option value="0" data-tr="Tebliğ (0)" data-en="Communique (0)">Tebliğ (0)</option>
         </select>
         <div class="out-box" id="outHierarchy"></div>
       </div>
 
       <div class="card">
-        <h2>2. AYM m.153/3 Ertelemeli İptal (AYM.lean)</h2>
-        <label for="aymDay">Yayım Sonrası Geçen Gün: <strong id="aymDayLbl">200</strong> / 366</label>
+        <h2 data-tr="2. AYM m.153/3 Ertelemeli İptal (AYM.lean)" data-en="2. Constitutional Court Art. 153/3 Deferral (AYM.lean)">2. AYM m.153/3 Ertelemeli İptal (AYM.lean)</h2>
+        <label for="aymDay"><span data-tr="Yayım Sonrası Geçen Gün:" data-en="Days After Publication:">Yayım Sonrası Geçen Gün:</span> <strong id="aymDayLbl">200</strong> / 366</label>
         <input type="range" id="aymDay" min="0" max="366" value="200" oninput="evalAYM()">
-        <label><input type="checkbox" id="aymRep" onchange="evalAYM()"> TBMM Yeni Düzenleme Yürürlüğe Girdi (Gün 270)</label>
+        <label><input type="checkbox" id="aymRep" onchange="evalAYM()"> <span data-tr="TBMM Yeni Düzenleme Yürürlüğe Girdi (Gün 270)" data-en="Replacement Legislation Enacted (Day 270)">TBMM Yeni Düzenleme Yürürlüğe Girdi (Gün 270)</span></label>
         <div class="out-box" id="outAYM"></div>
       </div>
 
       <div class="card">
-        <h2>3. TCK m.31 &amp; m.7/2 Lehe Kanun (TCK7LeheKanun.lean)</h2>
-        <label for="tckAge">Fail Yaşı (Nat)</label>
+        <h2 data-tr="3. TCK m.31 &amp; m.7/2 Lehe Kanun (TCK7LeheKanun.lean)" data-en="3. Penal Code Art. 31 &amp; Art. 7/2 Lex Mitior (TCK7LeheKanun.lean)">3. TCK m.31 &amp; m.7/2 Lehe Kanun (TCK7LeheKanun.lean)</h2>
+        <label for="tckAge" data-tr="Fail Yaşı (Nat)" data-en="Offender Age (Nat)">Fail Yaşı (Nat)</label>
         <input type="number" id="tckAge" min="0" max="120" value="16" oninput="evalTCK()">
-        <label for="tckBase">Olay Tarihi Temel Ceza (Ay)</label>
+        <label for="tckBase" data-tr="Olay Tarihi Temel Ceza (Ay)" data-en="Offense-Date Base Sentence (Months)">Olay Tarihi Temel Ceza (Ay)</label>
         <input type="number" id="tckBase" min="1" max="600" value="36" oninput="evalTCK()">
-        <label for="tckKarar">Sonraki Kanun Cezası (Ay, m.7/2)</label>
+        <label for="tckKarar" data-tr="Sonraki Kanun Cezası (Ay, m.7/2)" data-en="Subsequent Act Sentence (Months, Art. 7/2)">Sonraki Kanun Cezası (Ay, m.7/2)</label>
         <input type="number" id="tckKarar" min="0" max="600" value="18" oninput="evalTCK()">
         <div class="out-box" id="outTCK"></div>
       </div>
 
       <div class="card">
-        <h2>4. 4857 İş Kanunu İhbar &amp; İzin (IsKanunu4857.lean)</h2>
-        <label for="iskMonths">Kıdem (Ay)</label>
+        <h2 data-tr="4. 4857 İş Kanunu İhbar &amp; İzin (IsKanunu4857.lean)" data-en="4. Labor Law 4857 Notice &amp; Leave (IsKanunu4857.lean)">4. 4857 İş Kanunu İhbar &amp; İzin (IsKanunu4857.lean)</h2>
+        <label for="iskMonths" data-tr="Kıdem (Ay)" data-en="Tenure (Months)">Kıdem (Ay)</label>
         <input type="number" id="iskMonths" min="0" max="600" value="24" oninput="evalLabor()">
-        <label for="iskAge">İşçi Yaşı</label>
+        <label for="iskAge" data-tr="İşçi Yaşı" data-en="Worker Age">İşçi Yaşı</label>
         <input type="number" id="iskAge" min="15" max="80" value="51" oninput="evalLabor()">
-        <label><input type="checkbox" id="iskUnderground" onchange="evalLabor()"> Yeraltı İşinde Çalışıyor (+4 gün)</label>
+        <label><input type="checkbox" id="iskUnderground" onchange="evalLabor()"> <span data-tr="Yeraltı İşinde Çalışıyor (+4 gün)" data-en="Underground Work (+4 days)">Yeraltı İşinde Çalışıyor (+4 gün)</span></label>
         <div class="out-box" id="outLabor"></div>
       </div>
 
       <div class="card">
-        <h2>5. TMK 4721 Miras &amp; Saklı Pay (TMK4721Miras.lean)</h2>
-        <label for="mirasClass">Miras Zümresi</label>
+        <h2 data-tr="5. TMK 4721 Miras &amp; Saklı Pay (TMK4721Miras.lean)" data-en="5. Civil Code 4721 Inheritance &amp; Reserved Share (TMK4721Miras.lean)">5. TMK 4721 Miras &amp; Saklı Pay (TMK4721Miras.lean)</h2>
+        <label for="mirasClass" data-tr="Miras Zümresi" data-en="Succession Class">Miras Zümresi</label>
         <select id="mirasClass" onchange="evalMiras()">
-          <option value="birinci" selected>1. Zümre (Eş + Altsoy)</option>
-          <option value="ikinci">2. Zümre (Eş + Anne-Baba)</option>
-          <option value="ucuncu">3. Zümre (Eş + Büyükanne/Büyükbaba)</option>
-          <option value="yalniz">Yalnız Sağ Kalan Eş</option>
+          <option value="birinci" selected data-tr="1. Zümre (Eş + Altsoy)" data-en="1st Class (Spouse + Descendants)">1. Zümre (Eş + Altsoy)</option>
+          <option value="ikinci" data-tr="2. Zümre (Eş + Anne-Baba)" data-en="2nd Class (Spouse + Parents)">2. Zümre (Eş + Anne-Baba)</option>
+          <option value="ucuncu" data-tr="3. Zümre (Eş + Büyükanne/Büyükbaba)" data-en="3rd Class (Spouse + Grandparents)">3. Zümre (Eş + Büyükanne/Büyükbaba)</option>
+          <option value="yalniz" data-tr="Yalnız Sağ Kalan Eş" data-en="Surviving Spouse Alone">Yalnız Sağ Kalan Eş</option>
         </select>
-        <label for="mirasEstate">Toplam Tereke (TL)</label>
+        <label for="mirasEstate" data-tr="Toplam Tereke (TL)" data-en="Total Estate (TL)">Toplam Tereke (TL)</label>
         <input type="number" id="mirasEstate" min="0" value="800000" oninput="evalMiras()">
-        <label for="mirasDisp">Ölüme Bağlı Tasarruf Tutarı (TL)</label>
+        <label for="mirasDisp" data-tr="Ölüme Bağlı Tasarruf Tutarı (TL)" data-en="Testamentary Disposition (TL)">Ölüme Bağlı Tasarruf Tutarı (TL)</label>
         <input type="number" id="mirasDisp" min="0" value="450000" oninput="evalMiras()">
         <div class="ratio-bar"><div class="ratio-sakli" id="mirasBarSakli"></div><div class="ratio-tasarruf" id="mirasBarTasarruf"></div></div>
         <div class="out-box" id="outMiras"></div>
       </div>
 
       <div class="card">
-        <h2>6. AY m.90/5 × AİHS &amp; 30 Gün Başvuru (AnayasaM90AIHS.lean)</h2>
-        <label for="m90Exhaust">Olağan Kanun Yolları Tüketildi mi?</label>
+        <h2 data-tr="6. AY m.90/5 × AİHS &amp; 30 Gün Başvuru (AnayasaM90AIHS.lean)" data-en="6. Art. 90/5 × ECHR &amp; 30-Day Application (AnayasaM90AIHS.lean)">6. AY m.90/5 × AİHS &amp; 30 Gün Başvuru (AnayasaM90AIHS.lean)</h2>
+        <label for="m90Exhaust" data-tr="Olağan Kanun Yolları Tüketildi mi?" data-en="Ordinary Remedies Exhausted?">Olağan Kanun Yolları Tüketildi mi?</label>
         <select id="m90Exhaust" onchange="evalM90()">
-          <option value="true" selected>Evet (Tüketildi)</option>
-          <option value="false">Hayır (Tüketilmedi)</option>
-          <option value="none">Belirsiz (Eksik Olgu)</option>
+          <option value="true" selected data-tr="Evet (Tüketildi)" data-en="Yes (Exhausted)">Evet (Tüketildi)</option>
+          <option value="false" data-tr="Hayır (Tüketilmedi)" data-en="No (Not Exhausted)">Hayır (Tüketilmedi)</option>
+          <option value="none" data-tr="Belirsiz (Eksik Olgu)" data-en="Unknown (Missing Fact)">Belirsiz (Eksik Olgu)</option>
         </select>
-        <label for="m90Days">Öğrenmeden İtibaren Geçen Gün</label>
+        <label for="m90Days" data-tr="Öğrenmeden İtibaren Geçen Gün" data-en="Days Since Notification">Öğrenmeden İtibaren Geçen Gün</label>
         <input type="number" id="m90Days" min="0" max="120" value="22" oninput="evalM90()">
-        <label><input type="checkbox" id="m90OpenTex" checked onchange="evalM90()"> AY m.13 Ölçülülük Takdiri (Açık Doku)</label>
+        <label><input type="checkbox" id="m90OpenTex" checked onchange="evalM90()"> <span data-tr="AY m.13 Ölçülülük Takdiri (Açık Doku)" data-en="Art. 13 Proportionality Review (Open Texture)">AY m.13 Ölçülülük Takdiri (Açık Doku)</span></label>
         <div class="out-box" id="outM90"></div>
       </div>
 
       <div class="card">
-        <h2>7. HMK 6100 Adli Tatil &amp; 2429 Süre Hesabı (SurelerHMK6100.lean)</h2>
-        <label for="hmkStart">Başlangıç Yıl Günü (1..365, örn. 302 = 29 Ekim)</label>
+        <h2 data-tr="7. HMK 6100 Adli Tatil &amp; 2429 Süre Hesabı (SurelerHMK6100.lean)" data-en="7. HMK 6100 Judicial Recess &amp; Holiday Deadlines (SurelerHMK6100.lean)">7. HMK 6100 Adli Tatil &amp; 2429 Süre Hesabı (SurelerHMK6100.lean)</h2>
+        <label for="hmkStart" data-tr="Başlangıç Yıl Günü (1..365, örn. 302 = 29 Ekim)" data-en="Start Day of Year (1..365, e.g. 302 = Oct 29)">Başlangıç Yıl Günü (1..365, örn. 302 = 29 Ekim)</label>
         <input type="number" id="hmkStart" min="1" max="365" value="232" oninput="evalHMK()">
-        <label for="hmkTerm">Süre (Gün)</label>
+        <label for="hmkTerm" data-tr="Süre (Gün)" data-en="Term (Days)">Süre (Gün)</label>
         <input type="number" id="hmkTerm" min="0" max="120" value="10" oninput="evalHMK()">
-        <label><input type="checkbox" id="hmkRecess" checked onchange="evalHMK()"> Adli Tatile Tabi (HMK m.102-104)</label>
+        <label><input type="checkbox" id="hmkRecess" checked onchange="evalHMK()"> <span data-tr="Adli Tatile Tabi (HMK m.102-104)" data-en="Subject to Judicial Recess (HMK Art. 102-104)">Adli Tatile Tabi (HMK m.102-104)</span></label>
         <div class="out-box" id="outHMK"></div>
       </div>
 
       <div class="card">
-        <h2>8. Güneş Dili Ayrıştırıcı (gunes_tr_law_parser.py)</h2>
-        <label for="lawTxt">Mevzuat Metni</label>
+        <h2 data-tr="8. Güneş Dili Ayrıştırıcı (gunes_tr_law_parser.py)" data-en="8. Gunes Dili Deterministic Parser (gunes_tr_law_parser.py)">8. Güneş Dili Ayrıştırıcı (gunes_tr_law_parser.py)</h2>
+        <label for="lawTxt" data-tr="Mevzuat Metni" data-en="Turkish Statutory Text">Mevzuat Metni</label>
         <textarea id="lawTxt" oninput="evalParser()">MADDE 18 - (1) Diğer kanunlarda yer alan hükümler saklı kalmak kaydıyla, 9 uncu maddenin beşinci fıkrasında öngörülen bildirim yükümlülüğünü yerine getirmeyenler hakkında idari para cezası uygulanır.</textarea>
         <div class="out-box" id="outParser"></div>
       </div>
 
       <div class="card">
-        <h2>9. BM Antlaşma Organı (GC 29/34, OP) × AİHS m.35/46 Köprüsü (HumanRightsTreatyBody.lean)</h2>
-        <label for="tbDate">Başvuru Dönemi (AİHS Protokol 15)</label>
+        <h2 data-tr="9. BM Antlaşma Organı (GC 29/34, OP) × AİHS m.35/46 Köprüsü (HumanRightsTreatyBody.lean)" data-en="9. UN Treaty-Body (GC 29/34, OP) × ECHR Art. 35/46 Bridge (HumanRightsTreatyBody.lean)">9. BM Antlaşma Organı (GC 29/34, OP) × AİHS m.35/46 Köprüsü (HumanRightsTreatyBody.lean)</h2>
+        <label for="tbDate" data-tr="Başvuru Dönemi (AİHS Protokol 15)" data-en="Application Period (ECHR Protocol No. 15)">Başvuru Dönemi (AİHS Protokol 15)</label>
         <select id="tbDate" onchange="evalTreatyBridge()">
-          <option value="20211231">1 Şub 2022 Öncesi (180 Gün / 6 Ay)</option>
-          <option value="20261212" selected>1 Şub 2022 Sonrası (120 Gün / 4 Ay — Protokol 15)</option>
+          <option value="20211231" data-tr="1 Şub 2022 Öncesi (180 Gün / 6 Ay)" data-en="Before 1 Feb 2022 (180 Days / 6 Months)">1 Şub 2022 Öncesi (180 Gün / 6 Ay)</option>
+          <option value="20261212" selected data-tr="1 Şub 2022 Sonrası (120 Gün / 4 Ay · Protokol 15)" data-en="From 1 Feb 2022 (120 Days / 4 Months · Protocol 15)">1 Şub 2022 Sonrası (120 Gün / 4 Ay · Protokol 15)</option>
         </select>
-        <label for="tbDays">Kesinleşmeden İtibaren Geçen Gün</label>
+        <label for="tbDays" data-tr="Kesinleşmeden İtibaren Geçen Gün" data-en="Days Elapsed Since Final Decision">Kesinleşmeden İtibaren Geçen Gün</label>
         <input type="number" id="tbDays" min="0" max="400" value="150" oninput="evalTreatyBridge()">
-        <label for="tbObsGrade">BM HRC Sonuç Gözlemi Takip Notu (ICCPR m.40)</label>
+        <label for="tbObsGrade" data-tr="BM HRC Sonuç Gözlemi Takip Notu (ICCPR m.40)" data-en="UN HRC Concluding Obs Follow-up Grade (ICCPR Art. 40)">BM HRC Sonuç Gözlemi Takip Notu (ICCPR m.40)</label>
         <select id="tbObsGrade" onchange="evalTreatyBridge()">
-          <option value="A">A — Tatmin Edici Uygulama (.saglandi)</option>
-          <option value="B" selected>B — Kısmi / Ek Bilgi (.belirsiz .acikDoku)</option>
-          <option value="E">E — Tavsiyeye Aykırı Önlem (.ihlal)</option>
+          <option value="A" data-tr="A · Tatmin Edici Uygulama (.saglandi)" data-en="A · Satisfactory Implementation (.saglandi)">A · Tatmin Edici Uygulama (.saglandi)</option>
+          <option value="B" selected data-tr="B · Kısmi / Ek Bilgi (.belirsiz .acikDoku)" data-en="B · Partial / Additional Info (.belirsiz .acikDoku)">B · Kısmi / Ek Bilgi (.belirsiz .acikDoku)</option>
+          <option value="E" data-tr="E · Tavsiyeye Aykırı Önlem (.ihlal)" data-en="E · Measure Contrary to Recommendation (.ihlal)">E · Tavsiyeye Aykırı Önlem (.ihlal)</option>
         </select>
-        <label><input type="checkbox" id="tbLisPendens" onchange="evalTreatyBridge()"> Başka Uluslararası Mercide Derdest (OP m.5/2-a &amp; AİHS m.35/2-b)</label>
+        <label><input type="checkbox" id="tbLisPendens" onchange="evalTreatyBridge()"> <span data-tr="Başka Uluslararası Mercide Derdest (OP m.5/2-a &amp; AİHS m.35/2-b)" data-en="Pending Elsewhere (OP Art. 5(2)(a) &amp; ECHR Art. 35(2)(b))">Başka Uluslararası Mercide Derdest (OP m.5/2-a &amp; AİHS m.35/2-b)</span></label>
         <div class="out-box" id="outTreatyBridge"></div>
       </div>
 
       <div class="card">
-        <h2>10. TMK m.1 Boşluk Doldurma &amp; Direnme / TCK m.2 Kıyas (YargitayIctihatTMK1.lean)</h2>
-        <label for="ygLawState">Kanun Metni Durumu</label>
+        <h2 data-tr="10. TMK m.1 Boşluk Doldurma &amp; Direnme / TCK m.2 Kıyas (YargitayIctihatTMK1.lean)" data-en="10. TMK Art. 1 Gap-Filling &amp; Resistance / TCK Art. 2 Analogy (YargitayIctihatTMK1.lean)">10. TMK m.1 Boşluk Doldurma &amp; Direnme / TCK m.2 Kıyas (YargitayIctihatTMK1.lean)</h2>
+        <label for="ygLawState" data-tr="Kanun Metni Durumu" data-en="Statutory Text State">Kanun Metni Durumu</label>
         <select id="ygLawState" onchange="evalYargitayGap()">
-          <option value="normBoslugu" selected>Kanun Boşluğu (.belirsiz .normBoslugu)</option>
-          <option value="ihlal">Açık Kanun İhlali (.ihlal)</option>
-          <option value="saglandi">Açık Kanun Uygunluğu (.saglandi)</option>
-          <option value="acikDoku">Yargısal Takdir (.belirsiz .acikDoku)</option>
+          <option value="normBoslugu" selected data-tr="Kanun Boşluğu (.belirsiz .normBoslugu)" data-en="Statutory Gap (.belirsiz .normBoslugu)">Kanun Boşluğu (.belirsiz .normBoslugu)</option>
+          <option value="ihlal" data-tr="Açık Kanun İhlali (.ihlal)" data-en="Explicit Statutory Violation (.ihlal)">Açık Kanun İhlali (.ihlal)</option>
+          <option value="saglandi" data-tr="Açık Kanun Uygunluğu (.saglandi)" data-en="Explicit Statutory Compliance (.saglandi)">Açık Kanun Uygunluğu (.saglandi)</option>
+          <option value="acikDoku" data-tr="Yargısal Takdir (.belirsiz .acikDoku)" data-en="Judicial Discretion (.belirsiz .acikDoku)">Yargısal Takdir (.belirsiz .acikDoku)</option>
         </select>
-        <label for="ygType">Yargıtay İçtihat Türü (Kelsen Kademe 3)</label>
+        <label for="ygType" data-tr="Yargıtay İçtihat Türü (Kelsen Kademe 3)" data-en="Yargıtay Precedent Tier (Kelsen Level 3)">Yargıtay İçtihat Türü (Kelsen Kademe 3)</label>
         <select id="ygType" onchange="evalYargitayGap()">
-          <option value="hgk" selected>HGK — Hukuk Genel Kurulu (TMK m.1 / HMK m.373/5)</option>
-          <option value="cgk">CGK — Ceza Genel Kurulu (CMK m.307/5 / TCK m.2/3)</option>
-          <option value="yibk">YİBK — İçtihadı Birleştirme (2797 s.K. m.45/5 Erga Omnes)</option>
+          <option value="hgk" selected data-tr="HGK · Hukuk Genel Kurulu (TMK m.1 / HMK m.373/5)" data-en="HGK · Civil Grand Assembly (TMK Art. 1 / HMK Art. 373/5)">HGK · Hukuk Genel Kurulu (TMK m.1 / HMK m.373/5)</option>
+          <option value="cgk" data-tr="CGK · Ceza Genel Kurulu (CMK m.307/5 / TCK m.2/3)" data-en="CGK · Criminal Grand Assembly (CMK Art. 307/5 / TCK Art. 2/3)">CGK · Ceza Genel Kurulu (CMK m.307/5 / TCK m.2/3)</option>
+          <option value="yibk" data-tr="YİBK · İçtihadı Birleştirme (2797 s.K. m.45/5 Erga Omnes)" data-en="YIBK · Unification of Case Law (Law 2797 Art. 45/5 Erga Omnes)">YİBK · İçtihadı Birleştirme (2797 s.K. m.45/5 Erga Omnes)</option>
         </select>
-        <label><input type="checkbox" id="ygResistance" onchange="evalYargitayGap()"> Direnme Dosyası (HMK m.373/5 &amp; CMK m.307/5)</label>
-        <label><input type="checkbox" id="ygAnalogy" onchange="evalYargitayGap()"> CGK Kıyasla Yeni Suç/Ceza İhdas Ediyor (TCK m.2/3)</label>
+        <label><input type="checkbox" id="ygResistance" onchange="evalYargitayGap()"> <span data-tr="Direnme Dosyası (HMK m.373/5 &amp; CMK m.307/5)" data-en="Resistance Case (HMK Art. 373/5 &amp; CMK Art. 307/5)">Direnme Dosyası (HMK m.373/5 &amp; CMK m.307/5)</span></label>
+        <label><input type="checkbox" id="ygAnalogy" onchange="evalYargitayGap()"> <span data-tr="CGK Kıyasla Yeni Suç/Ceza İhdas Ediyor (TCK m.2/3)" data-en="CGK Creates Crime/Penalty by Analogy (TCK Art. 2/3)">CGK Kıyasla Yeni Suç/Ceza İhdas Ediyor (TCK m.2/3)</span></label>
         <div class="out-box" id="outYargitayGap"></div>
       </div>
     </div>
@@ -280,20 +280,20 @@
       <div class="grid-2">
         <div>
           <label for="thmSearch" data-tr="Teorem / Modül Ara" data-en="Search Theorem / Module">Teorem / Modül Ara</label>
-          <input type="text" id="thmSearch" placeholder="Örn: galois, miras, lehe, ay90, zmod9, ilkIsGunu..." oninput="renderCatalog()">
+          <input type="text" id="thmSearch" placeholder="Örn: galois, miras, lehe, ay90, zmod9, ilkIsGunu..." data-placeholder-tr="Örn: galois, miras, lehe, ay90, zmod9, ilkIsGunu..." data-placeholder-en="e.g. galois, miras, lehe, ay90, zmod9, ilkIsGunu..." oninput="renderCatalog()">
         </div>
         <div>
           <label for="thmOrigin" data-tr="Köken Filtresi" data-en="Origin Filter">Köken Filtresi</label>
           <select id="thmOrigin" onchange="renderCatalog()">
-            <option value="all">Tümü (Özgün TR + CC0-1.0)</option>
-            <option value="original_trlaw">Yalnızca Özgün TR Teoremleri</option>
-            <option value="adapted_cc0">Yalnızca Uyarlanmış CC0-1.0 Çekirdeği</option>
+            <option value="all" data-tr="Tümü (Özgün TR + CC0-1.0)" data-en="All (Original TR + CC0-1.0)">Tümü (Özgün TR + CC0-1.0)</option>
+            <option value="original_trlaw" data-tr="Yalnızca Özgün TR Teoremleri" data-en="Original TR Theorems Only">Yalnızca Özgün TR Teoremleri</option>
+            <option value="adapted_cc0" data-tr="Yalnızca Uyarlanmış CC0-1.0 Çekirdeği" data-en="Adapted CC0-1.0 Core Only">Yalnızca Uyarlanmış CC0-1.0 Çekirdeği</option>
           </select>
         </div>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Teorem</th><th>Modül</th><th>Köken</th><th>Satır</th></tr></thead>
+          <thead><tr><th data-tr="Teorem" data-en="Theorem">Teorem</th><th data-tr="Modül" data-en="Module">Modül</th><th data-tr="Köken" data-en="Origin">Köken</th><th data-tr="Satır" data-en="Line">Satır</th></tr></thead>
           <tbody id="thmTableBody"></tbody>
         </table>
       </div>
@@ -305,7 +305,7 @@
     <div class="card">
       <h2 data-tr="1982-2026 Anayasa Replay Zaman Tüneli (AnayasaReplay.lean)" data-en="1982-2026 Constitution Replay Timeline (AnayasaReplay.lean)">1982-2026 Anayasa Replay Zaman Tüneli (AnayasaReplay.lean)</h2>
       <p class="desc" data-tr="Seçilen yılda hangi anayasal kurumların yürürlükte olduğunu Lean 4 tarih teoremleriyle canlı inceleyin." data-en="Inspect which constitutional institutions were in force in a selected year via Lean 4 replay theorems.">Seçilen yılda hangi anayasal kurumların yürürlükte olduğunu Lean 4 tarih teoremleriyle canlı inceleyin.</p>
-      <label for="replayYear">Tarih Yılı: <strong id="replayYearLbl">2026</strong></label>
+      <label for="replayYear"><span data-tr="Tarih Yılı:" data-en="Target Year:">Tarih Yılı:</span> <strong id="replayYearLbl">2026</strong></label>
       <input type="range" id="replayYear" min="1982" max="2026" value="2026" oninput="evalReplay()">
       <div class="team-grid" id="replayGrid"></div>
     </div>
@@ -322,7 +322,7 @@
       <h2 data-tr="Resmî Mevzuat SHA-256 Kaynak Çıpaları (FSEK m.31)" data-en="Official Legislative SHA-256 Source Anchors (FSEK Art. 31)">Resmî Mevzuat SHA-256 Kaynak Çıpaları (FSEK m.31)</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Kanun &amp; Madde</th><th>Lean Modülü</th><th>SHA-256 Özeti</th></tr></thead>
+          <thead><tr><th data-tr="Kanun &amp; Madde" data-en="Act &amp; Article">Kanun &amp; Madde</th><th data-tr="Lean Modülü" data-en="Lean Module">Lean Modülü</th><th data-tr="SHA-256 Özeti" data-en="SHA-256 Digest">SHA-256 Özeti</th></tr></thead>
           <tbody id="anchorsTableBody"></tbody>
         </table>
       </div>
@@ -339,7 +339,7 @@
     </div>
     <div class="card">
       <h2 data-tr="Proje Ekibi, Hak Sahibi ve 3-Katmanlı Open-Core Lisans" data-en="Project Team, Rights Holder &amp; 3-Layer Open-Core License">Proje Ekibi, Hak Sahibi ve 3-Katmanlı Open-Core Lisans</h2>
-      <p class="desc">
+      <p class="desc" data-html="1" data-tr="Açık Çekirdek: &lt;strong&gt;Apache-2.0&lt;/strong&gt; · Kurumsal Katman: &lt;strong&gt;ITouch Systems (BSL 1.1)&lt;/strong&gt; · Hak Sahibi: &lt;strong&gt;ITouch Systems (Cukurova University Technopark)&lt;/strong&gt; · İletişim: &lt;code&gt;ask@answerr.me&lt;/code&gt;" data-en="Open Core: &lt;strong&gt;Apache-2.0&lt;/strong&gt; · Enterprise Layer: &lt;strong&gt;ITouch Systems (BSL 1.1)&lt;/strong&gt; · Rights Holder: &lt;strong&gt;ITouch Systems (Cukurova University Technopark)&lt;/strong&gt; · Contact: &lt;code&gt;ask@answerr.me&lt;/code&gt;">
         Açık Çekirdek: <strong>Apache-2.0</strong> · Kurumsal Katman: <strong>ITouch Systems (BSL 1.1)</strong> · Hak Sahibi: <strong>ITouch Systems (Cukurova University Technopark)</strong> · İletişim: <code>ask@answerr.me</code>
       </p>
       <div class="team-grid">
@@ -356,7 +356,7 @@
 
   <footer>
     <span id="footerSlogan" data-tr="ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır." data-en="ITouch Systems (Cukurova University Technopark) · Law is not guessed; it is proved.">ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır.</span>
-    <span class="footer-links"><a href="index.html">Stüdyo</a><a href="kilavuz.html">Kılavuz</a><a href="teknoloji.html">Teknoloji</a><a href="halk-dili.html">Halk Diliyle</a><a href="ecosystem.html">Külliyat</a><a class="notice-link" href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" target="_blank">NOTICE</a></span>
+    <span class="footer-links"><a href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a><a href="kilavuz.html" data-tr="Kılavuz" data-en="Guide">Kılavuz</a><a href="teknoloji.html" data-tr="Teknoloji" data-en="Technology">Teknoloji</a><a href="halk-dili.html" data-tr="Halk Diliyle" data-en="Plain Words">Halk Diliyle</a><a href="ecosystem.html" data-tr="Külliyat" data-en="Corpus">Külliyat</a><a class="notice-link" href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" target="_blank">NOTICE</a></span>
   </footer>
 </div>
 

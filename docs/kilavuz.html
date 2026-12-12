@@ -6,12 +6,12 @@
 <title>lean-tr-law | Kullanım Kılavuzu</title>
 <link rel="stylesheet" href="css/portal.css">
 </head>
-<body>
+<body data-title-tr="lean-tr-law | Kullanım Kılavuzu" data-title-en="lean-tr-law | User Guide">
 <div class="wrap">
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.3.3</span></a>
-      <button class="menu-toggle" id="menuToggleBtn" aria-expanded="false" onclick="toggleMobileMenu()">Menü</button>
+      <button class="menu-toggle" id="menuToggleBtn" aria-expanded="false" onclick="toggleMobileMenu()" data-tr="Menü" data-en="Menu">Menü</button>
       <nav class="nav-links" id="portalNavLinks">
         <a class="btn" href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a>
         <a class="btn primary active-page" href="kilavuz.html" data-tr="Kullanım Kılavuzu" data-en="User Guide">Kullanım Kılavuzu</a>
@@ -58,13 +58,13 @@ python -m pytest tests -v</pre>
     <h2 data-tr="3. Hızlı Senaryo Matrisi (Doğrudan Stüdyo Bağlantıları)" data-en="3. Quick Scenario Matrix (Direct Studio Deep-Links)">3. Hızlı Senaryo Matrisi (Doğrudan Stüdyo Bağlantıları)</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Hukuki Konu</th><th>İlgili Lean 4 Modülü</th><th>Stüdyo Sekmesi</th></tr></thead>
+        <thead><tr><th data-tr="Hukuki Konu" data-en="Legal Topic">Hukuki Konu</th><th data-tr="İlgili Lean 4 Modülü" data-en="Lean 4 Module">İlgili Lean 4 Modülü</th><th data-tr="Stüdyo Sekmesi" data-en="Studio Tab">Stüdyo Sekmesi</th></tr></thead>
         <tbody>
-          <tr><td>Kelsen + Yargıtay YİBK / HGK / CGK &amp; TMK m.1</td><td><code>Hierarchy.lean</code>, <code>YargitayIctihatTMK1.lean</code></td><td><a href="index.html#tabSims" style="color:var(--teal);">Simülatör 1 &amp; 10</a></td></tr>
-          <tr><td>BM HRC Genel Yorumları (GC 29/32/34) × AİHS m.35/46</td><td><code>HumanRightsTreatyBody.lean</code>, <code>AnayasaM90AIHS.lean</code></td><td><a href="index.html#tabSims" style="color:var(--teal);">Simülatör 6 &amp; 9</a></td></tr>
-          <tr><td>TMK Saklı Pay, TBK Kira Tavanı, 4857 İzin &amp; HMK Süre</td><td><code>TMK4721Miras</code>, <code>TBK6098</code>, <code>IsKanunu4857</code>, <code>SurelerHMK6100</code></td><td><a href="index.html#tabSims" style="color:var(--teal);">Simülatör 4, 5 &amp; 7</a></td></tr>
-          <tr><td>1982–2026 Anayasa Kurumları Tarihsel Yürürlük</td><td><code>AnayasaReplay.lean</code></td><td><a href="index.html#tabReplay" style="color:var(--teal);">Anayasa Replay</a></td></tr>
-          <tr><td>365/365 Altın Vektör &amp; 39/39 Resmî SHA-256 Çıpa</td><td><code>Eval.lean</code>, <code>data/source_anchors.json</code></td><td><a href="index.html#tabAudit" style="color:var(--teal);">Doğrulama Kanıtları</a></td></tr>
+          <tr><td data-tr="Kelsen + Yargıtay YİBK / HGK / CGK &amp; TMK m.1" data-en="Kelsen + Yargıtay YIBK / HGK / CGK &amp; TMK Art. 1">Kelsen + Yargıtay YİBK / HGK / CGK &amp; TMK m.1</td><td><code>Hierarchy.lean</code>, <code>YargitayIctihatTMK1.lean</code></td><td><a href="index.html#tabSims" style="color:var(--teal);" data-tr="Simülatör 1 &amp; 10" data-en="Simulators 1 &amp; 10">Simülatör 1 &amp; 10</a></td></tr>
+          <tr><td data-tr="BM HRC Genel Yorumları (GC 29/32/34) × AİHS m.35/46" data-en="UN HRC General Comments (GC 29/32/34) × ECHR Art. 35/46">BM HRC Genel Yorumları (GC 29/32/34) × AİHS m.35/46</td><td><code>HumanRightsTreatyBody.lean</code>, <code>AnayasaM90AIHS.lean</code></td><td><a href="index.html#tabSims" style="color:var(--teal);" data-tr="Simülatör 6 &amp; 9" data-en="Simulators 6 &amp; 9">Simülatör 6 &amp; 9</a></td></tr>
+          <tr><td data-tr="TMK Saklı Pay, TBK Kira Tavanı, 4857 İzin &amp; HMK Süre" data-en="TMK Inheritance, TBK Rent Cap, Law 4857 Leave &amp; HMK Deadlines">TMK Saklı Pay, TBK Kira Tavanı, 4857 İzin &amp; HMK Süre</td><td><code>TMK4721Miras</code>, <code>TBK6098</code>, <code>IsKanunu4857</code>, <code>SurelerHMK6100</code></td><td><a href="index.html#tabSims" style="color:var(--teal);" data-tr="Simülatör 4, 5 &amp; 7" data-en="Simulators 4, 5 &amp; 7">Simülatör 4, 5 &amp; 7</a></td></tr>
+          <tr><td data-tr="1982–2026 Anayasa Kurumları Tarihsel Yürürlük" data-en="1982-2026 Constitutional Institutions Replay">1982–2026 Anayasa Kurumları Tarihsel Yürürlük</td><td><code>AnayasaReplay.lean</code></td><td><a href="index.html#tabReplay" style="color:var(--teal);" data-tr="Anayasa Replay" data-en="Constitution Replay">Anayasa Replay</a></td></tr>
+          <tr><td data-tr="365/365 Altın Vektör &amp; 39/39 Resmî SHA-256 Çıpa" data-en="365/365 Golden Parity &amp; 39/39 Official SHA-256 Anchors">365/365 Altın Vektör &amp; 39/39 Resmî SHA-256 Çıpa</td><td><code>Eval.lean</code>, <code>data/source_anchors.json</code></td><td><a href="index.html#tabAudit" style="color:var(--teal);" data-tr="Doğrulama Kanıtları" data-en="Verification Evidence">Doğrulama Kanıtları</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -112,7 +112,7 @@ python tools/system2_router.py --query "TMK saklı pay oranı nedir?"</pre>
 
   <footer>
     <span data-tr="ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır." data-en="ITouch Systems (Cukurova University Technopark) · Law is not guessed; it is proved.">ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır.</span>
-    <span class="footer-links"><a href="index.html">Stüdyo</a><a href="kilavuz.html">Kılavuz</a><a href="teknoloji.html">Teknoloji</a><a href="halk-dili.html">Halk Diliyle</a><a href="ecosystem.html">Külliyat</a><a class="notice-link" href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" target="_blank">NOTICE</a></span>
+    <span class="footer-links"><a href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a><a href="kilavuz.html" data-tr="Kılavuz" data-en="Guide">Kılavuz</a><a href="teknoloji.html" data-tr="Teknoloji" data-en="Technology">Teknoloji</a><a href="halk-dili.html" data-tr="Halk Diliyle" data-en="Plain Words">Halk Diliyle</a><a href="ecosystem.html" data-tr="Külliyat" data-en="Corpus">Külliyat</a><a class="notice-link" href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" target="_blank">NOTICE</a></span>
   </footer>
 </div>
 <script src="js/nav.js"></script>

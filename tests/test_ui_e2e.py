@@ -338,3 +338,60 @@ def test_all_subpages_interactive_links_copy_and_i18n(portal_url: str) -> None:
                 assert after != before, f"Accordion #{idx} failed to toggle on {acc_page}"
 
         browser.close()
+
+
+def test_bilingual_tr_en_completeness(portal_url: str) -> None:
+    import re
+
+    tr_chars = re.compile(r"[ğĞşŞıİöÖüÜçÇ]")
+    allowed_tokens = (
+        "Dağlı", "Özkaya", "Yargıtay", "Güneş", "Boğaziçi", "Çukurova",
+        "Anayasa", "Resmî", "Mevzuat", "YİBK", "AİHS", "İhbar", "TÜFE",
+        "acikDoku", "normBoslugu", "eksikOlgu", "saglandi", "ihlal",
+        "belirsiz", "catisma", "Hukum", "Madde", "Fıkra", "Bent",
+        "Erdős", "Schönhage", "Łukasz", "m.", "beşinci"
+    )
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(viewport={"width": 1280, "height": 900})
+        page = context.new_page()
+
+        # 1) Live TR -> EN -> TR switching on index.html
+        page.goto(f"{portal_url}/index.html", wait_until="networkidle")
+        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '396'")
+        assert "Özgün TR" in page.locator("#lblThms").inner_text()
+        page.locator("#langBtn").click()
+        assert "Original TR" in page.locator("#lblThms").inner_text()
+        assert "RESULT:" in page.locator("#outHierarchy").inner_text()
+        page.locator("button.tab-btn[onclick*='tabAudit']").click()
+        assert "Exact Match" in page.locator("#goldenSummaryLbl").inner_text()
+
+        # 2) Zero untranslated Turkish UI elements across all 5 pages in EN mode
+        for pg in PAGES:
+            page.goto(f"{portal_url}/{pg}", wait_until="networkidle")
+            page.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
+            if pg == "index.html":
+                page.evaluate("document.querySelectorAll('.tab-panel').forEach(t => t.classList.add('active'))")
+            texts = page.evaluate("""() => {
+                const out = [];
+                document.querySelectorAll("h1,h2,h3,h4,p,label,summary,th,button,a,.desc,.lbl,.step-num,.out-box,.callout").forEach(el => {
+                    if (el.closest("script,style")) return;
+                    const t = (el.innerText || "").trim();
+                    if (t) out.push(t);
+                });
+                return out;
+            }""")
+            for t in texts:
+                cleaned = t
+                for tok in allowed_tokens:
+                    cleaned = cleaned.replace(tok, "")
+                # Ignore raw Turkish statutory sample inside textarea & theorem names
+                if "MADDE 18 -" in cleaned:
+                    continue
+                assert not tr_chars.search(cleaned), f"Untranslated Turkish text in EN mode on {pg}: {t[:100]}"
+
+        # Restore back to TR cleanly
+        page.locator("#langBtn").click()
+        assert page.evaluate("() => localStorage.getItem('leantrlaw_lang')") == "tr"
+        browser.close()
