@@ -1,7 +1,7 @@
 {
   "repo": "pCwOrM/lean-tr-law",
-  "total_theorems": 446,
-  "original_trlaw_theorems": 371,
+  "total_theorems": 485,
+  "original_trlaw_theorems": 410,
   "adapted_kernel_theorems": 75,
   "theorems": [
     {
@@ -2830,6 +2830,279 @@
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
       "line": 481,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birlestir_bos_sol",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 549,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birlestir_bos_sag",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 552,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birlestir_assoc",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 555,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birlestir_comm",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 560,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birlestir_idem",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 565,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_append",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 569,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "from6_birlestir",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 577,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "from6_ozetle",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 584,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hukmeDonustur_from6",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 595,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_hukmeDonustur_sinif_denk",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 600,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_hukmeDonustur_sebep_denk",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 605,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "from5_to5",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 682,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "from5_to5_birlestir_eq",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 685,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "from5_birlestir",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 692,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hukmeDonustur_from5",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 696,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birlestir_bos_sol",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 701,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birlestir_bos_sag",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 704,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birlestir_comm",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 707,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birlestir_idem",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 710,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birlestir_assoc",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 713,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "from5_ozetle",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 722,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_append",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 731,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_hukmeDonustur_sinif_denk",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 735,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_hukmeDonustur_sebep_denk",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 740,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_witnessBatch",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 761,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "all13_pairwise_separable_bool",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 772,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "mem_all13",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 776,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "myhill_nerode_13_states_distinct",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 779,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "filter_ne_length_succ",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 789,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "map_fin_drop_last",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 809,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "fin_pairwise_length_le",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 851,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "not_pairwise_exists_eq",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 868,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "all13_pairwise_ne",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 888,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "minimal_state_count_lower_bound",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 890,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "three_bit_custom_merge_impossible",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 928,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "bitvec_exists_diff_bit",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 937,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "bitvec_or_strict_bit",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 949,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "bitwise_or_width_lower_bound",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 959,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "four_bit_bitwise_or_impossible",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 1113,
       "origin": "original_trlaw"
     },
     {

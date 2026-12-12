@@ -4,7 +4,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Zero_Mathlib)-purple.svg)](lean-toolchain)
-[![Theorems: 446 Verified](https://img.shields.io/badge/Verified_Theorems-446_(371_Original_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
+[![Theorems: 485 Verified](https://img.shields.io/badge/Verified_Theorems-485_(410_Original_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
 [![Scope: What Lean Proves](https://img.shields.io/badge/Scope-What_Lean_Proves-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
 [![Negative Controls: 27/27](https://img.shields.io/badge/Negative_Controls-27%2F27_Rejected-10b981.svg)](NegativeControls)
 [![Live Portal](https://img.shields.io/badge/GitHub_Pages-Interactive_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
@@ -36,7 +36,7 @@ python -m pytest tests -v
 
 **Observed Output (`tools/lean_audit.py`):**
 ```text
-Files: 38 | Total: 446 (371 original TR + 75 adapted CC0) | Axiom checks: 436 | NegControls: 27/27 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
+Files: 38 | Total: 485 (410 original TR + 75 adapted CC0) | Axiom checks: 464 | NegControls: 27/27 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
 ```
 
 ---
@@ -109,5 +109,5 @@ We gratefully acknowledge the open-science communities and researchers whose dat
 - [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) (`CC0-1.0`): Upstream source of the 13-file universal abstract legal logic kernel (`75` adapted `0 sorry` theorems in `TrLaw/Logic/`).
 - [richardsondx/lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (`MIT`): Inspiration for float-free statutory rational arithmetic (`num/den`) and verbatim statutory quote verification.
 - [mfurkanakinci/lean-turkish-law](https://github.com/mfurkanakinci/lean-turkish-law) (`MIT`): Peer Turkish formal-law project whose open-science benchmarks for negative controls, source-anchor pinning, and bounded open-texture boundaries informed best practices in Phase 2.
-- **Shasta ([`@promptitative`](https://x.com/promptitative/status/2131593408133112274), [batch-merge proof](https://x.com/promptitative/status/2131744352619855907), & [PDF text-layer audit](https://x.com/promptitative/status/2131759765797920789)):** Community code review identifying (a) singleton `BelirsizlikSebebi` erasure in `yorumUzayiDegerlendir` (`| [r] => eval r`), (b) non-compositionality of projected 4-valued verdicts under batch merging (formalized in `yorumUzayi_yalniz_hukumle_birlesmez` and resolved via our O(1) 6-bit `YorumOzeti` monoid homomorphism), and (c) PDF text-layer chrome (`Vol. 999,1-14668`, ECHR spread page numbers) and 1966 UNTS scan OCR glyphs in `TreatyAudit.lean` (resolved with kernel hygiene proofs and transparent `known_scanned_pdf_ocr_errata`).
+- **Shasta ([`@promptitative`](https://x.com/promptitative/status/2131593408133112274), [batch-merge proof](https://x.com/promptitative/status/2131744352619855907), [PDF text-layer audit](https://x.com/promptitative/status/2131759765797920789), & [13-state / 5-bit OR compression](https://x.com/promptitative/status/2131774565479002223)):** Community code review identifying (a) singleton `BelirsizlikSebebi` erasure in `yorumUzayiDegerlendir` (`| [r] => eval r`), (b) non-compositionality of projected 4-valued verdicts under batch merging (`yorumUzayi_yalniz_hukumle_birlesmez` + `YorumOzeti`), (c) PDF text-layer chrome and 1966 UNTS scan OCR glyphs in `TreatyAudit.lean` (kernel hygiene proofs + `known_scanned_pdf_ocr_errata`), and (d) the exact 13-state Myhill-Nerode quotient (4 bits custom merge) and 5-bit bitwise-OR compression (`YorumOzeti5`, `MinimalOzet`, plus our matching lower bounds `minimal_state_count_lower_bound` for `n < 13` and `bitwise_or_width_lower_bound` for `w < 5`).
 - **Lukasz Szoszkiewicz ([`@lszoszk`](https://github.com/pCwOrM/lean-tr-law/issues/1), Adam Mickiewicz University):** Peer review in Issue #1 identifying UNTS Vol. 999 reservation leakage and Art. 4(2) parenthetical truncation in `TrLaw/Corpus/TreatyAudit.lean`, and recommending source-article text grounding (implemented in v0.4.1 with bi-directional kernel verification across ICCPR, ECHR, and UN HRC General Comments plus `NC26`-`NC27`).

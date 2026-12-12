@@ -72,6 +72,13 @@ Third-Party & Upstream Attributions:
          kernel text-hygiene proofs (`source_units_no_unts_chrome`,
          `source_units_no_un_doc_chrome`, `echr_units_no_spread_page_nums`) and
          transparent `known_scanned_pdf_ocr_errata` ledger.
+     (d) https://x.com/promptitative/status/2131774565479002223 — checked all
+         64 x 64 merges of `YorumOzeti` in Lean 4 and established the exact
+         13-state Myhill-Nerode quotient (4 bits with custom merge) and 5-bit
+         bitwise-OR compression (`catisma` sets both compliance and violation
+         flags), leading to `YorumOzeti5`, `MinimalOzet`, and our matching
+         tight lower bounds (`minimal_state_count_lower_bound` for `n < 13`,
+         `bitwise_or_width_lower_bound` for `w < 5`).
    - Lukasz Szoszkiewicz (@lszoszk, Adam Mickiewicz University,
      https://github.com/pCwOrM/lean-tr-law/issues/1) for identifying UNTS Vol. 999
      reservation leakage and Art. 4(2) parenthetical truncation in
