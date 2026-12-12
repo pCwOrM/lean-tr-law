@@ -11,12 +11,16 @@
   "summary": {
     "total_records_scanned": 16388,
     "laws_parsed": 250,
+    "standalone_laws_parsed": 146,
+    "amendment_laws_parsed": 104,
     "laws_consecutive_from_1": 236,
     "aym_decisions_scanned": 2377,
-    "aym_annulment_pairs": 273,
-    "intra_law_refs_checked": 82,
-    "intra_law_refs_resolved": 65,
-    "intra_law_refs_dangling_candidates": 17,
+    "aym_norm_review_decisions": 700,
+    "aym_individual_apps_skipped": 1677,
+    "aym_annulment_pairs": 254,
+    "intra_law_refs_checked": 14,
+    "intra_law_refs_resolved": 14,
+    "intra_law_refs_dangling_candidates": 0,
     "inter_law_refs_extracted": 322,
     "aym_annulment_collision_candidates": 13
   },
@@ -61,7 +65,7 @@
       "src_url": "https://www.resmigazete.gov.tr/eskiler/2022/03/20220308-1.htm",
       "tgt_law": 4734,
       "tgt_art": 3,
-      "aym_ek": "E.2011/42, K.2013/60",
+      "aym_ek": "E.2021/27, K.2023/26",
       "aym_tarih": "2023-07-21",
       "aym_url": "https://www.resmigazete.gov.tr/eskiler/2023/07/20230721-4.pdf"
     },
@@ -73,7 +77,7 @@
       "src_url": "https://www.resmigazete.gov.tr/eskiler/2022/04/20220415-1.htm",
       "tgt_law": 4734,
       "tgt_art": 53,
-      "aym_ek": "E.2015/41, K.2017/98",
+      "aym_ek": "E.2025/29, K.2025/102",
       "aym_tarih": "2025-06-23",
       "aym_url": "https://www.resmigazete.gov.tr/eskiler/2025/06/20250623-8.pdf"
     },
@@ -85,7 +89,7 @@
       "src_url": "https://www.resmigazete.gov.tr/eskiler/2022/06/20220615-8.htm",
       "tgt_law": 3194,
       "tgt_art": 18,
-      "aym_ek": "E.2017/89, K.2018/5",
+      "aym_ek": "E.2025/237, K.2026/130",
       "aym_tarih": "2026-11-27",
       "aym_url": "https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-25.pdf"
     },
@@ -97,7 +101,7 @@
       "src_url": "https://www.resmigazete.gov.tr/eskiler/2022/06/20220628-17.htm",
       "tgt_law": 2802,
       "tgt_art": 106,
-      "aym_ek": "E.2019/50, K.2019/96",
+      "aym_ek": "E.2023/104, K.2023/177",
       "aym_tarih": "2024-01-30",
       "aym_url": "https://www.resmigazete.gov.tr/eskiler/2024/01/20240130-6.pdf"
     },
@@ -109,7 +113,7 @@
       "src_url": "https://www.resmigazete.gov.tr/eskiler/2023/03/20230312-14.htm",
       "tgt_law": 213,
       "tgt_art": 359,
-      "aym_ek": "E.2018/85, K.2022/127",
+      "aym_ek": "E.2022/81, K.2023/153",
       "aym_tarih": "2023-11-29",
       "aym_url": "https://www.resmigazete.gov.tr/eskiler/2023/11/20231129-18.pdf"
     },
@@ -121,7 +125,7 @@
       "src_url": "https://www.resmigazete.gov.tr/eskiler/2023/04/20230405-3.htm",
       "tgt_law": 7036,
       "tgt_art": 3,
-      "aym_ek": "E.2022/13008, K.2022/11572",
+      "aym_ek": "E.2024/157, K.2025/121",
       "aym_tarih": "2025-10-17",
       "aym_url": "https://www.resmigazete.gov.tr/eskiler/2025/10/20251017-10.pdf"
     },
@@ -133,7 +137,7 @@
       "src_url": "https://www.resmigazete.gov.tr/eskiler/2024/05/20240511-1.htm",
       "tgt_law": 213,
       "tgt_art": 359,
-      "aym_ek": "E.2018/85, K.2022/127",
+      "aym_ek": "E.2022/81, K.2023/153",
       "aym_tarih": "2023-11-29",
       "aym_url": "https://www.resmigazete.gov.tr/eskiler/2023/11/20231129-18.pdf"
     },
@@ -145,7 +149,7 @@
       "src_url": "https://www.resmigazete.gov.tr/eskiler/2024/08/20240802-2.htm",
       "tgt_law": 2802,
       "tgt_art": 106,
-      "aym_ek": "E.2019/50, K.2019/96",
+      "aym_ek": "E.2023/104, K.2023/177",
       "aym_tarih": "2024-01-30",
       "aym_url": "https://www.resmigazete.gov.tr/eskiler/2024/01/20240130-6.pdf"
     },
@@ -157,7 +161,7 @@
       "src_url": "https://www.resmigazete.gov.tr/eskiler/2024/11/20241114-1.htm",
       "tgt_law": 5237,
       "tgt_art": 75,
-      "aym_ek": "E.2020/95, K.2022/3",
+      "aym_ek": "E.2024/197, K.2025/86",
       "aym_tarih": "2025-05-29",
       "aym_url": "https://www.resmigazete.gov.tr/eskiler/2025/05/20250529-5.pdf"
     },
@@ -169,7 +173,7 @@
       "src_url": "https://www.resmigazete.gov.tr/eskiler/2024/11/20241114-1.htm",
       "tgt_law": 1136,
       "tgt_art": 180,
-      "aym_ek": "E.2012/95, K.2013/9",
+      "aym_ek": "E.2022/100, K.2023/114",
       "aym_tarih": "2023-09-19",
       "aym_url": "https://www.resmigazete.gov.tr/eskiler/2023/09/20230919-8.pdf"
     },
@@ -181,7 +185,7 @@
       "src_url": "https://www.resmigazete.gov.tr/eskiler/2024/11/20241114-1.htm",
       "tgt_law": 6831,
       "tgt_art": 17,
-      "aym_ek": "E.2013/41, K.2013/124",
+      "aym_ek": "E.2021/106, K.2024/101",
       "aym_tarih": "2024-10-22",
       "aym_url": "https://www.resmigazete.gov.tr/eskiler/2024/10/20241022-6.pdf"
     },
@@ -193,7 +197,7 @@
       "src_url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251225-33.htm",
       "tgt_law": 4721,
       "tgt_art": 734,
-      "aym_ek": "E.2022/128, K.2023/136",
+      "aym_ek": "E.2026/23, K.2026/162",
       "aym_tarih": "2026-11-06",
       "aym_url": "https://www.resmigazete.gov.tr/eskiler/2026/11/20261106-4.pdf"
     },
@@ -205,155 +209,19 @@
       "src_url": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260129-1.htm",
       "tgt_law": 6741,
       "tgt_art": 8,
-      "aym_ek": "E.2018/99, K.2021/14",
+      "aym_ek": "E.2022/91, K.2025/133",
       "aym_tarih": "2025-12-05",
       "aym_url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251205-7.pdf"
     }
   ],
-  "intra_dangling_candidates": [
-    {
-      "kanun_no": 7417,
-      "src_art": 8,
-      "tgt_art": 109,
-      "resolved": false,
-      "tarih": "2022-07-05",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2022/07/20220705-1.pdf"
-    },
-    {
-      "kanun_no": 7434,
-      "src_art": 1,
-      "tgt_art": 5,
-      "resolved": false,
-      "tarih": "2023-01-28",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2023/01/20230128-15.htm"
-    },
-    {
-      "kanun_no": 7438,
-      "src_art": 1,
-      "tgt_art": 81,
-      "resolved": false,
-      "tarih": "2023-03-03",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2023/03/20230303-8.htm"
-    },
-    {
-      "kanun_no": 7456,
-      "src_art": 9,
-      "tgt_art": 32,
-      "resolved": false,
-      "tarih": "2023-07-15",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2023/07/20230715-2.htm"
-    },
-    {
-      "kanun_no": 7518,
-      "src_art": 3,
-      "tgt_art": 128,
-      "resolved": false,
-      "tarih": "2024-07-02",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2024/07/20240702-1.htm"
-    },
-    {
-      "kanun_no": 7518,
-      "src_art": 4,
-      "tgt_art": 46,
-      "resolved": false,
-      "tarih": "2024-07-02",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2024/07/20240702-1.htm"
-    },
-    {
-      "kanun_no": 7518,
-      "src_art": 4,
-      "tgt_art": 82,
-      "resolved": false,
-      "tarih": "2024-07-02",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2024/07/20240702-1.htm"
-    },
-    {
-      "kanun_no": 7518,
-      "src_art": 4,
-      "tgt_art": 104,
-      "resolved": false,
-      "tarih": "2024-07-02",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2024/07/20240702-1.htm"
-    },
-    {
-      "kanun_no": 7518,
-      "src_art": 8,
-      "tgt_art": 96,
-      "resolved": false,
-      "tarih": "2024-07-02",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2024/07/20240702-1.htm"
-    },
-    {
-      "kanun_no": 7518,
-      "src_art": 8,
-      "tgt_art": 97,
-      "resolved": false,
-      "tarih": "2024-07-02",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2024/07/20240702-1.htm"
-    },
-    {
-      "kanun_no": 7518,
-      "src_art": 8,
-      "tgt_art": 99,
-      "resolved": false,
-      "tarih": "2024-07-02",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2024/07/20240702-1.htm"
-    },
-    {
-      "kanun_no": 7518,
-      "src_art": 8,
-      "tgt_art": 100,
-      "resolved": false,
-      "tarih": "2024-07-02",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2024/07/20240702-1.htm"
-    },
-    {
-      "kanun_no": 7518,
-      "src_art": 17,
-      "tgt_art": 130,
-      "resolved": false,
-      "tarih": "2024-07-02",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2024/07/20240702-1.htm"
-    },
-    {
-      "kanun_no": 7587,
-      "src_art": 7,
-      "tgt_art": 35,
-      "resolved": false,
-      "tarih": "2026-07-01",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260701-1.htm"
-    },
-    {
-      "kanun_no": 7590,
-      "src_art": 5,
-      "tgt_art": 53,
-      "resolved": false,
-      "tarih": "2026-07-31",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260731-2.htm"
-    },
-    {
-      "kanun_no": 7592,
-      "src_art": 8,
-      "tgt_art": 44,
-      "resolved": false,
-      "tarih": "2026-08-09",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260809-2.htm"
-    },
-    {
-      "kanun_no": 7592,
-      "src_art": 8,
-      "tgt_art": 47,
-      "resolved": false,
-      "tarih": "2026-08-09",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260809-2.htm"
-    }
-  ],
+  "intra_dangling_candidates": [],
   "sample_laws": [
     {
       "kanun_no": 7599,
       "tarih": "2026-12-10",
       "baslik": "7599 Yenilenebilir Enerji Kaynaklarının Elektrik Enerjisi Üretimi Amaçlı Kullanımına İlişkin Kanun ile Bazı Kanunlarda Değişiklik Yapılmasın",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-1.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -378,6 +246,7 @@
       "tarih": "2026-11-28",
       "baslik": "7598 Türk Kızılay Kanunu",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/11/20261128-1.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -397,6 +266,7 @@
       "tarih": "2026-11-14",
       "baslik": "7597 Türkiye Cumhuriyeti, Pakistan İslam Cumhuriyeti ve Suudi Arabistan Krallığı Arasında Ortak Savunma İçin Mekke Anlaşmasının Onaylanmasın",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/11/20261114-1.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -410,6 +280,7 @@
       "tarih": "2026-10-27",
       "baslik": "7596 Tasfiyesine Karar Verilen Bazı Yatırım Fonları Hakkında Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/10/20261027-0.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -429,6 +300,7 @@
       "tarih": "2026-08-18",
       "baslik": "7595 Millî Dayanışma ve Toplumsal Bütünleşmenin Güçlendirilmesine Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260818-3.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -451,6 +323,7 @@
       "tarih": "2026-08-18",
       "baslik": "7594 Bazı Kanunlarda Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260818-2.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -470,6 +343,7 @@
       "tarih": "2026-08-18",
       "baslik": "7593 Çocuk Koruma Kanunu ile Bazı Kanunlarda Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260818-1.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -497,6 +371,7 @@
       "tarih": "2026-08-09",
       "baslik": "7592 Yükseköğretim Kanunu ve Bazı Kanunlarda Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260809-2.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -532,6 +407,7 @@
       "tarih": "2026-08-09",
       "baslik": "7591 Türkiye Cumhuriyeti Hükümeti ile Birleşmiş Milletler İklim Değişikliği Çerçeve Sözleşmesi, Kyoto Protokolü ve Paris Anlaşması Sekretary",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/08/20260809-1.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -545,6 +421,7 @@
       "tarih": "2026-07-31",
       "baslik": "7590 Bazı Kanun ve Kanun Hükmünde Kararnamelerde Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260731-2.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -588,6 +465,7 @@
       "tarih": "2026-07-31",
       "baslik": "7589 Yargının Etkin ve Verimli İşlemesine Yönelik Bazı Kanunlarda Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260731-1.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -625,6 +503,7 @@
       "tarih": "2026-07-11",
       "baslik": "7588 Uzman Erbaş Kanunu ile Bazı Kanunlarda Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260711-5.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -652,6 +531,7 @@
       "tarih": "2026-07-01",
       "baslik": "7587 Bazı Kanunlarda Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260701-1.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -688,6 +568,7 @@
       "tarih": "2026-07-04",
       "baslik": "7586 Türkiye Cumhuriyeti Hükümeti ile Brezilya Federatif Cumhuriyeti Hükümeti Arasında Savunma Sanayi İş Birliği Anlaşmasının Notalarla Birl",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260704-1.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -701,6 +582,7 @@
       "tarih": "2026-06-27",
       "baslik": "7585 Türkiye Cumhuriyeti Hükümeti ile Suudi Arabistan Krallığı Hükümeti Arasında Yenilenebilir Enerji Santrali Projelerine İlişkin Hükümetle",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/06/20260627-1.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -714,6 +596,7 @@
       "tarih": "2026-06-20",
       "baslik": "7584 Toprak Koruma ve Arazi Kullanımı Kanunu ile Bazı Kanunlarda Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/06/20260620-2.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -754,6 +637,7 @@
       "tarih": "2026-06-20",
       "baslik": "7583 Türk Devletleri Teşkilatına Üye Devletlerin Hükümetleri Arasında Dijital Ekonomi Ortaklık Anlaşmasının Onaylanmasının Uygun Bulunduğuna",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/06/20260620-1.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -767,6 +651,7 @@
       "tarih": "2026-06-04",
       "baslik": "7582 Bazı Kanunlarda Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/06/20260604-1.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -792,6 +677,7 @@
       "tarih": "2026-05-22",
       "baslik": "7581 Türkiye Cumhuriyeti Hükümeti ve İktisadi İşbirliği ve Kalkınma Teşkilatı Arasında OECD İstanbul Merkezi Kurulmasına İlişkin Mutabakat Z",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/05/20260522-3.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -805,6 +691,7 @@
       "tarih": "2026-05-22",
       "baslik": "7580 Türkiye Cumhuriyeti Hükümeti ile Somali Federal Cumhuriyeti Hükümeti Arasında Ayni Hibe Desteği Anlaşmasının Onaylanmasının Uygun Bulun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/05/20260522-2.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -818,6 +705,7 @@
       "tarih": "2026-05-22",
       "baslik": "7579 Tapu Kanunu ile Bazı Kanunlarda ve 375 Sayılı Kanun Hükmünde Kararnamede Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/05/20260522-1.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -860,6 +748,7 @@
       "tarih": "2026-05-01",
       "baslik": "7578 Sosyal Hizmetler Kanunu ve Bazı Kanunlarda Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/05/20260501-1.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -898,6 +787,7 @@
       "tarih": "2026-04-17",
       "baslik": "7577 Bazı Kanunlarda Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/04/20260417-21.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -924,6 +814,7 @@
       "tarih": "2026-03-19",
       "baslik": "7576 Milli Parklar Kanunu ve Bazı Kanunlar ile 375 Sayılı Kanun Hükmünde Kararnamede Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/03/20260319-25.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -965,6 +856,7 @@
       "tarih": "2026-03-12",
       "baslik": "7575 Türkiye Cumhuriyeti Hükümeti ve İktisadi İşbirliği ve Kalkınma Teşkilatı Arasında OECD İstanbul Merkezi Kurulmasına İlişkin Mutabakat Z",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/03/20260312-1.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -978,6 +870,7 @@
       "tarih": "2026-02-27",
       "baslik": "7574 Karayolları Trafik Kanununda Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/02/20260227-0.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -1025,6 +918,7 @@
       "tarih": "2026-01-29",
       "baslik": "7573 Bazı Kanunlarda ve 375 Sayılı Kanun Hükmünde Kararnamede Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/01/20260129-1.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -1050,6 +944,7 @@
       "tarih": "2025-12-27",
       "baslik": "7572 Birleşmiş Milletler Deniz Hukuku Sözleşmesi Kapsamında Ulusal Yetki Alanı Dışındaki Alanların Deniz Biyolojik Çeşitliliğinin Korunması ",
       "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251227-2.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -1063,6 +958,7 @@
       "tarih": "2025-12-25",
       "baslik": "7571 Türk Ceza Kanunu ile Bazı Kanunlarda ve 631 Sayılı Kanun Hükmünde Kararnamede Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251225-33.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -1116,6 +1012,7 @@
       "tarih": "2025-12-27",
       "baslik": "7570 Türkiye Cumhuriyeti Hükümeti ile Çin Halk Cumhuriyeti Hong Kong Özel İdari Bölgesi Hükümeti Arasında Yatırımların Karşılıklı Teşviki ve",
       "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251227-1.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -1129,6 +1026,7 @@
       "tarih": "2025-12-26",
       "baslik": "7569 Türkiye Cumhuriyeti Hükümeti ile Çin Halk Cumhuriyeti Hong Kong Özel İdare Bölgesi Hükümeti Arasında Gelir Üzerinden Alınan Vergilerde ",
       "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251226-1.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -1142,6 +1040,7 @@
       "tarih": "2025-12-31",
       "baslik": "7568 2024 Yılı Merkezi Yönetim Kesin Hesap Kanunu",
       "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M2-1.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -1159,6 +1058,7 @@
       "tarih": "2025-12-31",
       "baslik": "7567 2026 Yılı Merkezi Yönetim Bütçe Kanunu",
       "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M1-1.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -1184,6 +1084,7 @@
       "tarih": "2025-12-19",
       "baslik": "7566 Vergi Kanunları ile Bazı Kanun ve Kanun Hükmünde Kararnamelerde Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251219-1.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -1233,6 +1134,7 @@
       "tarih": "2025-12-05",
       "baslik": "7565 Vakıflar Kanunu ile Bazı Kanunlarda Değişiklik Yapılmasına Dair Kanun",
       "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251205-6.htm",
+      "is_amendment": true,
       "articles": [
         1,
         2,
@@ -1262,6 +1164,7 @@
       "tarih": "2025-11-01",
       "baslik": "7564 Türkiye Cumhuriyeti Hükümeti ile Birleşmiş Milletler Yakın Doğu’daki Filistin Mültecileri İçin Yardım ve Bayındırlık Ajansı Arasında An",
       "url": "https://www.resmigazete.gov.tr/eskiler/2025/11/20251101-1.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -1275,6 +1178,7 @@
       "tarih": "2025-10-16",
       "baslik": "7563 Türkiye Cumhuriyeti Hükümeti ile Malta Cumhuriyeti Hükümeti Arasında Denizcilik Anlaşmasının Onaylanmasının Uygun Bulunduğuna Dair Kanu",
       "url": "https://www.resmigazete.gov.tr/eskiler/2025/10/20251016-4.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -1288,6 +1192,7 @@
       "tarih": "2025-10-16",
       "baslik": "7562 Türkiye Cumhuriyeti Hükümeti ile Malezya Hükümeti Serbest Ticaret Anlaşması Ortak Komitesi’nin 30 Ekim 2024 Tarihli ve 01/2024 Sayılı K",
       "url": "https://www.resmigazete.gov.tr/eskiler/2025/10/20251016-3.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -1301,6 +1206,7 @@
       "tarih": "2025-10-16",
       "baslik": "7561 Türkiye Cumhuriyeti Hükümeti ile Maldivler Cumhuriyeti Hükümeti Arasında Tercihli Ticaret Anlaşmasının Onaylanmasının Uygun Bulunduğuna",
       "url": "https://www.resmigazete.gov.tr/eskiler/2025/10/20251016-2.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,
@@ -1314,6 +1220,7 @@
       "tarih": "2025-10-16",
       "baslik": "7560 Türkiye Cumhuriyeti Hükümeti ve Romanya Hükümeti Arasında Uygun Görülen Alanlarda Gerçekleştirilecek Projelerin Finansmanı Hakkında Anl",
       "url": "https://www.resmigazete.gov.tr/eskiler/2025/10/20251016-1.htm",
+      "is_amendment": false,
       "articles": [
         1,
         2,

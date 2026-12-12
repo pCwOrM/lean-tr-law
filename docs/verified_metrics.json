@@ -41,12 +41,16 @@
     "resmi_gazete_corpus": {
       "total_records_scanned": 16388,
       "laws_parsed": 250,
+      "standalone_laws_parsed": 146,
+      "amendment_laws_parsed": 104,
       "laws_consecutive_from_1": 236,
       "aym_decisions_scanned": 2377,
-      "aym_annulment_pairs": 273,
-      "intra_law_refs_checked": 82,
-      "intra_law_refs_resolved": 65,
-      "intra_law_refs_dangling_candidates": 17,
+      "aym_norm_review_decisions": 700,
+      "aym_individual_apps_skipped": 1677,
+      "aym_annulment_pairs": 254,
+      "intra_law_refs_checked": 14,
+      "intra_law_refs_resolved": 14,
+      "intra_law_refs_dangling_candidates": 0,
       "inter_law_refs_extracted": 322,
       "aym_annulment_collision_candidates": 13
     }
@@ -60,23 +64,6 @@
     "source_sha256_anchors": 39,
     "llm_only_unverified_findings": 0
   },
-  "techniques_evidenced": [
-    "ref-resolve",
-    "in-force",
-    "source-fidelity",
-    "versions",
-    "calc-properties",
-    "differential",
-    "procedure",
-    "deontic-types",
-    "open-texture",
-    "three-valued",
-    "defeasibility",
-    "conflicts",
-    "proved-vs-read",
-    "numbering",
-    "multilingual"
-  ],
   "per_file_theorems": {
     "TrLaw/Acts/Anayasa1982.lean": 7,
     "TrLaw/Acts/AnayasaM90AIHS.lean": 24,
@@ -117,5 +104,5 @@
     "TrLaw/Struct/Basic.lean": 10,
     "TrLaw/Verify.lean": 0
   },
-  "corpus_sha256": "52ffdad51cb1956cc8727f46460a8ed3dfe5e758d6b0bd7780612b80d0aea192"
+  "corpus_sha256": "55bdc6ad9d4806950bd0cb61aaf8bb0571f07510dee9e1ce7012c5b21e0edfdc"
 }

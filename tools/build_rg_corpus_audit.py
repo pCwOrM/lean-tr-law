@@ -98,6 +98,10 @@ def main() -> int:
     all_intra_refs: List[Dict[str, Any]] = []
     all_inter_refs: List[Dict[str, Any]] = []
     aym_decisions_scanned = 0
+    aym_norm_review_decisions = 0
+    aym_individual_apps_skipped = 0
+    standalone_laws_parsed = 0
+    amendment_laws_parsed = 0
     aym_annulments: Dict[Tuple[int, int], Dict[str, Any]] = {}
 
     for yr in YEARS:
@@ -126,25 +130,32 @@ def main() -> int:
                         kno = int(m_no.group(1))
                         arts, intra, inter = parse_law_articles_and_refs(kno, md)
                         if arts:
+                            is_amendment = bool(re.search(r"değişiklik\s+yapılmasına|bazı\s+kanunlarda", baslik, re.I))
+                            if is_amendment:
+                                amendment_laws_parsed += 1
+                            else:
+                                standalone_laws_parsed += 1
                             parsed_laws[kno] = {
                                 "kanun_no": kno,
                                 "tarih": tarih,
                                 "baslik": baslik[:140],
                                 "url": url,
+                                "is_amendment": is_amendment,
                                 "articles": arts,
                                 "article_count": len(arts),
                                 "consecutive_from_1": arts == list(range(1, len(arts) + 1)),
                             }
                             art_set = set(arts)
-                            for s_art, t_art in intra:
-                                all_intra_refs.append({
-                                    "kanun_no": kno,
-                                    "src_art": s_art,
-                                    "tgt_art": t_art,
-                                    "resolved": t_art in art_set,
-                                    "tarih": tarih,
-                                    "url": url,
-                                })
+                            if not is_amendment:
+                                for s_art, t_art in intra:
+                                    all_intra_refs.append({
+                                        "kanun_no": kno,
+                                        "src_art": s_art,
+                                        "tgt_art": t_art,
+                                        "resolved": t_art in art_set,
+                                        "tarih": tarih,
+                                        "url": url,
+                                    })
                             for s_art, t_law, t_art in inter:
                                 all_inter_refs.append({
                                     "src_law": kno,
@@ -158,14 +169,21 @@ def main() -> int:
                 elif "ANAYASA MAHKEMES" in cat:
                     yr_aym += 1
                     aym_decisions_scanned += 1
-                    ek_m = RE_AYM_EK.search(md) or RE_AYM_EK.search(baslik)
-                    ek_str = f"E.{ek_m.group(1)}, K.{ek_m.group(2)}" if ek_m else baslik[:60]
+                    ek_m = RE_AYM_EK.search(baslik)
+                    if not ek_m:
+                        aym_individual_apps_skipped += 1
+                        continue
+                    aym_norm_review_decisions += 1
+                    ek_str = f"E.{ek_m.group(1)}, K.{ek_m.group(2)}"
                     # Focus on the operative ruling ("HÜKÜM") near the end if present
                     hukum_idx = md.rfind("HÜKÜM")
                     tail = md[hukum_idx:] if hukum_idx >= 0 else md[-6000:]
                     for am in RE_AYM_IPTAL_NUM.finditer(tail):
                         law_no = int(am.group(1))
                         art_no = int(am.group(2))
+                        span_txt = am.group(0).lower()
+                        if "gereğince" in span_txt or "uyarınca" in span_txt or (law_no == 6216 and art_no == 43):
+                            continue
                         if 100 <= law_no <= 9999 and 1 <= art_no <= 2000:
                             key = (law_no, art_no)
                             if key not in aym_annulments:
@@ -227,8 +245,12 @@ def main() -> int:
         "summary": {
             "total_records_scanned": total_records,
             "laws_parsed": len(parsed_laws),
+            "standalone_laws_parsed": standalone_laws_parsed,
+            "amendment_laws_parsed": amendment_laws_parsed,
             "laws_consecutive_from_1": consecutive_laws,
             "aym_decisions_scanned": aym_decisions_scanned,
+            "aym_norm_review_decisions": aym_norm_review_decisions,
+            "aym_individual_apps_skipped": aym_individual_apps_skipped,
             "aym_annulment_pairs": len(aym_annulments),
             "intra_law_refs_checked": len(uniq_intra),
             "intra_law_refs_resolved": len(uniq_intra) - len(dangling_intra),
@@ -272,15 +294,13 @@ def main() -> int:
     lean_intra_dangling = sum(1 for r in lean_intra if not r["resolved"])
     lean_intra_entries = "\n  , ".join(
         f"({r['kanun_no']}, {r['src_art']}, {r['tgt_art']})" for r in lean_intra
-    ) or "(0, 0, 0)"
+    )
+    lean_intra_block = f"  [ {lean_intra_entries}\n  ]" if lean_intra_entries else "  []"
 
     lean_col_entries = "\n  , ".join(
         f"({c['src_law']}, {c['src_art']}, {c['tgt_law']}, {c['tgt_art']})" for c in collisions
-    ) or "(0, 0, 0, 0)"
-
-    lean_inter_entries = "\n  , ".join(
-        f"({c['src_law']}, {c['src_art']}, {c['tgt_law']}, {c['tgt_art']})" for c in collisions
-    ) or "(0, 0, 0, 0)"
+    )
+    lean_col_block = f"  [ {lean_col_entries}\n  ]" if lean_col_entries else "  []"
 
     lean_lines = [
         "import TrLaw.Struct.Basic",
@@ -314,10 +334,10 @@ def main() -> int:
         f"  [ {lean_aym_entries}\n  ]",
         "",
         "def checkedIntraRefs : List (Nat × Nat × Nat) :=",
-        f"  [ {lean_intra_entries}\n  ]",
+        lean_intra_block,
         "",
         "def aymCollisionWitnesses : List (Nat × Nat × Nat × Nat) :=",
-        f"  [ {lean_col_entries}\n  ]",
+        lean_col_block,
         "",
         "def intraRefResolves (laws : List ParsedLaw) (r : Nat × Nat × Nat) : Bool :=",
         "  match laws.find? (fun l => l.kanunNo == r.1) with",
