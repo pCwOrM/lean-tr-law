@@ -229,6 +229,24 @@
     $("outParser").textContent = `Deontik Kip: Norm.${deontic}\nİstisna Operatörleri: [${ov.join(", ") || "yok"}]\nTespit Edilen Atıflar: [${refs.join(", ") || "yok"}]`;
   };
 
+  window.evalTreatyBridge = function () {
+    const dt = parseInt($("tbDate").value, 10) || 20261212;
+    const days = parseInt($("tbDays").value, 10) || 0;
+    const grade = $("tbObsGrade").value;
+    const lisPendens = $("tbLisPendens").checked;
+    const limit = dt < 20220201 ? 180 : 120;
+    const echrStatus = lisPendens
+      ? ".ihlal (OP-ICCPR m.5(2)(a) & AİHS m.35(2)(b) derdestlik engeli)"
+      : days > limit
+        ? `.ihlal (AİHS m.35/1 Protokol 15: ${days} > ${limit} gün)`
+        : `.saglandi (${days} <= ${limit} gün)`;
+    const obsStatus = grade === "A" ? ".saglandi" : grade === "B" ? ".belirsiz .acikDoku" : ".ihlal";
+    $("outTreatyBridge").textContent =
+      `AİHS/OP: ${echrStatus}\n` +
+      `BM HRC Sonuç Gözlemi Not ${grade}: ${obsStatus} | GC 34 m.19/1 kanaat mutlak (OHAL'de dahi ihlal)\n` +
+      `Dayanak: TrLaw.Acts.HumanRightsTreatyBody (inter_regime_lis_pendens_mutex)`;
+  };
+
   // --- Theorem Explorer ---
   window.renderCatalog = function () {
     if (!catalogData || !catalogData.theorems) return;
@@ -322,7 +340,7 @@
       }
     } catch (_) {}
 
-    evalHierarchy(); evalAYM(); evalTCK(); evalLabor(); evalMiras(); evalM90(); evalHMK(); evalParser(); evalReplay();
+    evalHierarchy(); evalAYM(); evalTCK(); evalLabor(); evalMiras(); evalM90(); evalHMK(); evalParser(); evalTreatyBridge(); evalReplay();
   }
 
   document.addEventListener("DOMContentLoaded", hydrate);

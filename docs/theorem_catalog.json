@@ -1,7 +1,7 @@
 {
   "repo": "pCwOrM/lean-tr-law",
-  "total_theorems": 324,
-  "original_trlaw_theorems": 249,
+  "total_theorems": 364,
+  "original_trlaw_theorems": 289,
   "adapted_kernel_theorems": 75,
   "theorems": [
     {
@@ -394,6 +394,286 @@
       "module": "TrLaw.Acts.FSEK5846TKHK6502",
       "file": "TrLaw/Acts/FSEK5846TKHK6502.lean",
       "line": 125,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "treaty_body_refs_sound",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 63,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "treaty_body_refs_expanded",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 65,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "iccpr_subset_gc29",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 78,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "aihs_subset_iccpr_subset_gc29",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 83,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "gc29_strictly_wider_than_iccpr",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 88,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "gc29_mutlak_hak_asla_askiya_alinamaz",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 103,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "gc29_bm_bildirimsiz_ihlal",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 107,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "gc29_ayrimcilik_ihlal",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 111,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "gc29_olcululuk_acik_doku",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 115,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "gc32_bagimsiz_olmayan_mahkeme_ihlal",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 128,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "gc32_ne_bis_in_idem_ihlal",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 132,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "gc32_sivil_askeri_acik_doku",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 136,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hrc_gc34_opinion_is_absolute",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 147,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "gc34_kanunsuz_ifade_kisiti_ihlal",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 162,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "gc34_mesru_amacsiz_ihlal",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 166,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "gc34_gereklilik_acik_doku_korunur",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 170,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "gc34_uclu_test_tamam_saglandi",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 174,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "op_anonim_red",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 197,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "op_derdestlik_red",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 201,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "op_eksik_olgu_belirsiz",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 205,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "op_makul_olmayan_uzama_istisnasi",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 209,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hrc_takip_180_gun_icinde_saglandi",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 219,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hrc_takip_181_gun_ihlal",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 223,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ecthr_art46_vs_hrc_views_distinct",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 236,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "sonuc_gozlemi_A_saglandi",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 260,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "sonuc_gozlemi_B_acik_doku",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 262,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "sonuc_gozlemi_E_ihlal",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 263,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "takip_skoru_A_ustun_E",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 264,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "protocol15_before_2022_180",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 271,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "protocol15_from_2022_120",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 273,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "protocol15_strictly_tightens",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 274,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "aihs_m35_eksik_olgu_belirsiz",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 295,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "aihs_m35_protocol15_150_gun_red",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 299,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "aihs_m35_derdestlik_red",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 303,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "inter_regime_lis_pendens_mutex",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 307,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "aihs_m8_11_ve_gc34_izomorf",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 325,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "aihs_m8_11_orantililik_acik_doku",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 329,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "aihs_m46_kesinlesmemis_belirsiz",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 344,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "aihs_m46_365_gun_icinde_yenileme_saglandi",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 348,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "aihs_m46_365_gun_asimi_ihlal",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 352,
       "origin": "original_trlaw"
     },
     {

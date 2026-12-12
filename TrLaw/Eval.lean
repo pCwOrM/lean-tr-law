@@ -1,17 +1,18 @@
 import TrLaw
 
 /-!
-# TrLaw.Eval: Deterministic Executable Differential Evaluator (52 Golden Vectors)
+# TrLaw.Eval: Deterministic Executable Differential Evaluator (84 Golden Vectors)
 
 Copyright 2026 ITouch Systems (Cukurova University Technopark).
 Licensed under the Apache License, Version 2.0.
 
-Outputs a deterministic JSON array of 52 golden test vectors across all statutory
+Outputs a deterministic JSON array of 84 golden test vectors across all statutory
 and logic modules so `tools/verify_golden.py` can verify exact Lean-vs-Python parity.
 -/
 
 open TrLaw.Logic
 open TrLaw.Acts.AnayasaM90AIHS
+open TrLaw.Acts.HumanRightsTreatyBody
 open TrLaw.Acts.IsKanunu4857
 open TrLaw.Acts.TBK6098
 open TrLaw.Acts.TTK6102
@@ -123,6 +124,19 @@ def allVectors : List String :=
   , vec "hmk_01" "SurelerHMK6100" (toString (ilkIsGunu 302 10))
   , vec "hmk_02" "SurelerHMK6100" (toString (ilkIsGunu 139 10))
   , vec "hmk_03" "SurelerHMK6100" (toString (hmkSureSonu 232 10 true))
+    -- HumanRightsTreatyBody (12)
+  , vec "tb_01" "HumanRightsTreatyBody" (toString (gc29MutlakCekirdek .adilYargilanma))
+  , vec "tb_02" "HumanRightsTreatyBody" (sinifStr (gc29OhalDenetimi .ifadeOzgurlugu true false false false).sinif)
+  , vec "tb_03" "HumanRightsTreatyBody" (sinifStr (gc32AdilYargilanma true false true).sinif)
+  , vec "tb_04" "HumanRightsTreatyBody" (sinifStr (gc34FikirOzgurlugu true true).sinif)
+  , vec "tb_05" "HumanRightsTreatyBody" (sinifStr (gc34IfadeUcluTest true true true).sinif)
+  , vec "tb_06" "HumanRightsTreatyBody" (sinifStr (opBireyselBasvuruKabul true false false (some false) true).sinif)
+  , vec "tb_07" "HumanRightsTreatyBody" (sinifStr (hrcTakipSuresi180Gun 181).sinif)
+  , vec "tb_08" "HumanRightsTreatyBody" (sinifStr (sonucGozlemiDegerlendir .A).sinif)
+  , vec "tb_09" "HumanRightsTreatyBody" (sinifStr (sonucGozlemiDegerlendir .B).sinif)
+  , vec "tb_10" "HumanRightsTreatyBody" (toString (aihsM35SureSiniriGun 20220201))
+  , vec "tb_11" "HumanRightsTreatyBody" (sinifStr (aihsM35KabulEdilebilirlik (some true) 150 20220201 false).sinif)
+  , vec "tb_12" "HumanRightsTreatyBody" (sinifStr (aihsM46IcHukukKoprusu (some true) 365).sinif)
   ]
 
 def main : IO Unit := do

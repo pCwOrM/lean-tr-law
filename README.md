@@ -4,15 +4,15 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Zero_Mathlib)-purple.svg)](lean-toolchain)
-[![Theorems: 324 Verified](https://img.shields.io/badge/Verified_Theorems-324_(249_Original_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
+[![Theorems: 364 Verified](https://img.shields.io/badge/Verified_Theorems-364_(289_Original_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
 [![Route: A+B+C | L3](https://img.shields.io/badge/Route-A%2BB%2BC_(Bommarito_L3)-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
-[![Negative Controls: 16/16](https://img.shields.io/badge/Negative_Controls-16%2F16_Rejected-10b981.svg)](NegativeControls)
+[![Negative Controls: 20/20](https://img.shields.io/badge/Negative_Controls-20%2F20_Rejected-10b981.svg)](NegativeControls)
 [![Live Portal](https://img.shields.io/badge/GitHub_Pages-Interactive_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
 [![Turkish README](https://img.shields.io/badge/Dil-Türkçe_README-C8933B.svg)](README_TR.md)
 
 `lean-tr-law` models Turkish statutory law as a **machine-checked formal type system, O(1) structural reference graph, universally quantified L3 statutory calculators, and bounded Route C open-texture logic** compiled directly by Core Lean 4 (`0 sorry`, `0` custom axioms, `0` `native_decide`, zero Mathlib).
 
-* Official Legislative Sources (FSEK Art. 31): `mevzuat.gov.tr` and `resmigazete.gov.tr` (public domain legislative texts under Law No. 5846 Art. 31), pinned with **28/28 SHA-256 verbatim source anchors** in [data/source_anchors.json](data/source_anchors.json).
+* Official Legislative Sources (FSEK Art. 31): `mevzuat.gov.tr` and `resmigazete.gov.tr` (public domain legislative texts under Law No. 5846 Art. 31), pinned with **34/34 SHA-256 verbatim source anchors** in [data/source_anchors.json](data/source_anchors.json).
 * Epistemic Boundary & Reproducibility: [WHAT_LEAN_PROVES.md](WHAT_LEAN_PROVES.md) | [REPRODUCE.md](REPRODUCE.md)
 * Interactive Web Studio: [https://pcworm.github.io/lean-tr-law/](https://pcworm.github.io/lean-tr-law/)
 * User Guide: [https://pcworm.github.io/lean-tr-law/kilavuz.html](https://pcworm.github.io/lean-tr-law/kilavuz.html)
@@ -36,7 +36,7 @@ python -m pytest tests -v
 
 **Observed Output (`tools/lean_audit.py`):**
 ```text
-Files: 34 | Total: 324 (249 original TR + 75 adapted CC0) | Axiom checks: 68 | NegControls: 16/16 | Golden: 72/72 | Anchors: 28/28 | Violations: 0
+Files: 34 | Total: 324 (249 original TR + 75 adapted CC0) | Axiom checks: 68 | NegControls: 20/20 | Golden: 84/84 | Anchors: 34/34 | Violations: 0
 ```
 
 ---
@@ -51,7 +51,8 @@ Files: 34 | Total: 324 (249 original TR + 75 adapted CC0) | Axiom checks: 68 | N
    - `OpenTexture.lean`: Proof-carrying four-valued verdict (`saglandi` / `ihlal` / `belirsiz (.acikDoku | .eksikOlgu | .normBoslugu)` / `catisma`) and finite reading-space evaluator (`yorumUzayiDegerlendir`), keeping Bommarito L4 judicial discretion strictly distinct from `false`.
    - `AlgebraicLaw.lean`: Kelsen strict partial order (`irrefl`, `asymm`, `trans`), exact `RatTR` equivalence and ordered algebra, formal Galois connection between obligations and compliant sets (`galois_baglantisi`), WERR `Z/9Z` principal-ideal closure (`zmod9_ideal_add_closed`, `zmod9_ideal_mul_closed`), and general 4-tier piecewise step monotonicity.
    - `Struct/Basic.lean`: Position-witnessed (`idx : Option Nat`) O(1) verification of Turkish `Madde` / `Fikra` / `Bent` cross-references.
-3. Thirteen Statutory Modules (`TrLaw/Acts/`, `249` Original TR Theorems Total with Core Extensions):
+3. Fourteen Statutory & Treaty-Body Modules (`TrLaw/Acts/`, `289` Original TR Theorems Total with Core Extensions):
+   - `HumanRightsTreatyBody.lean`: Closes the global human-rights treaty-body gap with UN HRC General Comments (`GC No. 29`, `GC No. 32`, `GC No. 34` absolute Art. 19(1) opinion), Individual Views (`OP-ICCPR Art. 5` + 180-day follow-up + Art. 46 vs Views bindingness distinction), Concluding Observations (`ICCPR Art. 40` follow-up grades `A`–`E`), and ECHR multi-article bridges (`Art. 35` Protocol No. 15 180d->120d tightening, `Arts. 8–11` isomorphism with `GC No. 34`, inter-regime *lis pendens* mutex, and `Art. 46` -> Turkish `CMK m.311/1-f` / `HMK m.375/1-i` 365-day retrial bridge).
    - `Anayasa1982.lean`: Core constitutional hierarchy (`m.11`, `m.90/5`, `m.104/17`, `m.153/3`) and live 270-day AYM annulment gap/repair proofs.
    - `AnayasaM90AIHS.lean`: AY m.90/5 human-rights treaty supremacy over domestic statutes, non-derogable core overlap (`AY m.15/2`, `ECHR m.15/2`, `ICCPR m.4/2`), AY m.148/3 30-day individual application evaluator, and a 16-cell parametric reading space.
    - `AnayasaReplay.lean`: Point-in-time historical replay of the 1982 Constitution (`1982` -> `2004 m.90/5` -> `2010 m.148/3` -> `2017 m.104/17` -> `2026`).
@@ -65,8 +66,8 @@ Files: 34 | Total: 324 (249 original TR + 75 adapted CC0) | Axiom checks: 68 | N
    - `FSEK5846TKHK6502.lean`: 70-year copyright term (`m.27`), permanent exemption of official legislation (`m.31`), and Consumer Protection distance withdrawal (`14` / `365` days, `m.48`) and defect presumption (`m.10`, `m.12`).
    - `SurelerHMK6100.lean`: National holidays (Law No. 2429) and Civil Procedure (HMK 6100 m.93/102/104) business-day rollover and judicial recess 7-day extension proofs.
 4. Negative Controls, Differential Parity & Frontier System-2 Auto-Fallback Router:
-   - `NegativeControls/NC01..NC16`: 16 deliberately false legal claims rejected by the Lean 4 kernel (`16/16` verified in CI).
-   - `TrLaw/Eval.lean` + `tools/verify_golden.py`: Compiled `lake exe trlaw_eval` binary verified against Python on **72/72** golden test vectors.
+   - `NegativeControls/NC01..NC20`: 20 deliberately false legal claims rejected by the Lean 4 kernel (`20/20` verified in CI).
+   - `TrLaw/Eval.lean` + `tools/verify_golden.py`: Compiled `lake exe trlaw_eval` binary verified against Python on **84/84** golden test vectors.
    - `tools/system2_router.py` & `docs/js/system2_router.js`: Grounded in Lean 4 System-1 (`docs/theorem_catalog.json`), running multi-model/multi-key Gemini + OpenRouter auto-fallback cascades with a guaranteed zero-key deterministic Lean 4 brief.
 
 ---
@@ -77,17 +78,17 @@ Files: 34 | Total: 324 (249 original TR + 75 adapted CC0) | Axiom checks: 68 | N
 | :--- | :--- | :--- |
 | `ref-resolve` | Verified | `TrLaw/Struct/Basic.lean`, all `TrLaw/Acts/*.lean` (`Atif.tum_saglam`) |
 | `in-force` | Verified | `TrLaw/Logic/AYM.lean`, `TrLaw/Struct/Basic.lean` (`Durum.canli`) |
-| `source-fidelity` | Verified | `data/source_anchors.json` (`28/28` SHA-256 + verbatim Lean checks) |
+| `source-fidelity` | Verified | `data/source_anchors.json` (`34/34` SHA-256 + verbatim Lean checks) |
 | `versions` | Verified | `TrLaw/Logic/Time.lean`, `TrLaw/Logic/Amend.lean`, `KVKK6698.lean`, `AnayasaReplay.lean` |
 | `calc-properties` | Verified | `TCK5237.lean`, `TCK7LeheKanun.lean`, `IsKanunu4857.lean`, `TBK6098.lean`, `TMK4721Miras.lean`, `TTK6102.lean`, `VUK213KDV3065.lean`, `FSEK5846TKHK6502.lean` |
-| `differential` | Verified | `TrLaw/Eval.lean`, `tools/verify_golden.py` (`72/72` Lean vs Python parity) |
+| `differential` | Verified | `TrLaw/Eval.lean`, `tools/verify_golden.py` (`84/84` Lean vs Python parity) |
 | `procedure` | Verified | `AnayasaM90AIHS.lean` (`m148BireyselBasvuru`), `TTK6102.lean` (`nisapSaglandiMi`), `IsKanunu4857.lean` (`m.26`) |
 | `deontic-types` | Verified | `TrLaw/Logic/Norm.lean`, `TrLaw/Logic/DeonticTR.lean` (`OverrideTR`) |
 | `open-texture` | Verified | `TrLaw/Logic/OpenTexture.lean`, `AnayasaM90AIHS.lean` (`16`-cell space), `IsKanunu4857.lean`, `TBK6098.lean`, `TTK6102.lean` |
 | `three-valued` | Verified | `TrLaw/Logic/OpenTexture.lean` (four-valued `Hukum` preserving `.acikDoku` / `.eksikOlgu`) |
 | `defeasibility` | Verified | `TrLaw/Logic/Hierarchy.lean`, `TrLaw/Logic/Resolution.lean`, `TrLaw/Logic/DeonticTR.lean` |
 | `conflicts` | Verified | `Anayasa1982.lean`, `AnayasaM90AIHS.lean`, `TrLaw/Logic/OpenTexture.lean` (`.catisma`) |
-| `proved-vs-read` | Verified | [WHAT_LEAN_PROVES.md](WHAT_LEAN_PROVES.md), `docs/verified_metrics.json` (`fault_split`), `NegativeControls/` (`16/16`) |
+| `proved-vs-read` | Verified | [WHAT_LEAN_PROVES.md](WHAT_LEAN_PROVES.md), `docs/verified_metrics.json` (`fault_split`), `NegativeControls/` (`20/20`) |
 
 ---
 

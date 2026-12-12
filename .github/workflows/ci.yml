@@ -25,11 +25,12 @@ jobs:
       - name: Verify #print axioms
         run: lake env lean TrLaw/Verify.lean
 
-      - name: Set up Python & Run Audit + Negative Controls + Golden Parity + Tests
+      - name: Set up Python & Run Audit + Negative Controls + Golden Parity + UI E2E Tests
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: |
-          pip install pytest
+          pip install pytest playwright
+          python -m playwright install --with-deps chromium
           python tools/lean_audit.py
           python -m pytest tests -v

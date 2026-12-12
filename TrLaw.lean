@@ -19,6 +19,7 @@ import TrLaw.Logic.AlgebraicLaw
 import TrLaw.Struct.Basic
 import TrLaw.Acts.Anayasa1982
 import TrLaw.Acts.AnayasaM90AIHS
+import TrLaw.Acts.HumanRightsTreatyBody
 import TrLaw.Acts.AnayasaReplay
 import TrLaw.Acts.KVKK6698
 import TrLaw.Acts.TCK5237

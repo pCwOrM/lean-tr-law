@@ -4,7 +4,7 @@ This document defines the exact epistemic boundary of `pCwOrM/lean-tr-law` follo
 
 ## 1. Kernel-Verified Claims (`0 sorry`, Standard Axioms Only)
 
-Every theorem in `TrLaw/` compiles under `leanprover/lean4:v4.21.0` with **zero Mathlib dependencies**, **zero `sorry`**, **zero `admit`**, **zero custom `axiom`**, **zero `unsafe`**, **zero `native_decide`**, and **zero `@[implemented_by]`**. Representative theorems across every module are audited via `#print axioms` in `TrLaw/Verify.lean` and depend only on standard Lean foundations (`propext`, `Classical.choice`, `Quot.sound`) or zero axioms (`68/68` checks).
+Every theorem in `TrLaw/` compiles under `leanprover/lean4:v4.21.0` with **zero Mathlib dependencies**, **zero `sorry`**, **zero `admit`**, **zero custom `axiom`**, **zero `unsafe`**, **zero `native_decide`**, and **zero `@[implemented_by]`**. Representative theorems across every module are audited via `#print axioms` in `TrLaw/Verify.lean` and depend only on standard Lean foundations (`propext`, `Classical.choice`, `Quot.sound`) or zero axioms (`78/78` checks).
 
 The Lean 4 kernel proves:
 1. **Six-Tier Kelsen Norm Hierarchy (`TrLaw/Logic/Hierarchy.lean` & `AlgebraicLaw.lean`):** Strict partial order (`irrefl`, `asymm`, `trans`) across `Anayasa > AY m.90/5 Human Rights Treaties > Kanun / OHAL CBK > Olağan CBK > Yönetmelik > Tebliğ` and consistency restoration under `lex superior` and `lex posterior`.
@@ -25,12 +25,12 @@ The Lean 4 kernel proves:
    - `VUK213KDV3065.lean`: 5-year tax assessment/retention vs 10-year TTK retention, tax loss penalty ordering (m.344), and exact rational VAT brackets (`1%`, `10%`, `20%`).
    - `FSEK5846TKHK6502.lean`: 70-year copyright term and Art. 31 official legislation exemption, plus 14-day / 365-day distance contract withdrawal and 6-month defect presumption.
    - `SurelerHMK6100.lean`: Law No. 2429 national holidays and HMK 6100 m.93/102/104 business-day rollover and judicial recess 7-day extension proofs.
-7. **Kernel-Rejected Negative Controls (`NegativeControls/NC01..NC16`):** 16 deliberately false legal or arithmetic claims that the Lean 4 kernel rejects.
+7. **Kernel-Rejected Negative Controls (`NegativeControls/NC01..NC20`):** 20 deliberately false legal or arithmetic claims that the Lean 4 kernel rejects.
 
 ## 2. Deterministic Runtime, Differential & System-2 Checks
 
-- Official Source SHA-256 Anchors (`data/source_anchors.json`, mirrored to `docs/source_anchors.json`): Pin **28/28** verbatim Turkish statutory excerpts from `mevzuat.gov.tr` and `resmigazete.gov.tr` (public domain under Law No. 5846 Art. 31) and verify both their SHA-256 digests and verbatim presence inside the Lean files.
-- Differential Golden Vectors (`tools/verify_golden.py`): Executes the compiled Lean 4 binary `lake exe trlaw_eval` on **72/72** deterministic test vectors and asserts exact parity with independent Python reference implementations.
+- Official Source SHA-256 Anchors (`data/source_anchors.json`, mirrored to `docs/source_anchors.json`): Pin **34/34** verbatim Turkish statutory excerpts from `mevzuat.gov.tr` and `resmigazete.gov.tr` (public domain under Law No. 5846 Art. 31) and verify both their SHA-256 digests and verbatim presence inside the Lean files.
+- Differential Golden Vectors (`tools/verify_golden.py`): Executes the compiled Lean 4 binary `lake exe trlaw_eval` on **84/84** deterministic test vectors and asserts exact parity with independent Python reference implementations.
 - Deterministic Parser & Frontier System-2 Router (`tools/gunes_tr_law_parser.py`, `tools/system2_router.py`): Extracts Turkish `Madde` / `Fikra` / `Bent` nodes and grounds optional Frontier System-2 queries strictly in verified Lean 4 theorems with guaranteed zero-key deterministic fallback.
 
 ## 3. Explicit Out-of-Scope Boundary (Bommarito L4)
@@ -45,6 +45,6 @@ The Lean 4 kernel proves:
 ## 4. Fault & Metric Split Transparency
 
 - Kernel-Proved Theorems: `249` original TR theorems and `75` adapted CC0-1.0 theorems (`lexifina/lean-us-law`) = `324` total (`0 sorry`) are always counted and reported separately in `docs/verified_metrics.json`.
-- Negative Controls: `16/16` kernel-rejected files under `NegativeControls/`.
-- Runtime / Differential Checks: `72/72` golden vectors and `28/28` source SHA-256 anchors are verified deterministically at runtime, not counted as Lean theorems.
+- Negative Controls: `20/20` kernel-rejected files under `NegativeControls/`.
+- Runtime / Differential Checks: `84/84` golden vectors and `34/34` source SHA-256 anchors are verified deterministically at runtime, not counted as Lean theorems.
 - LLM-Only Unverified Findings: `0`.

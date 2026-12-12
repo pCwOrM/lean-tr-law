@@ -99,7 +99,7 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
         page.on("pageerror", lambda err: page_errors.append(str(err)))
 
         page.goto(f"{portal_url}/index.html", wait_until="networkidle")
-        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '324'")
+        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '364'")
 
         # Tab 1: System-2 Query & Key management
         page.locator("button:has-text('TMK Saklı Pay')").click()
@@ -158,17 +158,23 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
         page.locator("#lawTxt").dispatch_event("input")
         assert len(page.locator("#outParser").inner_text().strip()) > 5
 
+        page.locator("#tbDate").select_option("20261212")
+        page.locator("#tbDays").fill("150")
+        page.locator("#tbObsGrade").select_option("A")
+        page.locator("#tbLisPendens").check()
+        assert "derdestlik" in page.locator("#outTreatyBridge").inner_text().lower()
+
         # Tab 3: Theorem Explorer
         page.locator("button.tab-btn[onclick*='tabCatalog']").click()
         metrics = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
         assert metrics["sw"] <= metrics["iw"] + 1
-        assert "324 / 324" in page.locator("#thmCountLbl").inner_text()
+        assert "364 / 364" in page.locator("#thmCountLbl").inner_text()
 
         page.locator("#thmOrigin").select_option("original_trlaw")
-        assert "249 / 324" in page.locator("#thmCountLbl").inner_text()
+        assert "289 / 364" in page.locator("#thmCountLbl").inner_text()
 
         page.locator("#thmOrigin").select_option("adapted_cc0")
-        assert "75 / 324" in page.locator("#thmCountLbl").inner_text()
+        assert "75 / 364" in page.locator("#thmCountLbl").inner_text()
 
         page.locator("#thmOrigin").select_option("all")
         page.locator("#thmSearch").fill("Hierarchy")
@@ -193,8 +199,8 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
         page.locator("button.tab-btn[onclick*='tabAudit']").click()
         metrics = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
         assert metrics["sw"] <= metrics["iw"] + 1
-        assert "72 / 72" in page.locator("#goldenSummaryLbl").inner_text()
-        assert page.locator("#anchorsTableBody tr").count() == 28
+        assert "84 / 84" in page.locator("#goldenSummaryLbl").inner_text()
+        assert page.locator("#anchorsTableBody tr").count() == 34
 
         # Tab 6: Team & BSL 1.1 Pedigree
         page.locator("button.tab-btn[onclick*='tabPedigree']").click()

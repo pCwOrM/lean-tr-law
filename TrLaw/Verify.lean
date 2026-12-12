@@ -79,3 +79,13 @@ standard Lean 4 foundations (`propext`, `Classical.choice`, `Quot.sound`) or zer
 #print axioms TrLaw.Acts.SurelerHMK6100.ilkIsGunu_asla_geri_gitmez
 #print axioms TrLaw.Acts.SurelerHMK6100.hmk_adli_tatil_7_gun_uzar
 #print axioms TrLaw.Acts.SurelerHMK6100.hmk_29_ekim_30_ekime_sarkar
+#print axioms TrLaw.Acts.HumanRightsTreatyBody.treaty_body_refs_sound
+#print axioms TrLaw.Acts.HumanRightsTreatyBody.aihs_subset_iccpr_subset_gc29
+#print axioms TrLaw.Acts.HumanRightsTreatyBody.gc29_mutlak_hak_asla_askiya_alinamaz
+#print axioms TrLaw.Acts.HumanRightsTreatyBody.gc32_bagimsiz_olmayan_mahkeme_ihlal
+#print axioms TrLaw.Acts.HumanRightsTreatyBody.hrc_gc34_opinion_is_absolute
+#print axioms TrLaw.Acts.HumanRightsTreatyBody.op_makul_olmayan_uzama_istisnasi
+#print axioms TrLaw.Acts.HumanRightsTreatyBody.sonuc_gozlemi_A_saglandi
+#print axioms TrLaw.Acts.HumanRightsTreatyBody.inter_regime_lis_pendens_mutex
+#print axioms TrLaw.Acts.HumanRightsTreatyBody.aihs_m8_11_ve_gc34_izomorf
+#print axioms TrLaw.Acts.HumanRightsTreatyBody.aihs_m46_365_gun_icinde_yenileme_saglandi

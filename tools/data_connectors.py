@@ -102,7 +102,7 @@ class MorfagenConnector:
     @classmethod
     def stream_year(cls, year: int, limit: Optional[int] = None, timeout: int = 30) -> Iterator[GazetteRecord]:
         url = cls.RG_JSONL_TEMPLATE.format(year=year)
-        req = urllib.request.Request(url, headers={"User-Agent": "lean-tr-law/0.3.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "lean-tr-law/0.3.1"})
         count = 0
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             for raw_line in resp:

@@ -2,7 +2,7 @@
   "schema": "lean-tr-law.source_anchors.v1",
   "official_domain": "mevzuat.gov.tr / resmigazete.gov.tr",
   "legal_basis": "Law No. 5846 (FSEK) Art. 31 public legislative texts",
-  "total_anchors": 28,
+  "total_anchors": 34,
   "anchors": [
     {
       "kanun_no": "2709",
@@ -255,6 +255,60 @@
       "legal_basis": "5846 s.K. (FSEK) m.31",
       "verbatim_quote": "Adli tatile tabi olan dava ve işlerde, bu Kanunun tayin ettiği sürelerin bitmesi tatil zamanına rastlarsa, bu süreler ayrıca bir karara gerek olmaksızın adli tatilin bittiği günden itibaren bir hafta uzatılmış sayılır.",
       "sha256": "d7dd50b641cd8c1e2ea1281b79282c155d9d6d0f8f405522b7999ee3b4ccf44b"
+    },
+    {
+      "kanun_no": "ICCPR-GC29",
+      "madde": "11",
+      "lean_module": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "official_url": "https://www.ohchr.org/en/documents/general-comments-and-recommendations/general-comment-no-29-article-4-derogations-during",
+      "legal_basis": "UN HRC GC No. 29",
+      "verbatim_quote": "States parties may in no circumstances invoke article 4 of the Covenant as justification for acting in violation of humanitarian law or peremptory norms of international law.",
+      "sha256": "ee00db5bd6a6b550549bca52b61c573417edc783704e0e1b560b8df3a889ffd0"
+    },
+    {
+      "kanun_no": "ICCPR-GC32",
+      "madde": "19",
+      "lean_module": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "official_url": "https://www.ohchr.org/en/documents/general-comments-and-recommendations/general-comment-no-32-article-14-right-equality",
+      "legal_basis": "UN HRC GC No. 32",
+      "verbatim_quote": "The requirement of competence, independence and impartiality of a tribunal in the sense of article 14, paragraph 1, is an absolute right that is not subject to any exception.",
+      "sha256": "3f5f40deab036e5fbc8a8c8fa78d6c7d5ad12c48445b5e8b34ad25307cd03705"
+    },
+    {
+      "kanun_no": "ICCPR-GC34",
+      "madde": "9",
+      "lean_module": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "official_url": "https://www.ohchr.org/en/documents/general-comments-and-recommendations/general-comment-no-34-article-19-freedoms-opinion",
+      "legal_basis": "UN HRC GC No. 34",
+      "verbatim_quote": "Paragraph 1 of article 19 requires protection of the right to hold opinions without interference. This is a right to which the Covenant permits no exception or restriction.",
+      "sha256": "1efb4c18a13f4917b8e62ccf0186cc2e0aeb1028cb8d15933914bc6875f9d5ac"
+    },
+    {
+      "kanun_no": "OP-ICCPR",
+      "madde": "5(2)(a)",
+      "lean_module": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "official_url": "https://www.ohchr.org/en/instruments-mechanisms/instruments/optional-protocol-international-covenant-civil-and-political",
+      "legal_basis": "OP-ICCPR Art. 5",
+      "verbatim_quote": "The Committee shall not consider any communication from an individual unless it has ascertained that the same matter is not being examined under another procedure of international investigation or settlement.",
+      "sha256": "8230856c7daa2260647cb1a8b61d4448db606ae760ba658e5474834f1405da98"
+    },
+    {
+      "kanun_no": "ECHR-35",
+      "madde": "1",
+      "lean_module": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "official_url": "https://www.echr.coe.int/documents/d/echr/convention_eng",
+      "legal_basis": "ECHR Art. 35(1) Protocol 15",
+      "verbatim_quote": "The Court may only deal with the matter after all domestic remedies have been exhausted, according to the generally recognised rules of international law, and within a period of four months from the date on which the final decision was taken.",
+      "sha256": "69c354c0816e77113681c97ca493d1e523936f0a08d5255c51f28593843ff523"
+    },
+    {
+      "kanun_no": "ECHR-46-TR",
+      "madde": "311/1-f",
+      "lean_module": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "official_url": "https://www.echr.coe.int/documents/d/echr/convention_eng",
+      "legal_basis": "ECHR Art. 46(1) / CMK 311",
+      "verbatim_quote": "The High Contracting Parties undertake to abide by the final judgment of the Court in any case to which they are parties.",
+      "sha256": "cb5030499a06527c6860ac5ebdd47fac60a375066790f6a3cd563edce7e18ed9"
     }
   ]
 }

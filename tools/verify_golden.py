@@ -5,7 +5,7 @@ verify_golden.py — Differential Lean 4 vs Python Golden Vector Parity Checker
 Copyright 2026 ITouch Systems (Cukurova University Technopark).
 Licensed under the Apache License, Version 2.0.
 
-Executes `lake exe trlaw_eval`, compares all 52 outputs against an independent
+Executes `lake exe trlaw_eval`, compares all 84 outputs against an independent
 Python reference model, and writes `docs/golden_vectors_report.json`.
 """
 from __future__ import annotations
@@ -121,6 +121,18 @@ def expected_vectors() -> Dict[str, str]:
         "hmk_01": "303",
         "hmk_02": "141",
         "hmk_03": "250",
+        "tb_01": "true",
+        "tb_02": "ihlal",
+        "tb_03": "belirsiz",
+        "tb_04": "ihlal",
+        "tb_05": "belirsiz",
+        "tb_06": "saglandi",
+        "tb_07": "ihlal",
+        "tb_08": "saglandi",
+        "tb_09": "belirsiz",
+        "tb_10": "120",
+        "tb_11": "ihlal",
+        "tb_12": "saglandi",
     }
 
 
