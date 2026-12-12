@@ -1,7 +1,7 @@
 {
   "repo": "pCwOrM/lean-tr-law",
-  "total_theorems": 497,
-  "original_trlaw_theorems": 422,
+  "total_theorems": 516,
+  "original_trlaw_theorems": 441,
   "adapted_kernel_theorems": 75,
   "theorems": [
     {
@@ -1489,6 +1489,132 @@
       "origin": "original_trlaw"
     },
     {
+      "name": "deniz_refs_sound",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 28,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "donatan_limit_tabani_pozitif",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 54,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "donatan_limit_monoton",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 63,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "donatan_can_limiti_iki_kat",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 68,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "donatan_can_limiti_malvarligindan_buyuk",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 77,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "musterek_avarya_sifir_zarar",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 89,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "musterek_avarya_katki_zarari_asmaz",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 94,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "musterek_avarya_iki_taraf_toplami_sinirli",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 104,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "musterek_avarya_makuliyet_acik_doku",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 131,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "deniz_zamanasimi_navlun_en_kisa",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 152,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kabotaj_yabanci_bayrak_yasak",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 166,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kabotaj_turk_bayrak_izinli",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 170,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kabotaj_uluslararasi_sefer_serbest",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 174,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "montro_bildirim_kiyidas_daha_kisa",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 189,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "montro_ticaret_baris_serbest",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 218,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "montro_m21_savas_tehdidi_acik_doku",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 222,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "montro_m14_15000_ton_asimi_ihlal",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 227,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "montro_m18_21_gun_asimi_ihlal",
+      "module": "TrLaw.Acts.TTK6102Deniz",
+      "file": "TrLaw/Acts/TTK6102Deniz.lean",
+      "line": 233,
+      "origin": "original_trlaw"
+    },
+    {
       "name": "vergi_refs_sound",
       "module": "TrLaw.Acts.VUK213KDV3065",
       "file": "TrLaw/Acts/VUK213KDV3065.lean",
@@ -1709,84 +1835,91 @@
       "name": "corpus_5144_instruments_exact",
       "module": "TrLaw.Corpus.MevzuatAtifAudit",
       "file": "TrLaw/Corpus/MevzuatAtifAudit.lean",
-      "line": 299,
+      "line": 302,
       "origin": "original_trlaw"
     },
     {
       "name": "corpus_59783_citations_exact",
       "module": "TrLaw.Corpus.MevzuatAtifAudit",
       "file": "TrLaw/Corpus/MevzuatAtifAudit.lean",
-      "line": 307,
+      "line": 310,
       "origin": "original_trlaw"
     },
     {
       "name": "broken_findings_1174_exact",
       "module": "TrLaw.Corpus.MevzuatAtifAudit",
       "file": "TrLaw/Corpus/MevzuatAtifAudit.lean",
-      "line": 311,
+      "line": 314,
       "origin": "original_trlaw"
     },
     {
       "name": "false_positive_rate_under_half_percent",
       "module": "TrLaw.Corpus.MevzuatAtifAudit",
       "file": "TrLaw/Corpus/MevzuatAtifAudit.lean",
-      "line": 317,
+      "line": 320,
       "origin": "original_trlaw"
     },
     {
       "name": "kelsen_ghost_targets_match_repealed_acts",
       "module": "TrLaw.Corpus.MevzuatAtifAudit",
       "file": "TrLaw/Corpus/MevzuatAtifAudit.lean",
-      "line": 322,
+      "line": 325,
       "origin": "original_trlaw"
     },
     {
       "name": "kelsen_hierarchy_directionality_exact",
       "module": "TrLaw.Corpus.MevzuatAtifAudit",
       "file": "TrLaw/Corpus/MevzuatAtifAudit.lean",
-      "line": 328,
+      "line": 331,
       "origin": "original_trlaw"
     },
     {
       "name": "kelsen_statute_outranks_regulation",
       "module": "TrLaw.Corpus.MevzuatAtifAudit",
       "file": "TrLaw/Corpus/MevzuatAtifAudit.lean",
-      "line": 338,
+      "line": 341,
       "origin": "original_trlaw"
     },
     {
       "name": "aym_70_annulled_refs_exact",
       "module": "TrLaw.Corpus.MevzuatAtifAudit",
       "file": "TrLaw/Corpus/MevzuatAtifAudit.lean",
-      "line": 348,
+      "line": 351,
       "origin": "original_trlaw"
     },
     {
       "name": "aym_open_texture_separation",
       "module": "TrLaw.Corpus.MevzuatAtifAudit",
       "file": "TrLaw/Corpus/MevzuatAtifAudit.lean",
-      "line": 358,
+      "line": 361,
       "origin": "original_trlaw"
     },
     {
       "name": "aym_70_yorumOzeti5_no_false_conflict",
       "module": "TrLaw.Corpus.MevzuatAtifAudit",
       "file": "TrLaw/Corpus/MevzuatAtifAudit.lean",
-      "line": 367,
+      "line": 370,
       "origin": "original_trlaw"
     },
     {
       "name": "core_modeled_codes_overlap_exact",
       "module": "TrLaw.Corpus.MevzuatAtifAudit",
       "file": "TrLaw/Corpus/MevzuatAtifAudit.lean",
-      "line": 374,
+      "line": 377,
       "origin": "original_trlaw"
     },
     {
       "name": "enacted_bills_92_audit_exact",
       "module": "TrLaw.Corpus.MevzuatAtifAudit",
       "file": "TrLaw/Corpus/MevzuatAtifAudit.lean",
-      "line": 387,
+      "line": 390,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "all_43_legal_topics_verified",
+      "module": "TrLaw.Corpus.MevzuatAtifAudit",
+      "file": "TrLaw/Corpus/MevzuatAtifAudit.lean",
+      "line": 397,
       "origin": "original_trlaw"
     },
     {

@@ -86,17 +86,17 @@ def test_lean_audit_zero_sorry_zero_violations():
     res = audit_lean_files(run_expensive_checks=True)
     assert res["violations"] == []
     assert res["sorry_count"] == 0
-    assert res["files_checked"] == 39
-    assert res["total_theorems"] == 497
-    assert res["original_trlaw_theorems"] == 422
+    assert res["files_checked"] == 40
+    assert res["total_theorems"] == 516
+    assert res["original_trlaw_theorems"] == 441
     assert res["adapted_kernel_theorems"] == 75
-    assert res["verified_axiom_checks"] == 476
-    assert res["negative_controls_total"] == 27
-    assert res["negative_controls_passed"] == 27
-    assert res["golden_vectors_total"] == 371
-    assert res["golden_vectors_passed"] == 371
-    assert res["source_anchors_total"] == 39
-    assert res["source_anchors_verified"] == 39
+    assert res["verified_axiom_checks"] == 495
+    assert res["negative_controls_total"] == 28
+    assert res["negative_controls_passed"] == 28
+    assert res["golden_vectors_total"] == 387
+    assert res["golden_vectors_passed"] == 387
+    assert res["source_anchors_total"] == 42
+    assert res["source_anchors_verified"] == 42
     tc = res["corpus_audit"]["treaty_corpus"]
     assert tc["instruments"]["iccpr_articles"] == 53
     assert tc["instruments"]["echr_en_tr_parity"] is True
@@ -128,6 +128,25 @@ def test_lean_audit_zero_sorry_zero_violations():
     assert mev["summary"]["core_modeled_origin_total"] == 30
     assert mev["summary"]["core_modeled_target_total"] == 44
     assert mev["bills_audit"]["laws_checked"] == 92
+    assert mev["bills_audit"]["laws_flagged"] == 3
+    assert mev["bills_audit"]["laws_clean"] == 89
+    import json
+    from pathlib import Path
+    full_mev = json.loads((Path(__file__).resolve().parent.parent / "data" / "mevzuat_atif_audit.json").read_text(encoding="utf-8"))
+    assert len(full_mev["all_findings"]) == 1174
+    assert len(full_mev["all_topics"]) == 43
+    assert len(full_mev["bills_audit"]["laws"]) == 92
+
+
+def test_rg_delta_pipeline_deterministic_selftest():
+    from tools.rg_delta_pipeline import run_selftest
+    res = run_selftest()
+    assert res["selftest_ok"] is True
+    assert len(res["clauses"]) == 2
+    assert len(res["events"]) == 3
+    aym_ev = [e for e in res["events"] if e["event_kind"] == "aym_annul"][0]
+    assert aym_ev["grace_months"] == 9
+    assert aym_ev["aym_ek"] == "E.2025/12, K.2026/45"
 
 
 def test_data_connectors_aym_turkish_casing_and_full_catalog():

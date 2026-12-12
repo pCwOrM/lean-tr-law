@@ -354,6 +354,33 @@
       "legal_basis": "5846 s.K. (FSEK) m.31",
       "verbatim_quote": "TCK m.2/3: Suç ve ceza içeren hükümlerin uygulanmasında kıyas yapılamaz.",
       "sha256": "7c11c23e4045f26fdc9b07e6957d5d20489b17ca671bd3f5d587f44e45a65f8a"
+    },
+    {
+      "kanun_no": "6102",
+      "madde": "1272",
+      "lean_module": "TrLaw/Acts/TTK6102Deniz.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Ortak bir deniz serüvenine atılmış olan gemiyi, yükü, diğer eşyayı ve navlunu birlikte tehdit eden bir tehlikeden onları korumak amacıyla ve makul bir hareket tarzı oluşturacak şekilde, bile bile, olağanüstü bir fedakârlık yapılması veya olağanüstü bir gidere katlanılması hâlinde, müşterek avarya hareketi var sayılır.",
+      "sha256": "cded05d577a4dfdab0f9db711515be7e6e19c844544e51eb9293a3919e432ed2"
+    },
+    {
+      "kanun_no": "6102",
+      "madde": "1328",
+      "lean_module": "TrLaw/Acts/TTK6102Deniz.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Deniz alacaklarına karşı sorumluluğun sınırlandırılması hakkında 1976 tarihli Milletlerarası Sözleşme ve 1996 Protokolü hükümleri uygulanır.",
+      "sha256": "1a1cdaf430430f24131db550d0f1a7eaa647dbcc3830e66db640b56b4cac359c"
+    },
+    {
+      "kanun_no": "815",
+      "madde": "1",
+      "lean_module": "TrLaw/Acts/TTK6102Deniz.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=815&MevzuatTur=1&MevzuatTertip=3",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Türkiye sahillerinin bir noktasından diğerine emtea ve yolcu alıp nakletmek ve sahillerde limanlar dahilinde veya beyninde cer ve kılavuzluk ve herhangi mahiyette olursa olsun bilcümle liman hidematını ifa etmek yalnız Türkiye sancağını hamil sefain ve merakibe münhasırdır.",
+      "sha256": "ade76835c4835c33e9f6db1115dc9b63e2abe9e704315cc2fda61cf3115a76a3"
     }
   ]
 }

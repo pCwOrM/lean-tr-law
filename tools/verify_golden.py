@@ -232,6 +232,26 @@ def expected_vectors() -> Dict[str, str]:
         "yg_21": "false", "yg_22": "true",
     }
     expected.update(yg_map)
+
+    deniz_map = {
+        "dnz_01": "1000000",
+        "dnz_02": "4200000",
+        "dnz_03": "18200000",
+        "dnz_04": "26200000",
+        "dnz_05": "8400000",
+        "dnz_06": "30000",
+        "dnz_07": "70000",
+        "dnz_08": "belirsiz",
+        "dnz_09": "1",
+        "dnz_10": "2",
+        "dnz_11": "ihlal",
+        "dnz_12": "saglandi",
+        "dnz_13": "saglandi",
+        "dnz_14": "ihlal",
+        "dnz_15": "ihlal",
+        "dnz_16": "belirsiz",
+    }
+    expected.update(deniz_map)
     return expected
 
 

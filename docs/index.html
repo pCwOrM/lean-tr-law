@@ -6,22 +6,22 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://openrouter.ai http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <title>lean-tr-law | Türk Mevzuatı İçin Makine Onaylı Doğrulama Stüdyosu</title>
-<meta name="description" content="Machine-checked legal verification studio for Turkish statutory law in pure Core Lean 4 (v4.21.0, zero Mathlib, 0 sorry): 497 theorems (422 original TR + 75 CC0-1.0), 476/476 unique public axiom audits, 27/27 negative controls, 371/371 golden parity vectors, Official Gazette, consolidated 5,144-act citation graph, and source-grounded UN/CoE corpus audits.">
+<meta name="description" content="Machine-checked legal verification studio for Turkish statutory law in pure Core Lean 4 (v4.21.0, zero Mathlib, 0 sorry): 516 theorems (441 original TR + 75 CC0-1.0), 495/495 unique public axiom audits, 28/28 negative controls, 387/387 golden parity vectors, Official Gazette, complete 5,144-act citation graph (1,174 findings), and UN/CoE PDF audits.">
 <link rel="canonical" href="https://pcworm.github.io/lean-tr-law/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="lean-tr-law">
 <meta property="og:url" content="https://pcworm.github.io/lean-tr-law/">
-<meta property="og:title" content="lean-tr-law v0.4.1 | Machine-Checked Turkish Statutory Law in Core Lean 4">
-<meta property="og:description" content="497 kernel-checked theorems (422 original TR + 75 CC0-1.0), 0 sorry, 476/476 public axiom audits, 27/27 negative controls, 371/371 parity vectors, Official Gazette, 5,144-act citation graph &amp; UN/CoE PDF audits.">
+<meta property="og:title" content="lean-tr-law v0.5.0 | Machine-Checked Turkish Statutory Law in Core Lean 4">
+<meta property="og:description" content="516 kernel-checked theorems (441 original TR + 75 CC0-1.0), 0 sorry, 495/495 public axiom audits, 28/28 negative controls, 387/387 parity vectors, Official Gazette, complete 5,144-act citation graph (1,174 findings) &amp; UN/CoE PDF audits.">
 <meta property="og:image" content="https://pcworm.github.io/lean-tr-law/assets/og-card.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="lean-tr-law v0.4.1 verification studio summary card showing 497 theorems, 476/476 public axiom audits, 27/27 negative controls, and 371/371 golden parity vectors in Core Lean 4">
+<meta property="og:image:alt" content="lean-tr-law v0.5.0 verification studio summary card showing 516 theorems, 495/495 public axiom audits, 28/28 negative controls, and 387/387 golden parity vectors in Core Lean 4">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@pCwOrM">
-<meta name="twitter:title" content="lean-tr-law v0.4.1 | Machine-Checked Turkish Statutory Law in Core Lean 4">
-<meta name="twitter:description" content="497 kernel-checked theorems (422 original TR + 75 CC0-1.0), 0 sorry, 476/476 public axiom audits, 27/27 negative controls, 371/371 parity vectors, Official Gazette, 5,144-act citation graph &amp; UN/CoE PDF audits.">
+<meta name="twitter:title" content="lean-tr-law v0.5.0 | Machine-Checked Turkish Statutory Law in Core Lean 4">
+<meta name="twitter:description" content="516 kernel-checked theorems (441 original TR + 75 CC0-1.0), 0 sorry, 495/495 public axiom audits, 28/28 negative controls, 387/387 parity vectors, Official Gazette, complete 5,144-act citation graph (1,174 findings) &amp; UN/CoE PDF audits.">
 <meta name="twitter:image" content="https://pcworm.github.io/lean-tr-law/assets/og-card.png">
 <meta name="twitter:image:alt" content="lean-tr-law v0.4.1 verification studio summary card">
 <link rel="stylesheet" href="css/portal.css">
@@ -30,7 +30,7 @@
 <div class="wrap">
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.4.1</span></a>
+      <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.5.0</span></a>
       <button class="menu-toggle" id="menuToggleBtn" aria-expanded="false" onclick="toggleMobileMenu()" data-tr="Menü" data-en="Menu">Menü</button>
       <nav class="nav-links" id="portalNavLinks">
         <a class="btn primary active-page" href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a>
@@ -60,23 +60,23 @@
 
   <section class="kpi-row">
     <div class="kpi">
-      <div class="val" id="kpiThms">497</div>
-      <div class="lbl" id="lblThms" data-tr="422 Özgün TR + 75 CC0 (0 sorry)" data-en="422 Original TR + 75 CC0 (0 sorry)">422 Özgün TR + 75 CC0 (0 sorry)</div>
+      <div class="val" id="kpiThms">516</div>
+      <div class="lbl" id="lblThms" data-tr="441 Özgün TR + 75 CC0 (0 sorry)" data-en="441 Original TR + 75 CC0 (0 sorry)">441 Özgün TR + 75 CC0 (0 sorry)</div>
     </div>
     <div class="kpi teal">
-      <div class="val" id="kpiFiles">39</div>
+      <div class="val" id="kpiFiles">40</div>
       <div class="lbl" id="lblFiles" data-tr="Derlenen Lean 4 Modülü (Sıfır Mathlib)" data-en="Lean 4 Modules (Zero Mathlib)">Derlenen Lean 4 Modülü (Sıfır Mathlib)</div>
     </div>
     <div class="kpi">
-      <div class="val" id="kpiAxioms">476 / 476</div>
+      <div class="val" id="kpiAxioms">495 / 495</div>
       <div class="lbl" id="lblAxioms" data-tr="Standart Aksiyom Denetimi (#print axioms)" data-en="Standard Axiom Audit (#print axioms)">Standart Aksiyom Denetimi (#print axioms)</div>
     </div>
     <div class="kpi teal">
-      <div class="val" id="kpiNC">27/27 · 371/371</div>
+      <div class="val" id="kpiNC">28/28 · 387/387</div>
       <div class="lbl" id="lblNC" data-tr="Negatif Kontrol &amp; Altın Vektör" data-en="Negative Controls &amp; Golden Parity">Negatif Kontrol &amp; Altın Vektör</div>
     </div>
     <div class="kpi">
-      <div class="val" id="kpiAnchors">39 / 39</div>
+      <div class="val" id="kpiAnchors">42 / 42</div>
       <div class="lbl" id="lblAnchors" data-tr="Resmî Kaynak SHA-256 Çıpası" data-en="Official Source SHA-256 Anchors">Resmî Kaynak SHA-256 Çıpası</div>
     </div>
     <div class="kpi teal">
@@ -335,8 +335,8 @@
   <section id="tabAudit" class="tab-panel">
     <div class="card">
       <h2 data-tr="Çapraz Doğrulama &amp; Negatif Kontroller" data-en="Differential Parity &amp; Negative Controls">Çapraz Doğrulama &amp; Negatif Kontroller</h2>
-      <p class="desc" id="goldenSummaryLbl">371 / 371 Altın Vektör Birebir Eşleşti</p>
-      <p class="desc" data-tr="27 / 27 kasıtlı yanlış iddia (NegativeControls/NC01..NC27) Lean 4 çekirdeği tarafından reddedilir." data-en="27 / 27 deliberately false legal claims (NegativeControls/NC01..NC27) are rejected by the Lean 4 kernel.">27 / 27 kasıtlı yanlış iddia (<code>NegativeControls/NC01..NC27</code>) Lean 4 çekirdeği tarafından reddedilir.</p>
+      <p class="desc" id="goldenSummaryLbl">387 / 387 Altın Vektör Birebir Eşleşti</p>
+      <p class="desc" data-tr="28 / 28 kasıtlı yanlış iddia (NegativeControls/NC01..NC28) Lean 4 çekirdeği tarafından reddedilir." data-en="28 / 28 deliberately false legal claims (NegativeControls/NC01..NC28) are rejected by the Lean 4 kernel.">28 / 28 kasıtlı yanlış iddia (<code>NegativeControls/NC01..NC28</code>) Lean 4 çekirdeği tarafından reddedilir.</p>
       <p class="desc" style="margin-top:8px;"><a href="kilavuz.html#tabAuditRehberi" style="color:var(--teal);font-weight:700;" data-tr="Bu Sekmenin Detaylı Kullanım &amp; Tablo Sütun Kılavuzu &rarr;" data-en="Detailed User &amp; Column Glossary Guide for This Tab &rarr;">Bu Sekmenin Detaylı Kullanım &amp; Tablo Sütun Kılavuzu &rarr;</a></p>
     </div>
 
@@ -344,26 +344,44 @@
       <h2 data-tr="Konsolide Mevzuat Atıf Grafı Denetimi (5.144 Mevzuat · eonurk/TR-law MIT × Lean 4)" data-en="Consolidated Legislation Citation-Graph Audit (5,144 Acts · eonurk/TR-law MIT × Lean 4)">Konsolide Mevzuat Atıf Grafı Denetimi (5.144 Mevzuat · eonurk/TR-law MIT × Lean 4)</h2>
       <p class="desc" id="mevAtifSummary" data-tr="5.144 mevzuat, 59.783 atıf, 1.174 bozuk atıf, 70 AYM iptal atfı ve 92 kanun teklifi taraması Kelsen normlar hiyerarşisi + 4-değerli OpenTexture + 5-bit YorumOzeti5 çekirdeğiyle doğrulandı (MevzuatAtifAudit.lean)." data-en="5,144 acts, 59,783 citations, 1,174 broken findings, 70 AYM-annulled refs, and 92 bill checks verified against Kelsen norm hierarchy, 4-valued OpenTexture, and 5-bit YorumOzeti5 (MevzuatAtifAudit.lean).">5.144 mevzuat, 59.783 atıf, 1.174 bozuk atıf, 70 AYM iptal atfı ve 92 kanun teklifi taraması Kelsen normlar hiyerarşisi + 4-değerli <code>OpenTexture</code> + 5-bit <code>YorumOzeti5</code> çekirdeğiyle doğrulandı (<code>MevzuatAtifAudit.lean</code>).</p>
       <p class="desc" data-html="1" data-tr="Kaynak külliyat: &lt;a href=&quot;https://github.com/eonurk/TR-law&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; style=&quot;color:var(--teal);&quot;&gt;eonurk/TR-law&lt;/a&gt; (&lt;strong&gt;MIT Lisansı&lt;/strong&gt;, Copyright (c) 2026 E O Karakaslar, mevzuat.gov.tr 2026-12-08) · Lean 4 modülü: &lt;a href=&quot;https://github.com/pCwOrM/lean-tr-law/blob/main/TrLaw/Corpus/MevzuatAtifAudit.lean&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; style=&quot;color:var(--gold);&quot;&gt;TrLaw/Corpus/MevzuatAtifAudit.lean&lt;/a&gt;." data-en="Upstream corpus: &lt;a href=&quot;https://github.com/eonurk/TR-law&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; style=&quot;color:var(--teal);&quot;&gt;eonurk/TR-law&lt;/a&gt; (&lt;strong&gt;MIT License&lt;/strong&gt;, Copyright (c) 2026 E O Karakaslar, mevzuat.gov.tr 2026-12-08) · Lean 4 module: &lt;a href=&quot;https://github.com/pCwOrM/lean-tr-law/blob/main/TrLaw/Corpus/MevzuatAtifAudit.lean&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; style=&quot;color:var(--gold);&quot;&gt;TrLaw/Corpus/MevzuatAtifAudit.lean&lt;/a&gt;.">Kaynak külliyat: <a href="https://github.com/eonurk/TR-law" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">eonurk/TR-law</a> (<strong>MIT Lisansı</strong>, Copyright (c) 2026 E O Karakaslar, mevzuat.gov.tr 2026-12-08) · Lean 4 modülü: <a href="https://github.com/pCwOrM/lean-tr-law/blob/main/TrLaw/Corpus/MevzuatAtifAudit.lean" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">TrLaw/Corpus/MevzuatAtifAudit.lean</a>.</p>
-      <div class="grid-3">
+      <div class="grid-2">
         <div>
           <label for="mevAtifScope" data-tr="Denetim Görünümü" data-en="Audit Slice">Denetim Görünümü</label>
           <select id="mevAtifScope" onchange="renderMevAtifAudit()">
+            <option value="all_1174" data-tr="Tümü: 1.174 Bozuk Atıf (616 Mevzuat · 43 Konu)" data-en="All: 1,174 Broken Findings (616 Acts · 43 Topics)">Tümü: 1.174 Bozuk Atıf (616 Mevzuat · 43 Konu)</option>
             <option value="aym" data-tr="70 AYM İptal Atfı (59 Operatif · 11 Tarihsel)" data-en="70 AYM-Annulled Refs (59 Operative · 11 Historical)">70 AYM İptal Atfı (59 Operatif · 11 Tarihsel)</option>
             <option value="core_origin" data-tr="30 Çekirdek Kanun İçi (GVK 193 · 4857 · 5846 · 6102)" data-en="30 Originating in Core Modeled Codes (193 · 4857 · 5846 · 6102)">30 Çekirdek Kanun İçi (GVK 193 · 4857 · 5846 · 6102)</option>
             <option value="core_target" data-tr="44 Çekirdek Kanun Hedefli (2709 · 193 · 4857 · 5237 · 4721)" data-en="44 Targeting Core Modeled Codes (2709 · 193 · 4857 · 5237 · 4721)">44 Çekirdek Kanun Hedefli (2709 · 193 · 4857 · 5237 · 4721)</option>
+            <option value="bills_92" data-tr="92 Kanun Teklifi Taraması (7447–7599 · 3 Bayraklı)" data-en="92 Enacted-Law Bill Checks (7447–7599 · 3 Flagged)">92 Kanun Teklifi Taraması (7447–7599 · 3 Bayraklı)</option>
+          </select>
+        </div>
+        <div>
+          <label for="mevAtifKind" data-tr="Kusur Türü (10 Kategori)" data-en="Defect Kind (10 Categories)">Kusur Türü (10 Kategori)</label>
+          <select id="mevAtifKind" onchange="renderMevAtifAudit()">
+            <option value="all" data-tr="Tüm Kusur Türleri (1.174)" data-en="All Defect Kinds (1,174)">Tüm Kusur Türleri (1.174)</option>
+            <option value="ref_to_repealed" data-tr="ref_to_repealed (808 · Mülga Madde)" data-en="ref_to_repealed (808 · Repealed Article)">ref_to_repealed (808 · Mülga Madde)</option>
+            <option value="ref_to_repealed_act" data-tr="ref_to_repealed_act (246 · Mülga Kanun)" data-en="ref_to_repealed_act (246 · Repealed Act)">ref_to_repealed_act (246 · Mülga Kanun)</option>
+            <option value="annulled" data-tr="annulled (70 · AYM İptali)" data-en="annulled (70 · AYM Annulled)">annulled (70 · AYM İptali)</option>
+            <option value="old_act_name" data-tr="old_act_name (19 · Eski Kanun Adı)" data-en="old_act_name (19 · Old Act Name)">old_act_name (19 · Eski Kanun Adı)</option>
+            <option value="ref_to_repealed_fikra" data-tr="ref_to_repealed_fikra (16 · Mülga Fıkra)" data-en="ref_to_repealed_fikra (16 · Repealed Paragraph)">ref_to_repealed_fikra (16 · Mülga Fıkra)</option>
+            <option value="missing_fikra" data-tr="missing_fikra (7 · Eksik Fıkra)" data-en="missing_fikra (7 · Missing Paragraph)">missing_fikra (7 · Eksik Fıkra)</option>
+            <option value="missing_bent" data-tr="missing_bent (5 · Eksik Bent)" data-en="missing_bent (5 · Missing Sub-clause)">missing_bent (5 · Eksik Bent)</option>
+            <option value="ambiguous_same" data-tr="ambiguous_same (2 · Belirsiz 'Aynı Kanun')" data-en="ambiguous_same (2 · Ambiguous 'Same Law')">ambiguous_same (2 · Belirsiz 'Aynı Kanun')</option>
+            <option value="name_number_conflict" data-tr="name_number_conflict (1 · Ad-No Çelişkisi)" data-en="name_number_conflict (1 · Name-Number Conflict)">name_number_conflict (1 · Ad-No Çelişkisi)</option>
           </select>
         </div>
         <div>
           <label for="mevAtifStatus" data-tr="OpenTexture Durumu" data-en="OpenTexture Status">OpenTexture Durumu</label>
           <select id="mevAtifStatus" onchange="renderMevAtifAudit()">
-            <option value="all" data-tr="Tümü (.ihlal + .acikDoku)" data-en="All (.ihlal + .acikDoku)">Tümü (.ihlal + .acikDoku)</option>
-            <option value="dogru" data-tr="Yalnızca Operatif (.ihlal)" data-en="Operative Only (.ihlal)">Yalnızca Operatif (.ihlal)</option>
-            <option value="tarihsel" data-tr="Yalnızca Tarihsel / Geçici (.acikDoku)" data-en="Historical / Transitional Only (.acikDoku)">Yalnızca Tarihsel / Geçici (.acikDoku)</option>
+            <option value="all" data-tr="Tümü (.ihlal + .acikDoku + .saglandi)" data-en="All (.ihlal + .acikDoku + .saglandi)">Tümü (.ihlal + .acikDoku + .saglandi)</option>
+            <option value="dogru" data-tr="Yalnızca Operatif (.ihlal · 829)" data-en="Operative Only (.ihlal · 829)">Yalnızca Operatif (.ihlal · 829)</option>
+            <option value="tarihsel" data-tr="Yalnızca Tarihsel / Geçici (.acikDoku · 342)" data-en="Historical / Transitional Only (.acikDoku · 342)">Yalnızca Tarihsel / Geçici (.acikDoku · 342)</option>
+            <option value="yanlis" data-tr="Yanlış Pozitif (.saglandi · 3)" data-en="False Positive (.saglandi · 3)">Yanlış Pozitif (.saglandi · 3)</option>
           </select>
         </div>
         <div>
-          <label for="mevAtifSearch"><span data-tr="Kanun / KHK / AYM Ara" data-en="Search Statute / KHK / AYM">Kanun / KHK / AYM Ara</span> (<span id="mevAtifCountLbl">70 / 70</span>)</label>
-          <input type="text" id="mevAtifSearch" placeholder="Örn: 375, 193, 4857, 2709..." data-placeholder-tr="Örn: 375, 193, 4857, 2709..." data-placeholder-en="e.g. 375, 193, 4857, 2709..." oninput="renderMevAtifAudit()">
+          <label for="mevAtifSearch"><span data-tr="Kanun / KHK / AYM Ara" data-en="Search Statute / KHK / AYM">Kanun / KHK / AYM Ara</span> (<span id="mevAtifCountLbl">1174 / 1174</span>)</label>
+          <input type="text" id="mevAtifSearch" placeholder="Örn: 657, 1136, 193, 4857, 213, 5510..." data-placeholder-tr="Örn: 657, 1136, 193, 4857, 213, 5510..." data-placeholder-en="e.g. 657, 1136, 193, 4857, 213, 5510..." oninput="renderMevAtifAudit()">
         </div>
       </div>
       <div class="table-wrap">
@@ -426,8 +444,8 @@
   <section id="tabPedigree" class="tab-panel">
     <div class="card">
       <h2 data-tr="WERR / Dagli Lab Lean 4 Bilim ve Hukuk Pedigrisi" data-en="WERR / Dagli Lab Lean 4 Science &amp; Law Pedigree">WERR / Dagli Lab Lean 4 Bilim ve Hukuk Pedigrisi</h2>
-      <p class="desc" data-tr="lean-tr-law, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A8^3, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde 3.095 aranabilir 0-sorry teorem (1.442 özgün WERR + 1.653 dış referans) barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır." data-en="lean-tr-law is the legal verification pillar of the WERR Lean 4 ecosystem spanning 15 original packages (1,442 original theorems) and 4 external axiom-free libraries (1,653 external theorems), totaling 3,095 searchable 0-sorry theorems.">
-        <code>lean-tr-law</code>, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A₈³, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde <strong>3.095 aranabilir 0-sorry teorem</strong> (1.442 özgün WERR + 1.653 dış referans) barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır.
+      <p class="desc" data-tr="lean-tr-law, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A8^3, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde 3.114 aranabilir 0-sorry teorem (1.461 özgün WERR + 1.653 dış referans) barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır." data-en="lean-tr-law is the legal verification pillar of the WERR Lean 4 ecosystem spanning 15 original packages (1,461 original theorems) and 4 external axiom-free libraries (1,653 external theorems), totaling 3,114 searchable 0-sorry theorems.">
+        <code>lean-tr-law</code>, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A₈³, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde <strong>3.114 aranabilir 0-sorry teorem</strong> (1.461 özgün WERR + 1.653 dış referans) barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır.
       </p>
     </div>
     <div class="card">

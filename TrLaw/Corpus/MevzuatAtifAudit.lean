@@ -114,7 +114,10 @@ def totalCrossRefsChecked : Nat := 25897
 def totalIntraRefsChecked : Nat := 33886
 def totalActsWithFindings : Nat := 616
 def totalBillsChecked : Nat := 92
+def totalBillsFlagged : Nat := 3
+def totalBillsClean : Nat := 89
 def totalBillFlags : Nat := 5
+def totalLegalTopics : Nat := 43
 
 def actTypeCounts : List (MevzuatTuru × Nat) :=
   [ (MevzuatTuru.K, 918), (MevzuatTuru.KHK, 63), (MevzuatTuru.CBK, 33), (MevzuatTuru.T, 107), (MevzuatTuru.CBY, 327), (MevzuatTuru.KY, 3664), (MevzuatTuru.X, 32) ]
@@ -412,9 +415,16 @@ theorem core_modeled_codes_overlap_exact :
     (coreModeledTargetFindings.filter (fun r => r.tgtNo == 4857)).length = 3 := by
   decide
 
-/-- Enacted-law bill-linting ledger (Laws 7447-7599, 92 laws checked, 5 structural flags). -/
+/-- Enacted-law bill-linting ledger (Laws 7447-7599, 92 laws checked, 3 flagged, 89 clean, 5 flags). -/
 theorem enacted_bills_92_audit_exact :
-    totalBillsChecked = 92 ∧ totalBillFlags = 5 := by
+    totalBillsChecked = 92 ∧ totalBillsFlagged = 3 ∧
+    totalBillsClean = 89 ∧ totalBillsFlagged + totalBillsClean = totalBillsChecked ∧
+    totalBillFlags = 5 := by
+  decide
+
+/-- Exact count of all 43 consolidated statutory legal topics tracked in the corpus. -/
+theorem all_43_legal_topics_verified :
+    totalLegalTopics = 43 := by
   decide
 
 end TrLaw.Corpus.MevzuatAtifAudit

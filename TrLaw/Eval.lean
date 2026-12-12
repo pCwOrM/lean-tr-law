@@ -18,6 +18,7 @@ open TrLaw.Acts.YargitayIctihatTMK1
 open TrLaw.Acts.IsKanunu4857
 open TrLaw.Acts.TBK6098
 open TrLaw.Acts.TTK6102
+open TrLaw.Acts.TTK6102Deniz
 open TrLaw.Acts.VUK213KDV3065
 open TrLaw.Acts.FSEK5846TKHK6502
 open TrLaw.Logic.AlgebraicLaw
@@ -263,9 +264,28 @@ def ygExtraVectors : List String :=
   , vec "yg_22" "Struct.Basic" (toString (maddeArdisikMi (List.range' 1 36)))
   ]
 
+def denizVectors : List String :=
+  [ vec "dnz_01" "TTK6102Deniz" (toString (donatanMalvarligiLimitiSDR 1500))
+  , vec "dnz_02" "TTK6102Deniz" (toString (donatanMalvarligiLimitiSDR 10000))
+  , vec "dnz_03" "TTK6102Deniz" (toString (donatanMalvarligiLimitiSDR 50000))
+  , vec "dnz_04" "TTK6102Deniz" (toString (donatanMalvarligiLimitiSDR 80000))
+  , vec "dnz_05" "TTK6102Deniz" (toString (donatanCanLimitiSDR 10000))
+  , vec "dnz_06" "TTK6102Deniz" (toString (musterekAvaryaKatki 300000 1000000 100000))
+  , vec "dnz_07" "TTK6102Deniz" (toString (musterekAvaryaKatki 700000 1000000 100000))
+  , vec "dnz_08" "TTK6102Deniz" (sinifStr (musterekAvaryaDegerlendir true true false).sinif)
+  , vec "dnz_09" "TTK6102Deniz" (toString (denizZamanasimiYil .navlunTasima))
+  , vec "dnz_10" "TTK6102Deniz" (toString (denizZamanasimiYil .catma))
+  , vec "dnz_11" "TTK6102Deniz" (sinifStr (kabotajUygunluk true false).sinif)
+  , vec "dnz_12" "TTK6102Deniz" (sinifStr (kabotajUygunluk true true).sinif)
+  , vec "dnz_13" "TTK6102Deniz" (sinifStr (montroGecisDegerlendir .ticaretGemisi false 0 50000 0 0 false).sinif)
+  , vec "dnz_14" "TTK6102Deniz" (sinifStr (montroGecisDegerlendir .savasGemisi false 15 16000 16000 10 false).sinif)
+  , vec "dnz_15" "TTK6102Deniz" (sinifStr (montroGecisDegerlendir .savasGemisi false 15 10000 10000 22 false).sinif)
+  , vec "dnz_16" "TTK6102Deniz" (sinifStr (montroGecisDegerlendir .savasGemisi true 8 10000 10000 10 true).sinif)
+  ]
+
 def main : IO Unit := do
   let combined :=
     allVectors ++ ageVectors ++ ihbarVectors ++ izinVectors ++ replayVectors ++
-    m90GridVectors ++ mirasVectors ++ hmkVectors ++ tbkVectors ++ hrExtraVectors ++ ygExtraVectors
+    m90GridVectors ++ mirasVectors ++ hmkVectors ++ tbkVectors ++ hrExtraVectors ++ ygExtraVectors ++ denizVectors
   let body := String.intercalate "," combined
   IO.println ("{\"vectors\":[" ++ body ++ "]}")

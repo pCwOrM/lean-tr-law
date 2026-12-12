@@ -523,24 +523,59 @@
     const body = $("mevAtifTableBody");
     if (!body || !mevAtifData) return;
     const isEn = curLang === "en";
-    const scope = $("mevAtifScope") ? $("mevAtifScope").value : "aym";
+    const scope = $("mevAtifScope") ? $("mevAtifScope").value : "all_1174";
     const statusFilter = $("mevAtifStatus") ? $("mevAtifStatus").value : "all";
+    const kindFilter = $("mevAtifKind") ? $("mevAtifKind").value : "all";
     const q = ($("mevAtifSearch") ? $("mevAtifSearch").value : "").toLowerCase().trim();
-    const list = scope === "core_origin"
-      ? (mevAtifData.core_modeled_origin_findings || [])
-      : scope === "core_target"
-        ? (mevAtifData.core_modeled_target_findings || [])
-        : (mevAtifData.aym_annulled_findings || []);
+
+    if (scope === "bills_92") {
+      const bills = (mevAtifData.bills_audit && mevAtifData.bills_audit.laws) || [];
+      const filteredBills = bills.filter(b => {
+        if (statusFilter === "dogru" && !(b.flag_count > 0)) return false;
+        if (statusFilter === "tarihsel" && b.flag_count > 0) return false;
+        if (!q) return true;
+        return `${b.law} ${b.title} ${b.accepted} ${JSON.stringify(b.by_kind || {})}`.toLowerCase().includes(q);
+      });
+      if ($("mevAtifCountLbl")) $("mevAtifCountLbl").textContent = `${filteredBills.length} / ${bills.length}`;
+      const rows = filteredBills.slice(0, 100).map(b => {
+        const flagged = b.flag_count > 0;
+        const badgeCls = flagged ? "gold" : "teal";
+        const stLbl = flagged
+          ? (isEn ? `Flagged (${b.flag_count})` : `Bayraklı (${b.flag_count})`)
+          : (isEn ? "Clean (0)" : "Temiz (0)");
+        const kindsTxt = flagged
+          ? Object.entries(b.by_kind || {}).map(([k, v]) => `${k}:${v}`).join(", ")
+          : (isEn ? "No structural bill-lint flags" : "Yapısal kanun teklifi bayrağı yok");
+        return `<tr>
+          <td><span class="badge ${badgeCls}">${escapeHtml(stLbl)}</span></td>
+          <td><code>K-${escapeHtml(b.law)}</code> <span style="color:var(--muted);font-size:0.78rem;">(${escapeHtml(b.accepted)})</span></td>
+          <td style="font-size:0.82rem;">${escapeHtml(String(b.title || "").slice(0, 88))}</td>
+          <td style="font-size:0.82rem;color:var(--muted);">${escapeHtml(kindsTxt)}</td>
+        </tr>`;
+      }).join("");
+      const emptyMsg = isEn ? "No matching enacted-law bill records." : "Eşleşen kanun teklifi kaydı bulunamadı.";
+      body.innerHTML = rows || `<tr><td colspan="4" style="color:var(--muted);">${escapeHtml(emptyMsg)}</td></tr>`;
+      return;
+    }
+
+    const list = scope === "all_1174"
+      ? (mevAtifData.all_findings || [])
+      : scope === "core_origin"
+        ? (mevAtifData.core_modeled_origin_findings || [])
+        : scope === "core_target"
+          ? (mevAtifData.core_modeled_target_findings || [])
+          : (mevAtifData.aym_annulled_findings || []);
     const filtered = list.filter(r => {
       if (statusFilter !== "all" && r.ai_status !== statusFilter) return false;
+      if (kindFilter !== "all" && r.kind !== kindFilter) return false;
       if (!q) return true;
-      const hay = `${r.src_id} ${r.src_no} ${r.src_title} ${r.src_loc} ${r.tgt_id} ${r.tgt_no} ${r.tgt_loc} ${r.kind} ${r.repealed_by} ${r.ai_note}`.toLowerCase();
+      const hay = `${r.src_type}-${r.src_no} ${r.src_no} ${r.src_title || ""} ${r.src_loc} ${r.tgt_type}-${r.tgt_no} ${r.tgt_no} ${r.tgt_loc} ${r.kind} ${r.repealed_by} ${r.ai_note || ""}`.toLowerCase();
       return hay.includes(q);
     });
     if ($("mevAtifCountLbl")) {
       $("mevAtifCountLbl").textContent = `${filtered.length} / ${list.length}`;
     }
-    const rows = filtered.slice(0, 75).map(r => {
+    const rows = filtered.slice(0, 100).map(r => {
       const badgeCls = r.ai_status === "dogru" ? "gold" : "teal";
       const statusLbl = r.ai_status === "dogru"
         ? (isEn ? ".ihlal (Operative)" : ".ihlal (Operatif)")

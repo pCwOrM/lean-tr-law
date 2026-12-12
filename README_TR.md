@@ -4,7 +4,7 @@
 
 [![Lisans: Apache-2.0](https://img.shields.io/badge/Lisans-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Sıfır_Mathlib)-purple.svg)](lean-toolchain)
-[![Doğrulanmış Teorem: 497](https://img.shields.io/badge/Doğrulanmış_Teorem-497_(422_Özgün_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
+[![Doğrulanmış Teorem: 516](https://img.shields.io/badge/Doğrulanmış_Teorem-516_(441_Özgün_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
 [![Kapsam: Lean Neyi Kanıtlar](https://img.shields.io/badge/Kapsam-Lean_Neyi_Kanıtlar-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
 [![Negatif Kontrol: 27/27](https://img.shields.io/badge/Negatif_Kontrol-27%2F27_Reddedildi-10b981.svg)](NegativeControls)
 [![Canlı Portal](https://img.shields.io/badge/GitHub_Pages-Etkileşimli_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
@@ -36,7 +36,7 @@ python -m pytest tests -v
 
 **Gözlemlenen Çıktı (`tools/lean_audit.py`):**
 ```text
-Files: 39 | Total: 497 (422 original TR + 75 adapted CC0) | Axiom checks: 476 | NegControls: 27/27 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
+Files: 40 | Total: 516 (441 original TR + 75 adapted CC0) | Axiom checks: 495 | NegControls: 28/28 | Golden: 387/387 | Anchors: 42/42 | Violations: 0
 ```
 
 ---

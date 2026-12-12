@@ -28,6 +28,7 @@ import TrLaw.Acts.IsKanunu4857
 import TrLaw.Acts.TBK6098
 import TrLaw.Acts.TMK4721Miras
 import TrLaw.Acts.TTK6102
+import TrLaw.Acts.TTK6102Deniz
 import TrLaw.Acts.VUK213KDV3065
 import TrLaw.Acts.FSEK5846TKHK6502
 import TrLaw.Acts.SurelerHMK6100

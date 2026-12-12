@@ -4,7 +4,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Zero_Mathlib)-purple.svg)](lean-toolchain)
-[![Theorems: 497 Verified](https://img.shields.io/badge/Verified_Theorems-497_(422_Original_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
+[![Theorems: 516 Verified](https://img.shields.io/badge/Verified_Theorems-516_(441_Original_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
 [![Scope: What Lean Proves](https://img.shields.io/badge/Scope-What_Lean_Proves-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
 [![Negative Controls: 27/27](https://img.shields.io/badge/Negative_Controls-27%2F27_Rejected-10b981.svg)](NegativeControls)
 [![Live Portal](https://img.shields.io/badge/GitHub_Pages-Interactive_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
@@ -36,7 +36,7 @@ python -m pytest tests -v
 
 **Observed Output (`tools/lean_audit.py`):**
 ```text
-Files: 39 | Total: 497 (422 original TR + 75 adapted CC0) | Axiom checks: 476 | NegControls: 27/27 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
+Files: 40 | Total: 516 (441 original TR + 75 adapted CC0) | Axiom checks: 495 | NegControls: 28/28 | Golden: 387/387 | Anchors: 42/42 | Violations: 0
 ```
 
 ---
