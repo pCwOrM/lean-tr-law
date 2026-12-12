@@ -4,7 +4,7 @@ This document defines the exact epistemic boundary of `pCwOrM/lean-tr-law` follo
 
 ## 1. Kernel-Verified Claims (`0 sorry`, Standard Axioms Only)
 
-Every theorem in `TrLaw/` compiles under `leanprover/lean4:v4.21.0` with **zero Mathlib dependencies**, **zero `sorry`**, **zero `admit`**, **zero custom `axiom`**, **zero `unsafe`**, **zero `native_decide`**, and **zero `@[implemented_by]`**. Representative theorems across every module are audited via `#print axioms` in `TrLaw/Verify.lean` and depend only on standard Lean foundations (`propext`, `Classical.choice`, `Quot.sound`) or zero axioms (`393/393` checks).
+Every theorem in `TrLaw/` compiles under `leanprover/lean4:v4.21.0` with **zero Mathlib dependencies**, **zero `sorry`**, **zero `admit`**, **zero custom `axiom`**, **zero `unsafe`**, **zero `native_decide`**, and **zero `@[implemented_by]`**. Public theorems across every module are audited via `#print axioms` in `TrLaw/Verify.lean` and depend only on standard Lean foundations (`propext`, `Classical.choice`, `Quot.sound`) or zero axioms (`401/401` checks).
 
 The Lean 4 kernel proves:
 1. **Six-Tier Kelsen Norm Hierarchy (`TrLaw/Logic/Hierarchy.lean` & `AlgebraicLaw.lean`):** Strict partial order (`irrefl`, `asymm`, `trans`) across `Anayasa > AY m.90/5 Human Rights Treaties > Kanun / OHAL CBK > Olağan CBK > Yönetmelik > Tebliğ` and consistency restoration under `lex superior` and `lex posterior`.
@@ -12,7 +12,7 @@ The Lean 4 kernel proves:
 3. **Constitutional Court Deferred Annulment (`TrLaw/Logic/AYM.lean`):** Under 1982 Constitution Art. 153(3) (`<= 366` days), annulled provisions remain in force before `effectiveDay`, produce an explicit `Gap` witness on `effectiveDay` if unreplaced, and restore `Complete` upon timely replacement.
 4. **O(1) Statutory Cross-Reference Graph (`TrLaw/Struct/Basic.lean`):** Position-witnessed (`idx : Option Nat`) verification that cited articles and subdivisions exist and are legally live.
 5. **4-Valued Open-Texture Logic (`TrLaw/Logic/OpenTexture.lean`):** Soundness of `Hukum` (`saglandi`, `ihlal`, `belirsiz (.acikDoku | .eksikOlgu | .normBoslugu)`, `catisma`) ensuring open-textured terms and missing facts never collapse into `false` (`ihlal`) or `true` (`saglandi`).
-6. **Universally Quantified L3 Statutory Models (`TrLaw/Acts/`):**
+6. **Hand-Written Executable Statutory Models (Selected Provisions, `TrLaw/Acts/`):**
    - `Anayasa1982.lean`: Core constitutional hierarchy and 270-day AYM annulment gap/repair.
    - `AnayasaM90AIHS.lean`: AY m.90/5 treaty supremacy, AY m.15 / ECHR m.15(2) / ICCPR m.4(2) non-derogable core overlap, AY m.148/3 30-day individual application cutoff, and a 16-cell parametric reading space.
    - `AnayasaReplay.lean`: Point-in-time historical replay of the 1982 Constitution (`1982` -> `2004 m.90/5` -> `2010 m.148/3` -> `2017 m.104/17` -> `2026`).
@@ -30,12 +30,12 @@ The Lean 4 kernel proves:
 ## 2. Deterministic Runtime, Differential & System-2 Checks
 
 - Official Source SHA-256 Anchors (`data/source_anchors.json`, mirrored to `docs/source_anchors.json`): Pin **39/39** verbatim Turkish statutory excerpts from `mevzuat.gov.tr` and `resmigazete.gov.tr` (public domain under Law No. 5846 Art. 31) and verify both their SHA-256 digests and verbatim presence inside the Lean files.
-- Differential Golden Vectors (`tools/verify_golden.py`): Executes the compiled Lean 4 binary `lake exe trlaw_eval` on **365/365** deterministic test vectors and asserts exact parity with independent Python reference implementations.
+- Differential Golden Vectors (`tools/verify_golden.py`): Executes the compiled Lean 4 binary `lake exe trlaw_eval` on **371/371** deterministic test vectors and asserts exact parity with independent Python reference implementations.
 - Deterministic Parser & Frontier System-2 Router (`tools/gunes_tr_law_parser.py`, `tools/system2_router.py`): Extracts Turkish `Madde` / `Fikra` / `Bent` nodes and grounds optional Frontier System-2 queries strictly in verified Lean 4 theorems with guaranteed zero-key deterministic fallback.
 
-## 3. Explicit Out-of-Scope Boundary (Bommarito L4)
+## 3. Explicit Out-of-Scope Boundary (Judicial Discretion & Corpus Scope)
 
-`lean-tr-law` is a formal verification and statutory consistency research tool, **not** legal advice and **not** a substitute for judicial adjudication. The following Bommarito L4 questions are explicitly out of scope for machine proof and are encoded as `Belirsiz .acikDoku` in Lean:
+`lean-tr-law` is a formal verification and statutory consistency research tool, **not** legal advice and **not** a substitute for judicial adjudication. In addition, `TrLaw/Acts/` models selected statutory and treaty-body provisions by hand (pinned against `39` verbatim official SHA-256 excerpts) rather than parsing an entire statutory or treaty corpus, so it is not presented as a full-corpus legislative audit. The following open-textured judicial questions are explicitly out of scope for machine proof and are encoded as `Belirsiz .acikDoku` in Lean:
 - *Hakli neden* (just cause in labor termination, IsK m.24-25)
 - *Durustluk kurali* (good faith, TMK m.2)
 - *Olcululuk* (constitutional proportionality, AY m.13)
@@ -44,7 +44,7 @@ The Lean 4 kernel proves:
 
 ## 4. Fault & Metric Split Transparency
 
-- Kernel-Proved Theorems: `249` original TR theorems and `75` adapted CC0-1.0 theorems (`lexifina/lean-us-law`) = `324` total (`0 sorry`) are always counted and reported separately in `docs/verified_metrics.json`.
+- Kernel-Proved Theorems: `329` original TR theorems and `75` adapted CC0-1.0 theorems (`lexifina/lean-us-law`) = `404` total (`0 sorry`) are always counted and reported separately in `docs/verified_metrics.json`.
 - Negative Controls: `25/25` kernel-rejected files under `NegativeControls/`.
-- Runtime / Differential Checks: `365/365` golden vectors and `39/39` source SHA-256 anchors are verified deterministically at runtime, not counted as Lean theorems.
+- Runtime / Differential Checks: `371/371` golden vectors and `39/39` source SHA-256 anchors are verified deterministically at runtime, not counted as Lean theorems.
 - LLM-Only Unverified Findings: `0`.

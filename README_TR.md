@@ -1,11 +1,11 @@
 # lean-tr-law
 
-**Türk Mevzuatının Saf Core Lean 4 Üzerinde Makine Onaylı Biçimsel Doğrulaması (Rota A+B+C, Bommarito L3)**
+**Seçilmiş Türk Mevzuatı Kurallarının Saf Core Lean 4 Üzerinde Makine Onaylı Biçimsel Modellemesi**
 
 [![Lisans: Apache-2.0](https://img.shields.io/badge/Lisans-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Sıfır_Mathlib)-purple.svg)](lean-toolchain)
 [![Doğrulanmış Teorem: 404](https://img.shields.io/badge/Doğrulanmış_Teorem-404_(329_Özgün_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
-[![Rota: A+B+C | L3](https://img.shields.io/badge/Rota-A%2BB%2BC_(Bommarito_L3)-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
+[![Kapsam: Lean Neyi Kanıtlar](https://img.shields.io/badge/Kapsam-Lean_Neyi_Kanıtlar-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
 [![Negatif Kontrol: 25/25](https://img.shields.io/badge/Negatif_Kontrol-25%2F25_Reddedildi-10b981.svg)](NegativeControls)
 [![Canlı Portal](https://img.shields.io/badge/GitHub_Pages-Etkileşimli_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
 [![English README](https://img.shields.io/badge/Lang-English_README-C8933B.svg)](README.md)
@@ -36,23 +36,23 @@ python -m pytest tests -v
 
 **Gözlemlenen Çıktı (`tools/lean_audit.py`):**
 ```text
-Files: 34 | Total: 324 (249 original TR + 75 adapted CC0) | Axiom checks: 68 | NegControls: 25/25 | Golden: 365/365 | Anchors: 39/39 | Violations: 0
+Files: 36 | Total: 404 (329 original TR + 75 adapted CC0) | Axiom checks: 401 | NegControls: 25/25 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
 ```
 
 ---
 
-## Mimari: Rota A+B+C (Kıta Avrupası Hukuku + Güneş Dili + WERR)
+## Mimari (Kıta Avrupası Hukuk Çekirdeği + Güneş Dili + WERR)
 
 1. Evrensel Mantık Çekirdeği (`TrLaw/Logic/`): `lexifina/lean-us-law` (`CC0-1.0`, `75` teorem) temelinden uyarlanan 13 sıfır-Mathlib modülü; deontik tutarlılık, 1D Helly sınır uyumu, üç dereceli yorum ve sonlu ızgarada evrensel doğrulama.
-2. Özgün Türk Hukuku ve Rota C Uzantıları (`TrLaw/Logic/` & `TrLaw/Struct/`):
+2. Özgün Türk Hukuku ve Açık Doku Uzantıları (`TrLaw/Logic/` & `TrLaw/Struct/`):
    - `Hierarchy.lean`: 6 kademeli Kelsen Türk Normlar Hiyerarşisi (`Anayasa > AY m.90/5 > Kanun / OHAL CBK > Olağan CBK > Yönetmelik > Tebliğ`).
    - `AYM.lean`: Anayasa Mahkemesi m.153/3 ertelemeli iptal zaman motoru (`<= 366` gün); açık kanun boşluğu (`Gap`) tanığı ve onarım ispatları.
    - `DeonticTR.lean`: 5 Türkçe kanuni istisna/karine operatörü (`saklı kalmak kaydıyla`, `bakılmaksızın`, `aksine hüküm bulunmadıkça`, `istisna`, `sayılır`) ve sıfır-float kesin rasyonel kesirler (`RatTR`).
    - `OpenTexture.lean`: 4-değerli kanıt-taşıyan hüküm tipi (`saglandi`, `ihlal`, `belirsiz (.acikDoku | .eksikOlgu | .normBoslugu)`, `catisma`) ve sonlu yorum uzayı değerlendiricisi (`yorumUzayiDegerlendir`).
    - `AlgebraicLaw.lean`: 6-katmanlı Kelsen hiyerarşisinin katı kısmi sıralaması, kesin `RatTR` denklik/sıralama cebiri, formal Galois bağlantısı (`galois_baglantisi`), WERR `Z/9Z` asal ideal kapalılığı ve genel 4-basamaklı kademeli monotonluk.
    - `Struct/Basic.lean`: `idx : Option Nat` pozisyon tanığıyla O(1) atıf doğrulama (`Atif.tum_saglam`).
-3. On Dört Kanun ve Antlaşma Organı Modülü (`TrLaw/Acts/`, Çekirdek Uzantılarla Birlikte `329` Özgün TR Teoremi):
-   - `HumanRightsTreatyBody.lean`: Küresel insan hakları ve antlaşma organı boşluğunu kapatan BM İnsan Hakları Komitesi Genel Yorumları (`GC No. 29`, `GC No. 32`, `GC No. 34` mutlak m.19/1 kanaat hakkı), Bireysel Başvuru Görüşleri (`OP-ICCPR m.5` + 180 günlük takip + bağlayıcılık ayrımı), Sonuç Gözlemleri (`ICCPR m.40` takip notları `A`–`E`) ve AİHS çok-maddeli köprüleri (`m.35` Protokol 15 ile 180->120 gün daralması, `m.8–11` ile `GC No. 34` izomorfizmi, rejimler arası derdestlik dışlaması ve `m.46` -> `CMK m.311/1-f` / `HMK m.375/1-i` 365 günlük yargılamanın yenilenmesi köprüsü).
+3. El Yazması Kanun ve Antlaşma Organı Modülleri (`TrLaw/Acts/`, Çekirdek Uzantılarla Birlikte `329` Özgün TR Teoremi):
+   - `HumanRightsTreatyBody.lean`: BM İnsan Hakları Komitesi Genel Yorumları (`GC No. 29`, `GC No. 32`, `GC No. 34` mutlak m.19/1 kanaat hakkı), Bireysel Başvuru Görüşleri (`OP-ICCPR m.5` + 180 günlük takip + bağlayıcılık ayrımı), Sonuç Gözlemleri (`ICCPR m.40` takip notları `A`–`E`) ve AİHS çok-maddeli köprüleri (`m.35` Protokol 15 ile 180->120 gün daralması, `m.8–11` ile `GC No. 34` izomorfizmi, rejimler arası derdestlik dışlaması ve `m.46` -> `CMK m.311/1-f` / `HMK m.375/1-i` 365 günlük yargılamanın yenilenmesi köprüsü) için seçilmiş kuralların el yazması Lean 4 modelleri.
    - `Anayasa1982.lean`: m.11, m.90/5, m.104/17, m.153/3 hiyerarşi ve 270 günlük AYM erteleme boşluğu/onarım ispatları.
    - `AnayasaM90AIHS.lean`: AY m.90/5 temel hak antlaşmalarının kanunlara üstünlüğü, AY m.15/2 × AİHS m.15/2 × ICCPR m.4/2 dokunulmaz çekirdek haklar örtüşmesi, AY m.148/3 30 günlük bireysel başvuru değerlendiricisi ve 16 hücreli parametrik yorum uzayı.
    - `AnayasaReplay.lean`: 1982–2026 tarihsel Anayasa replay zaman çizelgesi (`1982` -> `2004 m.90/5` -> `2010 m.148/3` -> `2017 m.104/17` -> `2026`).
@@ -70,6 +70,13 @@ Files: 34 | Total: 324 (249 original TR + 75 adapted CC0) | Axiom checks: 68 | N
    - `TrLaw/Eval.lean` + `tools/verify_golden.py`: `lake exe trlaw_eval` ikilisi ile Python arasında **371/371** altın vektör eşitliği.
    - `tools/system2_router.py` & `docs/js/system2_router.js`: Lean 4 Sistem-1 dayanaklı, 8-modelli Gemini + OpenRouter otomatik yedeklemeli Frontier Sistem-2 yönlendirici (sıfır-anahtar fallback garantili).
    - `tools/gunes_tr_law_parser.py` & `tools/data_connectors.py`: Deterministik `O(L)` Türkçe ayrıştırıcı + Kanal A (`mevzuat.gov.tr` / `resmigazete.gov.tr` + `TabiBERT`) ve Kanal B (`morfagen` + `boun-tabilab`) bağlayıcıları.
+
+---
+
+## Kapsam ve Sınırlar
+
+- `TrLaw/Acts/` altındaki modüller tam bir mevzuat veya antlaşma metni külliyatını otomatik tarayan denetim (`full-corpus audit`) değil, seçilmiş kanun ve antlaşma kurallarının [data/source_anchors.json](data/source_anchors.json) içindeki `39` SHA-256 resmî alıntıyla mühürlenmiş el yazması biçimsel modelleridir.
+- Dürüstlük, haklı neden, ölçülülük ve kusur oranı gibi açık dokulu yargısal takdir alanları `OpenTexture.lean` içinde daima `.belirsiz .acikDoku` olarak ayrılır ve makine kararına konu edilmez ([WHAT_LEAN_PROVES.md](WHAT_LEAN_PROVES.md)).
 
 ---
 

@@ -210,8 +210,6 @@ def audit_lean_files(run_expensive_checks: bool = True) -> Dict[str, Any]:
     return {
         "repo": "pCwOrM/lean-tr-law",
         "toolchain": (REPO_ROOT / "lean-toolchain").read_text(encoding="utf-8").strip(),
-        "route": "A+B+C",
-        "bommarito_level": "L3",
         "files_checked": len(lean_files),
         "total_theorems": total_theorems,
         "original_trlaw_theorems": original_trlaw_theorems,

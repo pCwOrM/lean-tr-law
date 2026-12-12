@@ -97,8 +97,6 @@ def test_lean_audit_zero_sorry_zero_violations():
     assert res["golden_vectors_passed"] == 371
     assert res["source_anchors_total"] == 39
     assert res["source_anchors_verified"] == 39
-    assert res["route"] == "A+B+C"
-    assert res["bommarito_level"] == "L3"
 
 
 def test_system2_router_auto_fallback_and_zero_key():

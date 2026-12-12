@@ -1,8 +1,6 @@
 {
   "repo": "pCwOrM/lean-tr-law",
   "toolchain": "leanprover/lean4:v4.21.0",
-  "route": "A+B+C",
-  "bommarito_level": "L3",
   "files_checked": 36,
   "total_theorems": 404,
   "original_trlaw_theorems": 329,
