@@ -550,6 +550,11 @@ class _RouterHandler(BaseHTTPRequestHandler):
             self._send_json(400, {"ok": False, "error": "invalid_content_length"})
             return
         if length > MAX_BODY_BYTES:
+            # Drain bounded bytes so Windows/TCP does not emit RST before client reads 413
+            try:
+                self.rfile.read(min(length, MAX_BODY_BYTES * 2))
+            except Exception:
+                pass
             self._send_json(413, {"ok": False, "error": "payload_too_large"})
             return
 

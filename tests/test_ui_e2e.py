@@ -417,3 +417,136 @@ def test_bilingual_tr_en_completeness(portal_url: str) -> None:
         page.locator("#langBtn").click()
         assert page.evaluate("() => localStorage.getItem('leantrlaw_lang')") == "tr"
         browser.close()
+
+
+def test_deep_mobile_ergonomics_all_tabs_and_accordions(portal_url: str) -> None:
+    """Permanent deep mobile UX test across 320px & 390px viewports, TR & EN, all 5 pages,
+    all 6 tabs, expanded accordions, open mobile menu, iOS 16px inputs, and table code anti-squish."""
+    mobile_vps = [
+        ("xs-320", {"width": 320, "height": 568}),
+        ("iphone-390", {"width": 390, "height": 844}),
+    ]
+    js_audit = """() => {
+      const iw = window.innerWidth;
+      const sw = document.documentElement.scrollWidth;
+      const clipped = [];
+      const smallTargets = [];
+      const iosZoomInputs = [];
+      document.querySelectorAll('h1,h2,h3,p,a,button,input,select,textarea,pre,.card,.kpi,.badge,.member,code').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) return;
+        const st = getComputedStyle(el);
+        if (st.visibility === 'hidden' || st.display === 'none') return;
+        if (el.closest('.table-wrap')) return;
+        if (r.right > iw + 2) {
+          clipped.push(`${el.tagName}#${el.id}.${String(el.className).slice(0,20)} right=${Math.round(r.right)}>${iw}`);
+        }
+        if (['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA'].includes(el.tagName)) {
+          const tp = (el.getAttribute('type') || '').toLowerCase();
+          if (tp !== 'checkbox' && tp !== 'range') {
+            if (r.height < 34) {
+              smallTargets.push(`${el.tagName}#${el.id} h=${Math.round(r.height)}`);
+            }
+            if (el.tagName !== 'BUTTON' && parseFloat(st.fontSize) < 15.5) {
+              iosZoomInputs.push(`${el.tagName}#${el.id} fs=${st.fontSize}`);
+            }
+          }
+        }
+      });
+      const wrappedTableCodes = [];
+      document.querySelectorAll('.table-wrap td code').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) return;
+        const st = getComputedStyle(el);
+        if (st.whiteSpace !== 'nowrap') {
+          wrappedTableCodes.push((el.innerText || '').slice(0, 24));
+        }
+      });
+      return {iw, sw, clipped: clipped.slice(0, 5), smallTargets: smallTargets.slice(0, 5), iosZoomInputs: iosZoomInputs.slice(0, 5), wrappedTableCodes: wrappedTableCodes.slice(0, 5)};
+    }"""
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        for vp_name, vp in mobile_vps:
+            ctx = browser.new_context(viewport=vp, is_mobile=True, has_touch=True)
+            page = ctx.new_page()
+            page_errors = []
+            http_errors = []
+            page.on("pageerror", lambda e: page_errors.append(str(e)))
+            page.on("response", lambda r: http_errors.append(f"{r.status} {r.url}") if r.status >= 400 else None)
+
+            for lang in ["tr", "en"]:
+                for pg in PAGES:
+                    page.goto(f"{portal_url}/{pg}", wait_until="networkidle")
+                    if page.evaluate("() => document.documentElement.lang") != lang:
+                        if not page.locator("#langBtn").is_visible():
+                            page.locator("#menuToggleBtn").click()
+                        page.locator("#langBtn").click()
+                        if page.locator("#portalNavLinks.open").count() > 0:
+                            page.locator("#menuToggleBtn").click()
+                    page.evaluate("() => document.querySelectorAll('details').forEach(d => d.open = true)")
+
+                    def check_now(label: str) -> None:
+                        res = page.evaluate(js_audit)
+                        assert res["sw"] <= res["iw"] + 1, f"[{vp_name} {lang} {label}] overflow {res['sw']}>{res['iw']}"
+                        assert res["clipped"] == [], f"[{vp_name} {lang} {label}] clipped: {res['clipped']}"
+                        assert res["smallTargets"] == [], f"[{vp_name} {lang} {label}] small tap: {res['smallTargets']}"
+                        assert res["iosZoomInputs"] == [], f"[{vp_name} {lang} {label}] iOS zoom risk: {res['iosZoomInputs']}"
+                        assert res["wrappedTableCodes"] == [], f"[{vp_name} {lang} {label}] wrapped table code: {res['wrappedTableCodes']}"
+
+                    check_now(pg)
+                    if pg == "index.html":
+                        for tab_id in ["tabSystem2", "tabSims", "tabCatalog", "tabReplay", "tabAudit", "tabPedigree"]:
+                            page.evaluate(f"() => window.switchTab('{tab_id}', null)")
+                            check_now(f"{pg}#{tab_id}")
+
+                    # Open & check mobile hamburger drawer
+                    page.locator("#menuToggleBtn").click()
+                    check_now(f"{pg}[menu-open]")
+                    page.locator("#menuToggleBtn").click()
+
+            assert page_errors == [], f"JS errors on {vp_name}: {page_errors}"
+            assert http_errors == [], f"HTTP >=400 errors on {vp_name}: {http_errors}"
+            ctx.close()
+        browser.close()
+
+
+def test_ux_cross_page_audit_guide_and_all_10_simulators(portal_url: str) -> None:
+    """Verify full lawyer UX journey: #tabAudit -> kilavuz.html#tabAuditRehberi + all 10 live simulators."""
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        page = ctx.new_page()
+        page.goto(f"{portal_url}/index.html#tabAudit", wait_until="networkidle")
+        page.wait_for_function("() => document.getElementById('tabAudit')?.classList.contains('active')")
+
+        # Search Avukatlik Kanunu 1136 directly across all 1,174 findings
+        page.locator("#mevAtifSearch").fill("1136")
+        page.locator("#mevAtifSearch").dispatch_event("input")
+        assert page.locator("#mevAtifTableBody tr").count() >= 2
+        assert "1136" in page.locator("#mevAtifTableBody").inner_text()
+
+        # Click deep-link to detailed #tabAudit column glossary in kilavuz.html
+        guide_link = page.locator("#tabAudit a[href='kilavuz.html#tabAuditRehberi']")
+        assert guide_link.is_visible()
+        guide_link.click()
+        page.wait_for_load_state("networkidle")
+        assert "kilavuz.html#tabAuditRehberi" in page.url
+        assert page.locator("#tabAuditRehberi").is_visible()
+        glossary = page.locator("#tabAuditRehberi details.acc").first
+        glossary.locator("summary").click()
+        assert "ref_to_repealed" in glossary.inner_text()
+
+        # Verify all 10 live simulators render non-empty deterministic outputs on index.html#tabSims
+        page.goto(f"{portal_url}/index.html#tabSims", wait_until="networkidle")
+        sim_outputs = [
+            "#outHierarchy", "#outAYM", "#outTCK", "#outLabor", "#outMiras",
+            "#outM90", "#outHMK", "#outParser", "#outTreatyBridge", "#outYargitayGap",
+        ]
+        for sel in sim_outputs:
+            txt = page.locator(sel).inner_text().strip()
+            assert len(txt) >= 12, f"Simulator output {sel} was unexpectedly empty: {txt!r}"
+
+        ctx.close()
+        browser.close()
+
