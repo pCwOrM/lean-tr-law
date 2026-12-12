@@ -17,13 +17,15 @@ jobs:
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.21.0
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
-      - name: Build TrLaw (0 sorry)
-        run: lake build
+      - name: Build TrLaw & trlaw_eval (0 sorry)
+        run: |
+          lake build
+          lake build trlaw_eval
 
       - name: Verify #print axioms
         run: lake env lean TrLaw/Verify.lean
 
-      - name: Set up Python & Run Audit + Tests
+      - name: Set up Python & Run Audit + Negative Controls + Golden Parity + Tests
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'

@@ -14,7 +14,14 @@ import TrLaw.Logic.Grid
 import TrLaw.Logic.Hierarchy
 import TrLaw.Logic.AYM
 import TrLaw.Logic.DeonticTR
+import TrLaw.Logic.OpenTexture
 import TrLaw.Struct.Basic
 import TrLaw.Acts.Anayasa1982
+import TrLaw.Acts.AnayasaM90AIHS
 import TrLaw.Acts.KVKK6698
 import TrLaw.Acts.TCK5237
+import TrLaw.Acts.IsKanunu4857
+import TrLaw.Acts.TBK6098
+import TrLaw.Acts.TTK6102
+import TrLaw.Acts.VUK213KDV3065
+import TrLaw.Acts.FSEK5846TKHK6502

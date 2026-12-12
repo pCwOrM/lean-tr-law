@@ -1,0 +1,188 @@
+{
+  "schema": "lean-tr-law.source_anchors.v1",
+  "official_domain": "mevzuat.gov.tr / resmigazete.gov.tr",
+  "legal_basis": "Law No. 5846 (FSEK) Art. 31 public legislative texts",
+  "total_anchors": 20,
+  "anchors": [
+    {
+      "kanun_no": "2709",
+      "madde": "11",
+      "lean_module": "TrLaw/Acts/Anayasa1982.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Anayasa hükümleri, yasama, yürütme ve yargı organlarını, idare makamlarını ve diğer kuruluş ve kişileri bağlayan temel hukuk kurallarıdır.",
+      "sha256": "aa616a5d4694b8f445c84136dcd33bfa8a2e943a84a7ee18ba22712222ae5f53"
+    },
+    {
+      "kanun_no": "2709",
+      "madde": "15",
+      "lean_module": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Savaş, seferberlik veya olağanüstü hallerde, milletlerarası hukuktan doğan yükümlülükler ihlal edilmemek kaydıyla, durumun gerektirdiği ölçüde temel hak ve hürriyetlerin kullanılması kısmen veya tamamen durdurulabilir.",
+      "sha256": "a79ce852ec0a015d0006c76b5f19e7c3be5678a5c739ca8f76a65e42a62ed3e8"
+    },
+    {
+      "kanun_no": "2709",
+      "madde": "90/5",
+      "lean_module": "TrLaw/Acts/Anayasa1982.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Usulüne göre yürürlüğe konulmuş temel hak ve özgürlüklere ilişkin milletlerarası andlaşmalarla kanunların aynı konuda farklı hükümler içermesi nedeniyle çıkabilecek uyuşmazlıklarda milletlerarası andlaşma hükümleri esas alınır.",
+      "sha256": "97dd4ab50656528786356e5558ff2cb9bfa310073364bdfdd99cc1e9f3cc091d"
+    },
+    {
+      "kanun_no": "2709",
+      "madde": "104/17",
+      "lean_module": "TrLaw/Acts/Anayasa1982.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Cumhurbaşkanlığı kararnamesi ile kanunlarda farklı hükümler bulunması halinde, kanun hükümleri uygulanır.",
+      "sha256": "03c80455df90051754f625e4871b284045813cdfa2c6416634a287b23820b5b8"
+    },
+    {
+      "kanun_no": "2709",
+      "madde": "148/3",
+      "lean_module": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Herkes, Anayasada güvence altına alınmış temel hak ve özgürlüklerinden, Avrupa İnsan Hakları Sözleşmesi kapsamındaki herhangi birinin kamu gücü tarafından, ihlal edildiği iddiasıyla Anayasa Mahkemesine başvurabilir. Başvuruda bulunabilmek için olağan kanun yollarının tüketilmiş olması şarttır.",
+      "sha256": "cd5d3faed6871a1858637a07ee164230690570d49d6e7c36bc6e84feaa7b148f"
+    },
+    {
+      "kanun_no": "2709",
+      "madde": "153/3",
+      "lean_module": "TrLaw/Acts/Anayasa1982.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "İptal hükmünün yürürlüğe gireceği tarih ayrıca kararlaştırılabilir. Bu tarih, kararın Resmî Gazetede yayımlandığı günden başlayarak bir yılı geçemez.",
+      "sha256": "f6d926f3b219c59429f5673332ad42d57152711956a19a41ff0aa13899438741"
+    },
+    {
+      "kanun_no": "6698",
+      "madde": "9/5",
+      "lean_module": "TrLaw/Acts/KVKK6698.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Standart sözleşme, imzalanmasından itibaren beş iş günü içinde veri sorumlusu veya veri işleyen tarafından Kuruma bildirilir.",
+      "sha256": "b0d324a2491b2eb66c081d721beac214525bbaecbf58927be8b47ad635d54700"
+    },
+    {
+      "kanun_no": "6698",
+      "madde": "13/1",
+      "lean_module": "TrLaw/Acts/KVKK6698.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Veri sorumlusu başvuruyu en geç otuz gün içinde ücretsiz olarak sonuçlandırır.",
+      "sha256": "d9e26c7d48069043cf9ca30fa6eda4ef83212ef5e113247283d7e57c92cd6d45"
+    },
+    {
+      "kanun_no": "4857",
+      "madde": "17",
+      "lean_module": "TrLaw/Acts/IsKanunu4857.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "İş sözleşmeleri; işi altı aydan az sürmüş olan işçi için iki hafta, altı aydan birbuçuk yıla kadar dört hafta, birbuçuk yıldan üç yıla kadar altı hafta, üç yıldan fazla sekiz hafta sonra feshedilmiş sayılır.",
+      "sha256": "11d1bbbbff612f33e1ea9a14337145bc89092eccfae0212960cd0edf3dc26303"
+    },
+    {
+      "kanun_no": "4857",
+      "madde": "41/2",
+      "lean_module": "TrLaw/Acts/IsKanunu4857.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Her bir saat fazla çalışma için verilecek ücret normal çalışma ücretinin saat başına düşen miktarının yüzde elli yükseltilmesi suretiyle ödenir.",
+      "sha256": "90da29ea16d3dc2a999ea161f08bd1a24e72fdb5bca08dff40284217fb4fc38f"
+    },
+    {
+      "kanun_no": "4857",
+      "madde": "53/4",
+      "lean_module": "TrLaw/Acts/IsKanunu4857.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Ancak onsekiz ve daha küçük yaştaki işçilerle elli ve daha yukarı yaştaki işçilere verilecek yıllık ücretli izin süresi yirmi günden az olamaz.",
+      "sha256": "f23ddcc2c67284eb041c8ecd26a484b1aa7a754f9efadc38f9def70ab65a4eb8"
+    },
+    {
+      "kanun_no": "1475",
+      "madde": "14/1",
+      "lean_module": "TrLaw/Acts/IsKanunu4857.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1475&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "İşçinin işe başladığı tarihten itibaren hizmet aktinin devamı süresince her geçen tam yıl için işverence işçiye 30 günlük ücreti tutarında kıdem tazminatı ödenir.",
+      "sha256": "7546459832225e00988b559c7bfb1bd6aa8cb8174d8c1afb35eda98a10af08a7"
+    },
+    {
+      "kanun_no": "6098",
+      "madde": "146",
+      "lean_module": "TrLaw/Acts/TBK6098.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Kanunda aksine bir hüküm bulunmadıkça, her alacak on yıllık zamanaşımına tabidir.",
+      "sha256": "6ae796dd565534be2ab2b412978ad544884607648496e3fda79b1b94141f83c5"
+    },
+    {
+      "kanun_no": "6098",
+      "madde": "344/1",
+      "lean_module": "TrLaw/Acts/TBK6098.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Tarafların yenilenen kira dönemlerinde uygulanacak kira bedeline ilişkin anlaşmaları, bir önceki kira yılında tüketici fiyat endeksindeki oniki aylık ortalamalara göre değişim oranını geçmemek koşuluyla geçerlidir.",
+      "sha256": "85eda8ee5b0835ac35ecfc848d3f363023b38ec3b20b43b91d8cba4f862fec3a"
+    },
+    {
+      "kanun_no": "6102",
+      "madde": "82/5",
+      "lean_module": "TrLaw/Acts/TTK6102.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Tacir ticari defterleri ve belgeleri on yıl süreyle saklamakla yükümlüdür.",
+      "sha256": "525b1aba4ba9113e846936b981c3115febc275940567ede6469c5a899fa8c963"
+    },
+    {
+      "kanun_no": "6102",
+      "madde": "1186/1",
+      "lean_module": "TrLaw/Acts/TTK6102.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Taşıyanın zıya ve hasar sorumluluğu koli veya ünite başına 666,67 SDR veya brüt kilogram başına 2 SDR ile sınırlıdır.",
+      "sha256": "3af40f73acdcf612671683f8ce867d5e94283a3abcb251f8bf0bfb00d2a54ecc"
+    },
+    {
+      "kanun_no": "213",
+      "madde": "114/1",
+      "lean_module": "TrLaw/Acts/VUK213KDV3065.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Vergi alacağının doğduğu takvim yılını takip eden yılın başından başlayarak beş yıl içinde tarh ve mükellefe tebliğ edilmeyen vergiler zamanaşımına uğrar.",
+      "sha256": "7e9b838e5c1f99b8b3b8e127d6c689cb4c96280e5ff56056c800aff4c111a246"
+    },
+    {
+      "kanun_no": "3065",
+      "madde": "28",
+      "lean_module": "TrLaw/Acts/VUK213KDV3065.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Katma değer vergisi oranı vergiye tabi her bir işlem için %10'dur; Cumhurbaşkanı bu oranı dört katına kadar artırmaya, %1'e kadar indirmeye yetkilidir.",
+      "sha256": "a2cdeb6b25434e1bd38f2b4e312e4b8dc9cfaedc8ec768bab2dd50974b6ec4f4"
+    },
+    {
+      "kanun_no": "5846",
+      "madde": "31",
+      "lean_module": "TrLaw/Acts/FSEK5846TKHK6502.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5846&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Resmen yayımlanan veya ilan olunan kanun, Cumhurbaşkanlığı kararnamesi, yönetmelik, tebliğ, genelge ve kazai kararların çoğaltılması, yayılması, işlenmesi veya herhangi bir suretle bunlardan faydalanma serbesttir.",
+      "sha256": "8ec37d7bb37e14b6bbc731ff895dd71c41409be38a024231e3dcdc751a29482e"
+    },
+    {
+      "kanun_no": "6502",
+      "madde": "48/4",
+      "lean_module": "TrLaw/Acts/FSEK5846TKHK6502.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6502&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Tüketici, ondört gün içinde herhangi bir gerekçe göstermeksizin ve cezai şart ödemeksizin sözleşmeden cayma hakkına sahiptir.",
+      "sha256": "d5bf70f52ac98f1b4b082be71046ea7efef05bf2dbb38141c47dde9b482b42e4"
+    }
+  ]
+}

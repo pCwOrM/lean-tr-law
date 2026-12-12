@@ -117,19 +117,23 @@
 
   <section class="kpi-row">
     <div class="kpi">
-      <div class="val" id="kpiThms">116</div>
-      <div class="lbl" id="lblThms">Doğrulanmış Lean 4 Teoremi (41 Özgün TR + 75 CC0, 0 sorry)</div>
+      <div class="val" id="kpiThms">249</div>
+      <div class="lbl" id="lblThms">Doğrulanmış Lean 4 Teoremi (174 Özgün TR + 75 CC0, 0 sorry)</div>
     </div>
     <div class="kpi teal">
-      <div class="val" id="kpiFiles">21</div>
+      <div class="val" id="kpiFiles">29</div>
       <div class="lbl" id="lblFiles">Derlenen Lean 4 Modülü (Sıfır Mathlib)</div>
     </div>
     <div class="kpi">
-      <div class="val">16 / 16</div>
+      <div class="val" id="kpiAxioms">47 / 47</div>
       <div class="lbl" id="lblAxioms">Standart Aksiyom Denetimi (#print axioms)</div>
     </div>
     <div class="kpi teal">
-      <div class="val" id="kpiSha">a4162da4</div>
+      <div class="val" id="kpiNC">12 / 12 · 52 / 52</div>
+      <div class="lbl" id="lblNC">Negatif Kontrol &amp; Altın Vektör Eşitliği</div>
+    </div>
+    <div class="kpi">
+      <div class="val" id="kpiSha">2880b28b</div>
       <div class="lbl" id="lblSha">Külliyat SHA-256 Mührü</div>
     </div>
   </section>
@@ -189,6 +193,34 @@
       <textarea id="lawTxt" oninput="evalParser()">MADDE 18 - (1) Diğer kanunlarda yer alan hükümler saklı kalmak kaydıyla, 9 uncu maddenin beşinci fıkrasında öngörülen bildirim yükümlülüğünü yerine getirmeyenler hakkında idari para cezası uygulanır.</textarea>
       <div class="out-box" id="outParser"></div>
     </div>
+
+    <!-- 5. Labor Law 4857 Simulator -->
+    <div class="card">
+      <h2 id="hLabor">5. 4857 İş Kanunu İhbar &amp; Yıllık İzin Doğrulayıcı (IsKanunu4857.lean)</h2>
+      <p class="desc" id="dLabor">m.17 ihbar süreleri, m.53 yaş tabanı (18 altı / 50 üstü en az 20 gün) ve yeraltı +4 gün kuralı.</p>
+      <label for="iskMonths">Kıdem (Ay)</label>
+      <input type="number" id="iskMonths" min="0" max="600" value="24" oninput="evalLabor()">
+      <label for="iskAge">İşçi Yaşı</label>
+      <input type="number" id="iskAge" min="15" max="80" value="51" oninput="evalLabor()">
+      <label><input type="checkbox" id="iskUnderground" onchange="evalLabor()"> Yeraltı İşinde Çalışıyor (+4 gün)</label>
+      <div class="out-box" id="outLabor"></div>
+    </div>
+
+    <!-- 6. AY m.90/5 & m.148/3 Individual Application Simulator -->
+    <div class="card">
+      <h2 id="hM90">6. AY m.90/5 × AİHS &amp; 30 Gün Bireysel Başvuru (AnayasaM90AIHS.lean)</h2>
+      <p class="desc" id="dM90">4-değerli açık doku mantığı (<code>Hukum</code>): eksik olgu ve ölçülülük takdiri asla ihlale çökmez.</p>
+      <label for="m90Exhaust">Olağan Kanun Yolları Tüketildi mi?</label>
+      <select id="m90Exhaust" onchange="evalM90()">
+        <option value="true" selected>Evet (Tüketildi)</option>
+        <option value="false">Hayır (Tüketilmedi)</option>
+        <option value="none">Belirsiz (Eksik Olgu)</option>
+      </select>
+      <label for="m90Days">Öğrenmeden İtibaren Geçen Gün</label>
+      <input type="number" id="m90Days" min="0" max="120" value="22" oninput="evalM90()">
+      <label><input type="checkbox" id="m90OpenTex" checked onchange="evalM90()"> AY m.13 Ölçülülük Yargısal Takdiri Gerektiriyor</label>
+      <div class="out-box" id="outM90"></div>
+    </div>
   </div>
 
   <section class="card" style="margin-bottom:18px;">
@@ -201,6 +233,7 @@
       <div class="member"><strong><a href="https://huggingface.co/boun-tabilab" target="_blank" style="color:var(--gold);">boun-tabilab</a></strong><br><span style="color:#CBD5E1;font-weight:400;font-size:0.82rem;">TabiBERT (Apache-2.0), GNACT, PosUD-BOUN/IMST, MultiNLI-TR</span></div>
       <div class="member"><strong><a href="https://github.com/lexifina/lean-us-law" target="_blank" style="color:var(--teal);">lexifina/lean-us-law</a></strong><br><span style="color:#CBD5E1;font-weight:400;font-size:0.82rem;">Evrensel 13 Dosyalık Hukuk Çekirdeği (CC0-1.0)</span></div>
       <div class="member"><strong><a href="https://github.com/richardsondx/lean-canadian-law" target="_blank" style="color:var(--teal);">richardsondx/lean-canadian-law</a></strong><br><span style="color:#CBD5E1;font-weight:400;font-size:0.82rem;">Kesin Rasyonel &amp; Alıntı Desenleri (MIT)</span></div>
+      <div class="member"><strong><a href="https://github.com/mfurkanakinci/lean-turkish-law" target="_blank" style="color:var(--gold);">mfurkanakinci/lean-turkish-law</a></strong><br><span style="color:#CBD5E1;font-weight:400;font-size:0.82rem;">Negatif Kontrol &amp; Kaynak Çıpa Kıyaslaması (MIT)</span></div>
     </div>
   </section>
 
@@ -308,11 +341,13 @@ function toggleLang() {
     ? "Saf Core Lean 4 (v4.21.0, sıfır Mathlib, 0 sorry), Güneş Dili deterministik Türkçe morfoloji ayrıştırıcısı ve Sabit-Depolamalı (O(1) / 24-Bayt) WERR mimarisiyle Kelsen normlar hiyerarşisi, AYM m.153/3 ertelemeli iptal takibi ve kesin rasyonel hukuk matematiği."
     : "Pure Core Lean 4 (v4.21.0, zero Mathlib, 0 sorry), Gunes Dili deterministic Turkish morphology parser, and Constant-Storage (O(1) / 24-Byte) WERR routing for Kelsen norm hierarchy, Constitutional Court Art. 153(3) deferred annulments, and float-free statutory math.";
   document.getElementById("lblThms").textContent = tr
-    ? "Doğrulanmış Lean 4 Teoremi (41 Özgün TR + 75 CC0, 0 sorry)" : "Verified Lean 4 Theorems (41 Original TR + 75 CC0, 0 sorry)";
+    ? "Doğrulanmış Lean 4 Teoremi (174 Özgün TR + 75 CC0, 0 sorry)" : "Verified Lean 4 Theorems (174 Original TR + 75 CC0, 0 sorry)";
   document.getElementById("lblFiles").textContent = tr
     ? "Derlenen Lean 4 Modülü (Sıfır Mathlib)" : "Lean 4 Modules Compiled (Zero Mathlib)";
   document.getElementById("lblAxioms").textContent = tr
     ? "Standart Aksiyom Denetimi (#print axioms)" : "Standard Axiom Audit (#print axioms)";
+  document.getElementById("lblNC").textContent = tr
+    ? "Negatif Kontrol & Altın Vektör Eşitliği" : "Negative Controls & Golden Parity";
   document.getElementById("lblSha").textContent = tr
     ? "Külliyat SHA-256 Mührü" : "Corpus SHA-256 Seal";
   document.getElementById("hKelsen").textContent = tr
@@ -323,6 +358,10 @@ function toggleLang() {
     ? "3. TCK m.31 Yaş Izgarası & Kesin Kesir Hesabı (TCK5237.lean)" : "3. Penal Code Art. 31 Age Grid & Rational Math (TCK5237.lean)";
   document.getElementById("hParser").textContent = tr
     ? "4. Güneş Dili Türkçe Hukuk Ayrıştırıcı (gunes_tr_law_parser.py)" : "4. Gunes Dili Turkish Legal Parser (gunes_tr_law_parser.py)";
+  document.getElementById("hLabor").textContent = tr
+    ? "5. 4857 İş Kanunu İhbar & Yıllık İzin Doğrulayıcı (IsKanunu4857.lean)" : "5. Labor Law 4857 Notice & Leave Verifier (IsKanunu4857.lean)";
+  document.getElementById("hM90").textContent = tr
+    ? "6. AY m.90/5 × AİHS & 30 Gün Bireysel Başvuru (AnayasaM90AIHS.lean)" : "6. Art. 90/5 ECHR & 30-Day Application Verifier (AnayasaM90AIHS.lean)";
   document.getElementById("hRefs").textContent = tr
     ? "Kaynakça ve Açık Bilim Teşekkürleri" : "References & Open-Science Acknowledgments";
   document.getElementById("hTeam").textContent = tr
@@ -334,14 +373,55 @@ function toggleLang() {
     : "ITouch Systems (Cukurova University Technopark) · Law is not guessed; it is proved.";
 }
 
+function evalLabor() {
+  const months = Math.max(0, parseInt(document.getElementById("iskMonths").value || "0", 10));
+  const age = Math.max(15, parseInt(document.getElementById("iskAge").value || "15", 10));
+  const ug = document.getElementById("iskUnderground").checked;
+  const ihbar = months < 6 ? 14 : (months < 18 ? 28 : (months < 36 ? 42 : 56));
+  const years = Math.floor(months / 12);
+  let izin = 0;
+  if (years >= 1) {
+    let base = years <= 5 ? 14 : (years < 15 ? 20 : 26);
+    if (age <= 18 || age >= 50) base = Math.max(base, 20);
+    izin = base + (ug ? 4 : 0);
+  }
+  document.getElementById("outLabor").textContent =
+    `4857 m.17 İhbar Süresi: ${ihbar} gün (${ihbar/7} hafta)\n4857 m.53 Yıllık İzin (${years} tam yıl, yaş ${age}): ${izin} gün\nTeoremler: ihbar_monoton & yillikIzin_ust_sinir_30 (0 sorry)`;
+}
+
+function evalM90() {
+  const exh = document.getElementById("m90Exhaust").value;
+  const days = Math.max(0, parseInt(document.getElementById("m90Days").value || "0", 10));
+  const openTex = document.getElementById("m90OpenTex").checked;
+  const box = document.getElementById("outM90");
+  if (exh === "none") {
+    box.className = "out-box";
+    box.textContent = "HÜKÜM: belirsiz (.eksikOlgu)\nOlağan kanun yollarının tüketilip tüketilmediği belirsiz; ihlale çökmez.\nTeorem: m148_eksik_olgu_ihlal_olmaz";
+  } else if (exh === "false") {
+    box.className = "out-box warn";
+    box.textContent = "HÜKÜM: ihlal (Kabul Edilemezlik)\nAY m.148/3: Olağan kanun yolları tüketilmemiş.\nTeorem: m148_ic_hukuk_tukenmezse_ihlal";
+  } else if (days > 30) {
+    box.className = "out-box warn";
+    box.textContent = `HÜKÜM: ihlal (Süre Aşımı: ${days} > 30 gün)\n6216 s.K. m.47/5: 30 günlük süre aşılmış.\nTeorem: m148_30_gun_asimi_ihlal`;
+  } else if (openTex) {
+    box.className = "out-box";
+    box.textContent = "HÜKÜM: belirsiz (.acikDoku)\nAY m.13 ölçülülük denetimi yargısal takdir alanındadır (L4 sınırı korunur).\nTeorem: m148_acik_doku_asla_ihlal_degil";
+  } else {
+    box.className = "out-box";
+    box.textContent = "HÜKÜM: saglandi\nAY m.148/3 şekli kabul edilebilirlik şartları sağlandı.\nTeorem: m148_suresinde_ve_acik_saglandi";
+  }
+}
+
 fetch("verified_metrics.json").then(r => r.ok ? r.json() : null).then(d => {
   if (!d) return;
   document.getElementById("kpiThms").textContent = d.total_theorems;
   document.getElementById("kpiFiles").textContent = d.files_checked;
+  document.getElementById("kpiAxioms").textContent = `${d.verified_axiom_checks} / ${d.verified_axiom_checks}`;
+  document.getElementById("kpiNC").textContent = `${d.negative_controls_passed} / ${d.negative_controls_total} · ${d.golden_vectors_passed} / ${d.golden_vectors_total}`;
   document.getElementById("kpiSha").textContent = d.corpus_sha256.slice(0, 8);
 }).catch(() => {});
 
-evalHierarchy(); evalAYM(); evalTCK(); evalParser();
+evalHierarchy(); evalAYM(); evalTCK(); evalParser(); evalLabor(); evalM90();
 </script>
 </body>
 </html>

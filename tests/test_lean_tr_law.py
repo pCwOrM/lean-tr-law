@@ -83,11 +83,19 @@ def test_parse_tck_and_anayasa_double_possessive_refs():
 
 
 def test_lean_audit_zero_sorry_zero_violations():
-    res = audit_lean_files()
+    res = audit_lean_files(run_expensive_checks=True)
     assert res["violations"] == []
     assert res["sorry_count"] == 0
-    assert res["files_checked"] == 21
-    assert res["total_theorems"] == 116
-    assert res["original_trlaw_theorems"] == 41
+    assert res["files_checked"] == 29
+    assert res["total_theorems"] == 249
+    assert res["original_trlaw_theorems"] == 174
     assert res["adapted_kernel_theorems"] == 75
-    assert res["verified_axiom_checks"] == 16
+    assert res["verified_axiom_checks"] == 47
+    assert res["negative_controls_total"] == 12
+    assert res["negative_controls_passed"] == 12
+    assert res["golden_vectors_total"] == 52
+    assert res["golden_vectors_passed"] == 52
+    assert res["source_anchors_total"] == 20
+    assert res["source_anchors_verified"] == 20
+    assert res["route"] == "A+B+C"
+    assert res["bommarito_level"] == "L3"

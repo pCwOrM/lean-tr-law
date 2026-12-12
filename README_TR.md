@@ -1,18 +1,22 @@
 # lean-tr-law
 
-**Türk Mevzuatının Saf Core Lean 4 Üzerinde Makine Onaylı Biçimsel Doğrulaması**
+**Türk Mevzuatının Saf Core Lean 4 Üzerinde Makine Onaylı Biçimsel Doğrulaması (Rota A+B+C, Bommarito L3)**
 
 [![Lisans: Apache-2.0](https://img.shields.io/badge/Lisans-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Sıfır_Mathlib)-purple.svg)](lean-toolchain)
-[![Doğrulanmış Teorem: 116](https://img.shields.io/badge/Doğrulanmış_Teorem-116_(41_Özgün_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
+[![Doğrulanmış Teorem: 249](https://img.shields.io/badge/Doğrulanmış_Teorem-249_(174_Özgün_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
+[![Rota: A+B+C | L3](https://img.shields.io/badge/Rota-A%2BB%2BC_(Bommarito_L3)-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
+[![Negatif Kontrol: 12/12](https://img.shields.io/badge/Negatif_Kontrol-12%2F12_Reddedildi-10b981.svg)](NegativeControls)
 [![Canlı Portal](https://img.shields.io/badge/GitHub_Pages-Etkileşimli_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
 [![English README](https://img.shields.io/badge/Lang-English_README-C8933B.svg)](README.md)
 
-`lean-tr-law`, Türk mevzuatını istatistiksel LLM tahminlerine bırakmak yerine doğrudan **Core Lean 4 tip kuramı çekirdeği** (`0 sorry`, `0` özel aksiyom, sıfır Mathlib) tarafından derlenip kanıtlanan biçimsel bir mantık ve O(1) yapı grafı olarak modeller.
+`lean-tr-law`, Türk mevzuatını istatistiksel LLM tahminlerine bırakmak yerine doğrudan **Core Lean 4 tip kuramı çekirdeği** (`0 sorry`, `0` özel aksiyom, `0` `native_decide`, sıfır Mathlib) tarafından derlenip kanıtlanan biçimsel bir mantık, O(1) yapı grafı, evrensel L3 hesaplayıcıları ve sınırlı Rota C açık doku mantığı olarak modeller.
 
-> **Etkileşimli Web Portalı:** [https://pcworm.github.io/lean-tr-law/](https://pcworm.github.io/lean-tr-law/)  
-> **Teknoloji Külliyatı ve Kaynakça:** [https://pcworm.github.io/lean-tr-law/ecosystem.html](https://pcworm.github.io/lean-tr-law/ecosystem.html)  
-> **İngilizce Dokümantasyon:** [README.md](README.md)
+* Resmî Mevzuat Kaynakları (FSEK m.31): `mevzuat.gov.tr` ve `resmigazete.gov.tr` (5846 sayılı FSEK m.31 gereği telif dışı resmî metinler), [data/source_anchors.json](data/source_anchors.json) içinde **20/20 SHA-256 birebir kaynak çıpası** ile mühürlenmiştir.
+* Kapsam Sınırı ve Tekrarlanabilirlik: [WHAT_LEAN_PROVES.md](WHAT_LEAN_PROVES.md) | [REPRODUCE.md](REPRODUCE.md)
+* Etkileşimli Web Portalı: [https://pcworm.github.io/lean-tr-law/](https://pcworm.github.io/lean-tr-law/)
+* Teknoloji Külliyatı ve Kaynakça: [https://pcworm.github.io/lean-tr-law/ecosystem.html](https://pcworm.github.io/lean-tr-law/ecosystem.html)
+* İngilizce Dokümantasyon: [README.md](README.md)
 
 ---
 
@@ -21,43 +25,51 @@
 ```bash
 git clone https://github.com/pCwOrM/lean-tr-law.git && cd lean-tr-law
 lake build
+lake build trlaw_eval
 lake env lean TrLaw/Verify.lean
 python tools/lean_audit.py
 python -m pytest tests -v
-python tools/data_connectors.py --sample-morfagen 2026 --limit 3
 ```
 
 **Gözlemlenen Çıktı (`tools/lean_audit.py`):**
 ```text
-Files: 21 | Total: 116 (41 original TR + 75 adapted CC0) | Axiom checks: 16 | Violations: 0
+Files: 29 | Total: 249 (174 original TR + 75 adapted CC0) | Axiom checks: 47 | NegControls: 12/12 | Golden: 52/52 | Anchors: 20/20 | Violations: 0
 ```
 
 ---
 
-## Mimari Bileşenler
+## Mimari: Rota A+B+C (Kıta Avrupası Hukuku + Güneş Dili + WERR)
 
-1. **Evrensel Mantık Çekirdeği (`TrLaw/Logic/`):** `lexifina/lean-us-law` (`CC0-1.0`) temelinden uyarlanan 13 sıfır-Mathlib modülü; deontik tutarlılık, 1D Helly sınır uyumu, üç dereceli yorum (`Sound` / `Drafting` / `Genuine`) ve sonlu ızgarada evrensel doğrulama (`GLaw`).
-2. **Özgün Türk Hukuku Uzantıları (`TrLaw/Logic/`):**
+1. Evrensel Mantık Çekirdeği (`TrLaw/Logic/`): `lexifina/lean-us-law` (`CC0-1.0`, `75` teorem) temelinden uyarlanan 13 sıfır-Mathlib modülü; deontik tutarlılık, 1D Helly sınır uyumu, üç dereceli yorum ve sonlu ızgarada evrensel doğrulama.
+2. Özgün Türk Hukuku ve Rota C Uzantıları (`TrLaw/Logic/` & `TrLaw/Struct/`):
    - `Hierarchy.lean`: 6 kademeli Kelsen Türk Normlar Hiyerarşisi (`Anayasa > AY m.90/5 > Kanun / OHAL CBK > Olağan CBK > Yönetmelik > Tebliğ`).
-   - `AYM.lean`: Anayasa Mahkemesi m.153/3 ertelemeli iptal zaman motoru (`≤ 366` gün); yeni düzenleme yapılmazsa yürürlük gününde doğacak açık kanun boşluğu (`Gap`) tanığını otomatik üretir.
+   - `AYM.lean`: Anayasa Mahkemesi m.153/3 ertelemeli iptal zaman motoru (`<= 366` gün); açık kanun boşluğu (`Gap`) tanığı ve onarım ispatları.
    - `DeonticTR.lean`: 5 Türkçe kanuni istisna/karine operatörü (`saklı kalmak kaydıyla`, `bakılmaksızın`, `aksine hüküm bulunmadıkça`, `istisna`, `sayılır`) ve sıfır-float kesin rasyonel kesirler (`RatTR`).
-3. **O(1) Yapısal Mevzuat Grafı (`TrLaw/Struct/Basic.lean`):** `idx : Option Nat` pozisyon tanığıyla `Kanun → Madde → Fıkra → Bent` atıflarını sabit zamanda doğrular (`Atif.tum_saglam`).
-4. **3 Faz 1 Pilot Kanunu (`TrLaw/Acts/`):**
+   - `OpenTexture.lean`: 4-değerli kanıt-taşıyan hüküm tipi (`saglandi`, `ihlal`, `belirsiz (.acikDoku | .eksikOlgu | .normBoslugu)`, `catisma`) ve sonlu yorum uzayı değerlendiricisi (`yorumUzayiDegerlendir`).
+   - `Struct/Basic.lean`: `idx : Option Nat` pozisyon tanığıyla O(1) atıf doğrulama (`Atif.tum_saglam`).
+3. Dokuz Kanun Modülü (`TrLaw/Acts/`, Çekirdek Uzantılarla Birlikte `174` Özgün TR Teoremi):
    - `Anayasa1982.lean`: m.11, m.90/5, m.104/17, m.153/3 hiyerarşi ve 270 günlük AYM erteleme boşluğu/onarım ispatları.
-   - `KVKK6698.lean`: 6698 sayılı Kanunun 33 ana + 3 geçici maddesi, 2024 (7499 s.K.) `m.9` zaman çizelgesi, O(1) `m.18/1-(a)-(d)` atıfları, `72 saat / 5 iş günü / 30 gün` süre ızgarası ve Helly 1D ceza sınırları.
-   - `TCK5237.lean`: TCK m.31 yaş aralıklarının (`[0,12)`, `[12,15)`, `[15,18)`, `[18,∞)`) tüm doğal sayılar için boşluksuz/çelişkisiz olduğunun `by decide` ispatı, hatalı `< 12` / `>= 13` taslağında `[12]` boşluğunun otomatik keşfi ve kesin rasyonel ceza kesirleri (`1/6`, `1/3`, `1/2`).
-5. **Güneş Dili Ayrıştırıcısı & Çift Kanallı Veri Bağlayıcıları (`tools/`):**
-   - `gunes_tr_law_parser.py`: Deterministik `O(L)` Türkçe morfo-semantik ayrıştırıcı ve Lean 4 kod üreticisi.
-   - `data_connectors.py`: **Kanal A** (`resmigazete.gov.tr` / `mevzuat.gov.tr` FSEK m.31 + `TabiBERT` Apache-2.0) ve **Kanal B** (doğrudan `morfagen/ResmiGazete_Jsonl`, `morfagen/Morfagen_TBMM_Tutanak`, `boun-tabilab/turkish_parliamentary_data`, `PosUD-BOUN`, `PosUD-IMST`, `MultiNLI-TR` bağlayıcıları).
+   - `AnayasaM90AIHS.lean`: AY m.90/5 temel hak antlaşmalarının kanunlara üstünlüğü, AY m.15/2 × AİHS m.15/2 × ICCPR m.4/2 dokunulmaz çekirdek haklar örtüşmesi, AY m.148/3 30 günlük bireysel başvuru değerlendiricisi ve 16 hücreli parametrik yorum uzayı.
+   - `KVKK6698.lean`: 36 maddelik Kanun yapısı, 2024 (7499 s.K.) `m.9` zaman çizelgesi, O(1) `m.18/1-(a)-(d)` atıfları, 72 saat / 5 iş günü / 30 gün ızgarası ve Helly 1D ceza sınırları.
+   - `TCK5237.lean`: TCK m.31 yaş aralıkları (`[0,12)`, `[12,15)`, `[15,18)`, `[18,∞)`), hatalı taslakta `[12]` boşluğu keşfi ve kesin rasyonel ceza kesirleri.
+   - `IsKanunu4857.lean`: İhbar süreleri (`m.17`), yıllık izin tabanları ve yeraltı +4 günü (`m.53`), fazla mesai (`m.41`), 1475 s.K. m.14 kıdem tavanı ve m.26 hak düşürücü süre + `haklı neden` açık dokusu.
+   - `TBK6098.lean`: Genel/özel zamanaşımı (`m.146`, `m.147`, `m.72`), kesin rasyonel m.344 kira artış tavanı (`min sozlesmeOrani tufe12`), m.28 gabin ve m.162-167 müteselsil rücu korunumu.
+   - `TTK6102.lean`: A.Ş. genel kurul nisapları (`m.418`, `m.421`), 10 yıllık defter saklama (`m.82`) ve 5. Kitap Deniz Ticareti (`m.1186` taşıyan SDR tavanı, `m.1188` 1 yıllık zamanaşımı, `m.1286` çatma açık dokusu).
+   - `VUK213KDV3065.lean`: VUK m.114/253 5 yıllık sürelerin TTK m.82 (10 yıl) altında kapsanması, m.344 vergi ziyaı katsayıları ve KDV m.28 kesin rasyonel oranları (`%1`, `%10`, `%20`).
+   - `FSEK5846TKHK6502.lean`: FSEK m.27 (70 yıl) ve m.31 resmî mevzuat serbestisi; TKHK m.48 mesafeli sözleşme cayma hakkı (`14` / `365` gün) ve m.10/12 ayıp karinesi.
+4. Negatif Kontroller, Çapraz Eşitlik ve Deterministik Ayrıştırıcı:
+   - `NegativeControls/NC01..NC12`: Lean 4 çekirdeğinin reddettiği 12 kasıtlı yanlış iddia (`12/12` CI doğrulamalı).
+   - `TrLaw/Eval.lean` + `tools/verify_golden.py`: `lake exe trlaw_eval` ikilisi ile Python arasında **52/52** altın vektör eşitliği.
+   - `tools/gunes_tr_law_parser.py` & `tools/data_connectors.py`: Deterministik `O(L)` Türkçe ayrıştırıcı + Kanal A (`mevzuat.gov.tr` / `resmigazete.gov.tr` + `TabiBERT`) ve Kanal B (`morfagen` + `boun-tabilab`) bağlayıcıları.
 
 ---
 
 ## 3-Katmanlı Open-Core Lisanslama ve Ekip
 
-- **Açık Çekirdek ve Pilot Mevzuat (bu depo):** `Apache-2.0` ([LICENSE](LICENSE) ve [NOTICE](NOTICE)).
-- **Kurumsal Çalışma Zamanı & Sektör Paketleri:** `ITouch Systems` Ticari / `BSL 1.1` (Sabit-Depolamalı `O(1) / 24-Bayt` WERR yönlendirme, tam Güneş Dili motoru, canlı Resmî Gazete / AYM API, Werracle kurumsal uyum).
-- **Hak Sahibi ve Tek Kurum:** `ITouch Systems (Çukurova Üniversitesi Teknokent)`
-- **İletişim:** `ask@answerr.me`
+- Açık Çekirdek ve Pilot Mevzuat (bu depo): `Apache-2.0` ([LICENSE](LICENSE) ve [NOTICE](NOTICE)).
+- Kurumsal Çalışma Zamanı & Sektör Paketleri: `ITouch Systems` Ticari / `BSL 1.1` (Sabit-Depolamalı `O(1) / 24-Bayt` WERR yönlendirme, tam Güneş Dili motoru, canlı Resmî Gazete / AYM API, Werracle kurumsal uyum).
+- Hak Sahibi ve Tek Kurum: `ITouch Systems (Cukurova University Technopark)`
+- İletişim: `ask@answerr.me`
 
 **Proje Ekibi:**
 - Volkan Dağlı
@@ -72,9 +84,10 @@ Files: 21 | Total: 116 (41 original TR + 75 adapted CC0) | Axiom checks: 16 | Vi
 
 ## Kaynakça ve Teşekkür
 
-Bu çalışmanın veri, dil modeli ve biçimsel hukuk mantığı temellerine açık bilim ruhuyla katkı sağlayan tüm topluluklara ve araştırmacılara gönülden teşekkür ederiz:
+Bu çalışmanın veri, dil modeli, kıyaslama ve biçimsel hukuk mantığı temellerine açık bilim ruhuyla katkı sağlayan tüm topluluklara ve araştırmacılara teşekkür ederiz:
 
-- **[morfagen](https://huggingface.co/morfagen):** 2005-2026 dönemini kapsayan 84.507 maddelik [`morfagen/ResmiGazete_Jsonl`](https://huggingface.co/datasets/morfagen/ResmiGazete_Jsonl), [`morfagen/ResmiGazete`](https://huggingface.co/datasets/morfagen/ResmiGazete), [`morfagen/ResmiGazete_PDF`](https://huggingface.co/datasets/morfagen/ResmiGazete_PDF), 1,4 milyon sayfalık [`morfagen/Morfagen_TBMM_Tutanak`](https://huggingface.co/datasets/morfagen/Morfagen_TBMM_Tutanak) (1937-2024) ve [`morfagen/OngunOCR`](https://huggingface.co/spaces/morfagen/OngunOCR) arşivlerini titizlikle derleyip açık bilime sundukları için teşekkür ederiz.
-- **[boun-tabilab](https://huggingface.co/boun-tabilab) (Boğaziçi Üniversitesi TABILAB):** Türkçe uzun-bağlam temel modeli [`boun-tabilab/TabiBERT`](https://huggingface.co/boun-tabilab/TabiBERT) (`arXiv:2512.23065`, Apache-2.0), [`boun-tabilab/turkish_parliamentary_data`](https://huggingface.co/datasets/boun-tabilab/turkish_parliamentary_data) (GNACT), [`PosUD-BOUN`](https://huggingface.co/datasets/boun-tabilab/PosUD-BOUN), [`PosUD-IMST`](https://huggingface.co/datasets/boun-tabilab/PosUD-IMST), [`MultiNLI-TR`](https://huggingface.co/datasets/boun-tabilab/MultiNLI-TR), [`SNLI-TR`](https://huggingface.co/datasets/boun-tabilab/SNLI-TR) ve [`Scifact-TR`](https://huggingface.co/datasets/boun-tabilab/Scifact-TR) kaynakları için teşekkür ederiz.
-- **[lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) (`CC0-1.0`):** `TrLaw/Logic/` altındaki 13 dosyalık evrensel soyut hukuk mantığı çekirdeği (`75` uyarlanmış `0 sorry` teorem) için teşekkür ederiz.
-- **[richardsondx/lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (`MIT`):** Kayan noktasız kesin rasyonel kesir (`num/den`) ve birebir resmi metin alıntısı doğrulama desenleri için teşekkür ederiz.
+- [morfagen](https://huggingface.co/morfagen): [`morfagen/ResmiGazete_Jsonl`](https://huggingface.co/datasets/morfagen/ResmiGazete_Jsonl) (2005-2026, 84.507 kayıt), [`morfagen/ResmiGazete`](https://huggingface.co/datasets/morfagen/ResmiGazete), [`morfagen/ResmiGazete_PDF`](https://huggingface.co/datasets/morfagen/ResmiGazete_PDF), [`morfagen/Morfagen_TBMM_Tutanak`](https://huggingface.co/datasets/morfagen/Morfagen_TBMM_Tutanak) (1937-2024, 1,4M sayfa) ve [`morfagen/OngunOCR`](https://huggingface.co/spaces/morfagen/OngunOCR) arşivleri için.
+- [boun-tabilab](https://huggingface.co/boun-tabilab) (Boğaziçi Üniversitesi TABILAB): [`boun-tabilab/TabiBERT`](https://huggingface.co/boun-tabilab/TabiBERT) (`arXiv:2512.23065`, Apache-2.0), [`boun-tabilab/turkish_parliamentary_data`](https://huggingface.co/datasets/boun-tabilab/turkish_parliamentary_data) (GNACT), [`PosUD-BOUN`](https://huggingface.co/boun-tabilab/PosUD-BOUN), [`PosUD-IMST`](https://huggingface.co/boun-tabilab/PosUD-IMST), [`MultiNLI-TR`](https://huggingface.co/boun-tabilab/MultiNLI-TR), [`SNLI-TR`](https://huggingface.co/boun-tabilab/SNLI-TR) ve [`Scifact-TR`](https://huggingface.co/boun-tabilab/Scifact-TR) kaynakları için.
+- [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) (`CC0-1.0`): `TrLaw/Logic/` altındaki 13 dosyalık evrensel soyut hukuk mantığı çekirdeği (`75` uyarlanmış `0 sorry` teorem) için.
+- [richardsondx/lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (`MIT`): Kayan noktasız kesin rasyonel kesir (`num/den`) ve birebir resmi metin alıntısı doğrulama desenleri için.
+- [mfurkanakinci/lean-turkish-law](https://github.com/mfurkanakinci/lean-turkish-law) (`MIT`): Negatif kontroller, kaynak SHA-256 çıpaları ve sınırlı dört değerli açık doku sınırları alanındaki açık bilim kıyaslama pratikleri için.

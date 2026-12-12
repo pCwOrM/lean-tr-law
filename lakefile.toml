@@ -1,6 +1,10 @@
 name = "lean-tr-law"
-version = "0.1.0"
+version = "0.2.0"
 defaultTargets = ["TrLaw"]
 
 [[lean_lib]]
 name = "TrLaw"
+
+[[lean_exe]]
+name = "trlaw_eval"
+root = "TrLaw.Eval"

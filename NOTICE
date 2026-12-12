@@ -48,3 +48,9 @@ Third-Party & Upstream Attributions:
    - boun-tabilab (https://huggingface.co/boun-tabilab):
      TabiBERT (arXiv:2512.23065, Apache-2.0), turkish_parliamentary_data (GNACT),
      PosUD-BOUN, PosUD-IMST, MultiNLI-TR, SNLI-TR, and Scifact-TR.
+
+4. Turkish Formal-Law Peer Ecosystem (Acknowledgments)
+   We gratefully acknowledge mfurkanakinci/lean-turkish-law (MIT License,
+   https://github.com/mfurkanakinci/lean-turkish-law) for open-science
+   benchmarks and best practices in negative-control fixtures, source-anchor
+   pinning, and bounded four-valued open-texture boundaries.
