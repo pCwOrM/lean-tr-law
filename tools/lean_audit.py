@@ -29,6 +29,7 @@ TRLAW_DIR = REPO_ROOT / "TrLaw"
 NC_DIR = REPO_ROOT / "NegativeControls"
 ANCHORS_JSON = REPO_ROOT / "data" / "source_anchors.json"
 OUT_JSON = REPO_ROOT / "docs" / "verified_metrics.json"
+CATALOG_JSON = REPO_ROOT / "docs" / "theorem_catalog.json"
 
 try:
     from tools.verify_golden import verify_golden_vectors
@@ -51,6 +52,7 @@ ORIGINAL_TRLAW_MARKERS = (
     "AYM.lean",
     "DeonticTR.lean",
     "OpenTexture.lean",
+    "AlgebraicLaw.lean",
     "TrLaw/Eval.lean",
     "TrLaw/Struct/",
     "TrLaw/Acts/",
@@ -123,6 +125,7 @@ def audit_lean_files(run_expensive_checks: bool = True) -> Dict[str, Any]:
     total_theorems = 0
     original_trlaw_theorems = 0
     adapted_kernel_theorems = 0
+    catalog_items: List[Dict[str, Any]] = []
     hasher = hashlib.sha256()
 
     for lf in lean_files:
@@ -136,13 +139,24 @@ def audit_lean_files(run_expensive_checks: bool = True) -> Dict[str, Any]:
             if pat.search(clean):
                 violations.append(f"{rel}: forbidden token `{label}`")
 
-        thms = THEOREM_RE.findall(clean)
-        per_file[rel] = len(thms)
-        total_theorems += len(thms)
-        if any(m in rel for m in ORIGINAL_TRLAW_MARKERS):
-            original_trlaw_theorems += len(thms)
+        is_orig = any(m in rel for m in ORIGINAL_TRLAW_MARKERS)
+        mod_name = rel[:-5].replace("/", ".")
+        matches = list(THEOREM_RE.finditer(clean))
+        per_file[rel] = len(matches)
+        total_theorems += len(matches)
+        if is_orig:
+            original_trlaw_theorems += len(matches)
         else:
-            adapted_kernel_theorems += len(thms)
+            adapted_kernel_theorems += len(matches)
+        for m in matches:
+            line_no = clean[:m.start()].count("\n") + 1
+            catalog_items.append({
+                "name": m.group(1),
+                "module": mod_name,
+                "file": rel,
+                "line": line_no,
+                "origin": "original_trlaw" if is_orig else "adapted_cc0",
+            })
 
     verify_out = subprocess.run(
         ["lake", "env", "lean", "TrLaw/Verify.lean"],
@@ -223,13 +237,29 @@ def audit_lean_files(run_expensive_checks: bool = True) -> Dict[str, Any]:
         ],
         "per_file_theorems": per_file,
         "corpus_sha256": hasher.hexdigest(),
+        "catalog": catalog_items,
     }
 
 
 def main() -> int:
     res = audit_lean_files(run_expensive_checks=True)
+    catalog_items = res.pop("catalog", [])
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    CATALOG_JSON.write_text(
+        json.dumps(
+            {
+                "repo": "pCwOrM/lean-tr-law",
+                "total_theorems": res["total_theorems"],
+                "original_trlaw_theorems": res["original_trlaw_theorems"],
+                "adapted_kernel_theorems": res["adapted_kernel_theorems"],
+                "theorems": catalog_items,
+            },
+            indent=2,
+            ensure_ascii=False,
+        ) + "\n",
+        encoding="utf-8",
+    )
     print(
         f"Files: {res['files_checked']} | Total: {res['total_theorems']} "
         f"({res['original_trlaw_theorems']} original TR + {res['adapted_kernel_theorems']} adapted CC0) "

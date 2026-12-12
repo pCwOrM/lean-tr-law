@@ -86,16 +86,45 @@ def test_lean_audit_zero_sorry_zero_violations():
     res = audit_lean_files(run_expensive_checks=True)
     assert res["violations"] == []
     assert res["sorry_count"] == 0
-    assert res["files_checked"] == 29
-    assert res["total_theorems"] == 249
-    assert res["original_trlaw_theorems"] == 174
+    assert res["files_checked"] == 34
+    assert res["total_theorems"] == 324
+    assert res["original_trlaw_theorems"] == 249
     assert res["adapted_kernel_theorems"] == 75
-    assert res["verified_axiom_checks"] == 47
-    assert res["negative_controls_total"] == 12
-    assert res["negative_controls_passed"] == 12
-    assert res["golden_vectors_total"] == 52
-    assert res["golden_vectors_passed"] == 52
-    assert res["source_anchors_total"] == 20
-    assert res["source_anchors_verified"] == 20
+    assert res["verified_axiom_checks"] == 68
+    assert res["negative_controls_total"] == 16
+    assert res["negative_controls_passed"] == 16
+    assert res["golden_vectors_total"] == 72
+    assert res["golden_vectors_passed"] == 72
+    assert res["source_anchors_total"] == 28
+    assert res["source_anchors_verified"] == 28
     assert res["route"] == "A+B+C"
     assert res["bommarito_level"] == "L3"
+
+
+def test_system2_router_auto_fallback_and_zero_key():
+    from tools.system2_router import clear_cooldowns, run_frontier_cascade
+    import json
+
+    clear_cooldowns()
+    # 1) Zero-key deterministic Lean 4 fallback
+    res0 = run_frontier_cascade("TMK sakli pay orani nedir?", gemini_keys=[], openrouter_key="")
+    assert res0["ok"] is True
+    assert res0["source"] == "lean4_deterministic_fallback"
+    assert len(res0["grounding"]["matched_theorems"]) >= 1
+
+    # 2) Mocked 429 -> 503 -> 200 auto-switch across Gemini cascade
+    calls = []
+
+    def fake_post(url, headers, body):
+        calls.append(url)
+        if len(calls) == 1:
+            return 429, '{"error":"quota"}'
+        if len(calls) == 2:
+            return 503, '{"error":"unavailable"}'
+        return 200, json.dumps({"candidates": [{"content": {"parts": [{"text": "Lean 4 grounded OK"}]}}]})
+
+    res1 = run_frontier_cascade("AY m.90/5 AIHS", gemini_keys=["AIzaFakeKey123456"], openrouter_key="", http_post=fake_post)
+    assert res1["ok"] is True
+    assert res1["source"] == "gemini_cascade"
+    assert len(calls) == 3
+    assert [t["status"] for t in res1["trace"]] == [429, 503, 200]

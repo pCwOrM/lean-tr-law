@@ -2,7 +2,7 @@
   "schema": "lean-tr-law.source_anchors.v1",
   "official_domain": "mevzuat.gov.tr / resmigazete.gov.tr",
   "legal_basis": "Law No. 5846 (FSEK) Art. 31 public legislative texts",
-  "total_anchors": 20,
+  "total_anchors": 28,
   "anchors": [
     {
       "kanun_no": "2709",
@@ -183,6 +183,78 @@
       "legal_basis": "5846 s.K. (FSEK) m.31",
       "verbatim_quote": "Tüketici, ondört gün içinde herhangi bir gerekçe göstermeksizin ve cezai şart ödemeksizin sözleşmeden cayma hakkına sahiptir.",
       "sha256": "d5bf70f52ac98f1b4b082be71046ea7efef05bf2dbb38141c47dde9b482b42e4"
+    },
+    {
+      "kanun_no": "4721",
+      "madde": "495",
+      "lean_module": "TrLaw/Acts/TMK4721Miras.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Mirasbırakanın birinci derece mirasçıları, onun altsoyudur.",
+      "sha256": "35c61d6d1029c8169cda40fb6b56c95effedcd4141d5730402009e9c3655cc04"
+    },
+    {
+      "kanun_no": "4721",
+      "madde": "499",
+      "lean_module": "TrLaw/Acts/TMK4721Miras.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Sağ kalan eş, birlikte bulunduğu zümreye göre mirasbırakana aşağıdaki oranlarda mirasçı olur.",
+      "sha256": "4aa845c31060bab1a3889c2d686b06f3259d4e26963b5dfa0c524ac51d5c57c2"
+    },
+    {
+      "kanun_no": "4721",
+      "madde": "506",
+      "lean_module": "TrLaw/Acts/TMK4721Miras.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Saklı pay aşağıdaki oranlardan ibarettir: Altsoy için yasal miras payının yarısı, ana ve babadan her biri için yasal miras payının dörtte biri, sağ kalan eş için birinci ve ikinci zümreyle birlikte mirasçı olması halinde yasal miras payının tamamı, diğer hallerde dörtte üçü.",
+      "sha256": "463c3fbf55979603ba536236416369667bbfb1c36085eb6210a9ed3808b74966"
+    },
+    {
+      "kanun_no": "2709",
+      "madde": "38/1",
+      "lean_module": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2709&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Kimse, işlendiği zaman yürürlükte bulunan kanunun suç saymadığı bir fiilden dolayı cezalandırılamaz; kimseye suçu işlediği zaman kanunda o suç için konulmuş olan cezadan daha ağır bir ceza verilemez.",
+      "sha256": "71745775b54e6e1acaf3500fd5eb9206a4279f8704eea69f2b64fe22cf2e0549"
+    },
+    {
+      "kanun_no": "5237",
+      "madde": "7/2",
+      "lean_module": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Suçun işlendiği zaman yürürlükte bulunan kanun ile sonradan yürürlüğe giren kanunların hükümleri farklı ise, failin lehine olan kanun uygulanır ve infaz olunur.",
+      "sha256": "aa9433228f7ea8c47c279437a1a1081cbc5b2bece8b8b39b0c7b373b00455490"
+    },
+    {
+      "kanun_no": "6100",
+      "madde": "93",
+      "lean_module": "TrLaw/Acts/SurelerHMK6100.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Resmi tatil günleri süreye dahildir. Sürenin son gününün resmi tatil gününe rastlaması halinde, süre tatili takip eden ilk iş günü çalışma saati sonunda biter.",
+      "sha256": "d4c13d66ad31def5e68751a45e34d8a712bda709c64344c0ff6cc74920a8f10d"
+    },
+    {
+      "kanun_no": "6100",
+      "madde": "102",
+      "lean_module": "TrLaw/Acts/SurelerHMK6100.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Adli tatil, her yıl yirmi temmuzda başlar, otuz bir ağustosta sona erer. Yeni adli yıl bir eylülde başlar.",
+      "sha256": "0b852484faf8ddc56727dc8f3a2d02ff4cd9ec3dcc2f19ecee3deb8c2d417ea8"
+    },
+    {
+      "kanun_no": "6100",
+      "madde": "104",
+      "lean_module": "TrLaw/Acts/SurelerHMK6100.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "Adli tatile tabi olan dava ve işlerde, bu Kanunun tayin ettiği sürelerin bitmesi tatil zamanına rastlarsa, bu süreler ayrıca bir karara gerek olmaksızın adli tatilin bittiği günden itibaren bir hafta uzatılmış sayılır.",
+      "sha256": "d7dd50b641cd8c1e2ea1281b79282c155d9d6d0f8f405522b7999ee3b4ccf44b"
     }
   ]
 }

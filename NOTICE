@@ -17,7 +17,7 @@ Licensing Architecture (3-Layer Open-Core):
 - Open Core & Pilot Legislation (this repository): Apache License, Version 2.0.
 - Enterprise Runtime, Live Official Gazette / AYM API & Sector Compliance Packs
   (WERR Constant-Storage routing, full Gunes Dili BSL 1.1 engine, Werracle
-  enterprise compliance): ITouch Systems Commercial / BSL 1.1.
+  compliance): ITouch Systems (BSL 1.1).
 - Dual Data Channels:
   - Channel A: Direct public statutory texts (resmigazete.gov.tr, mevzuat.gov.tr)
     under Law No. 5846 (FSEK) Art. 31, plus boun-tabilab/TabiBERT (Apache-2.0).

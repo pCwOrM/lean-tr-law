@@ -3,95 +3,128 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>lean-tr-law | Türk Mevzuatının Makine Onaylı Doğrulama Portalı</title>
+<title>lean-tr-law | Türk Mevzuatı İçin Makine Onaylı Doğrulama Stüdyosu</title>
 <style>
   :root {
-    --bg: #070C17;
-    --panel: #0F172A;
-    --panel-2: #142038;
+    --bg: #060A14;
+    --panel: #0E172A;
+    --panel-2: #15223C;
     --ink: #F8FAFC;
     --muted: #94A3B8;
     --gold: #E5B763;
     --teal: #5EEAD4;
     --crimson: #FB7185;
-    --border: rgba(148, 163, 184, 0.22);
+    --border: rgba(148, 163, 184, 0.2);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: radial-gradient(circle at 85% 10%, rgba(200,147,59,0.14), transparent 45%),
-                radial-gradient(circle at 10% 80%, rgba(20,184,166,0.12), transparent 45%),
+    background: radial-gradient(circle at 85% 8%, rgba(229,183,99,0.13), transparent 42%),
+                radial-gradient(circle at 12% 85%, rgba(94,234,212,0.10), transparent 42%),
                 var(--bg);
     color: var(--ink);
     line-height: 1.55;
   }
-  .wrap { max-width: 1140px; margin: 0 auto; padding: 28px 20px 60px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 18px 60px; }
   header {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 28px;
+    gap: 14px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 22px;
   }
-  .brand { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
+  .brand { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
   .brand span { color: var(--gold); }
-  .nav-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .nav-actions { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
   .btn {
     border: 1px solid var(--border); background: var(--panel); color: var(--ink);
-    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.88rem;
+    padding: 8px 13px; border-radius: 8px; cursor: pointer; font-size: 0.86rem;
     text-decoration: none; font-weight: 600; transition: 0.15s;
   }
   .btn:hover { border-color: var(--gold); color: var(--gold); }
   .btn.primary { background: rgba(229,183,99,0.16); border-color: var(--gold); color: var(--gold); }
+  .btn.teal { background: rgba(94,234,212,0.14); border-color: var(--teal); color: var(--teal); }
 
-  .hero { margin-bottom: 28px; }
-  .hero h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.12; margin-bottom: 12px; }
+  .hero { margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.14; margin-bottom: 8px; }
   .hero h1 em { font-style: normal; color: var(--gold); }
-  .hero p { color: #CBD5E1; max-width: 820px; font-size: 1.04rem; }
+  .hero p { color: #CBD5E1; max-width: 900px; font-size: 1rem; }
 
   .kpi-row {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px; margin: 22px 0 32px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px; margin: 18px 0 24px;
   }
   .kpi {
     background: var(--panel); border: 1px solid var(--border); border-top: 3px solid var(--gold);
-    border-radius: 12px; padding: 16px 18px;
+    border-radius: 11px; padding: 14px 16px;
   }
   .kpi.teal { border-top-color: var(--teal); }
-  .kpi .val { font-size: 1.85rem; font-weight: 800; color: var(--gold); }
+  .kpi .val { font-size: 1.55rem; font-weight: 800; color: var(--gold); }
   .kpi.teal .val { color: var(--teal); }
-  .kpi .lbl { font-size: 0.86rem; color: var(--muted); margin-top: 4px; }
+  .kpi .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
 
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-bottom: 22px; }
-  .card {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+  .tab-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;
+    border-bottom: 1px solid var(--border); padding-bottom: 12px;
   }
-  .card h2 { font-size: 1.12rem; margin-bottom: 6px; color: var(--gold); }
-  .card p.desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+  .tab-btn {
+    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+    padding: 9px 15px; border-radius: 9px; cursor: pointer; font-weight: 700; font-size: 0.88rem;
+  }
+  .tab-btn.active {
+    background: rgba(229,183,99,0.16); border-color: var(--gold); color: var(--gold);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
 
-  label { display: block; font-size: 0.84rem; color: #CBD5E1; margin: 8px 0 4px; font-weight: 600; }
-  select, input[type="number"], input[type="range"], textarea {
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 13px; padding: 18px;
+    margin-bottom: 16px;
+  }
+  .card h2 { font-size: 1.08rem; margin-bottom: 6px; color: var(--gold); }
+  .card p.desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
+
+  label { display: block; font-size: 0.82rem; color: #CBD5E1; margin: 8px 0 4px; font-weight: 600; }
+  select, input[type="number"], input[type="text"], input[type="password"], input[type="range"], textarea {
     width: 100%; background: var(--panel-2); color: var(--ink); border: 1px solid var(--border);
-    border-radius: 8px; padding: 9px 11px; font-size: 0.92rem; font-family: inherit;
+    border-radius: 8px; padding: 9px 11px; font-size: 0.9rem; font-family: inherit;
   }
   textarea { min-height: 82px; resize: vertical; }
   .out-box {
-    margin-top: 12px; background: #050912; border: 1px solid rgba(94,234,212,0.28);
+    margin-top: 10px; background: #040811; border: 1px solid rgba(94,234,212,0.28);
     border-radius: 9px; padding: 12px; font-family: 'Cascadia Code', Consolas, monospace;
-    font-size: 0.84rem; color: var(--teal); white-space: pre-wrap;
+    font-size: 0.83rem; color: var(--teal); white-space: pre-wrap;
   }
   .out-box.warn { border-color: rgba(251,113,133,0.45); color: var(--crimson); }
 
-  .team-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 10px; margin-top: 12px;
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+  .preset-btn {
+    background: var(--panel-2); border: 1px solid var(--border); color: #CBD5E1;
+    padding: 5px 10px; border-radius: 999px; font-size: 0.79rem; cursor: pointer;
   }
-  .member {
-    background: var(--panel-2); border: 1px solid var(--border); border-radius: 9px;
-    padding: 10px 13px; font-size: 0.9rem;
+  .preset-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .thm-chip {
+    display: inline-block; margin: 3px; padding: 4px 9px; border-radius: 6px;
+    background: rgba(94,234,212,0.1); border: 1px solid rgba(94,234,212,0.3);
+    color: var(--teal); font-size: 0.78rem; text-decoration: none;
   }
-  .member span { color: var(--gold); font-weight: 700; margin-right: 6px; }
+  .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+  .badge.gold { background: rgba(229,183,99,0.18); color: var(--gold); }
+  .badge.teal { background: rgba(94,234,212,0.15); color: var(--teal); }
+
+  .ratio-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin-top: 10px; background: var(--panel-2); }
+  .ratio-sakli { background: var(--gold); transition: width 0.25s; }
+  .ratio-tasarruf { background: var(--teal); transition: width 0.25s; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--gold); font-size: 0.8rem; text-transform: uppercase; }
+
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
+  .member { background: var(--panel-2); border: 1px solid var(--border); border-radius: 9px; padding: 10px 13px; font-size: 0.88rem; }
+
   footer {
-    margin-top: 34px; border-top: 1px solid var(--border); padding-top: 18px;
+    margin-top: 30px; border-top: 1px solid var(--border); padding-top: 16px;
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-    font-size: 0.86rem; color: var(--muted);
+    font-size: 0.85rem; color: var(--muted);
   }
   code { background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px; color: var(--teal); }
 </style>
@@ -99,9 +132,9 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="brand">LEAN-<span>TR</span>-LAW</div>
+    <div class="brand">LEAN-<span>TR</span>-LAW <span style="font-size:0.78rem;color:var(--teal);font-weight:600;">v0.2.5 · Route A+B+C</span></div>
     <div class="nav-actions">
-      <a class="btn primary" id="ecoLink" href="ecosystem.html">Teknoloji Külliyatı &amp; Kaynakça</a>
+      <a class="btn primary" href="ecosystem.html">Teknoloji Külliyatı &amp; Kaynakça</a>
       <button class="btn" id="langBtn" onclick="toggleLang()">EN</button>
       <a class="btn" href="https://github.com/pCwOrM/lean-tr-law" target="_blank">GitHub Repo</a>
       <a class="btn" href="https://answerr.me" target="_blank">answerr.me</a>
@@ -109,319 +142,284 @@
   </header>
 
   <section class="hero">
-    <h1 id="heroTitle">Türk Mevzuatı İçin <em>Makine Onaylı</em> Biçimsel Doğrulama</h1>
+    <h1 id="heroTitle">Türk Mevzuatı İçin <em>Makine Onaylı</em> Doğrulama Stüdyosu</h1>
     <p id="heroSub">
-      Saf Core Lean 4 (v4.21.0, sıfır Mathlib, 0 sorry), Güneş Dili deterministik Türkçe morfoloji ayrıştırıcısı ve Sabit-Depolamalı (O(1) / 24-Bayt) WERR mimarisiyle Kelsen normlar hiyerarşisi, AYM m.153/3 ertelemeli iptal takibi ve kesin rasyonel hukuk matematiği.
+      Saf Core Lean 4 (v4.21.0, sıfır Mathlib, 0 sorry), Güneş Dili deterministik ayrıştırıcısı, Frontier Sistem-2 otomatik yedeklemeli sorgu motoru ve Rota A+B+C açık doku mantığı.
     </p>
   </section>
 
   <section class="kpi-row">
     <div class="kpi">
-      <div class="val" id="kpiThms">249</div>
-      <div class="lbl" id="lblThms">Doğrulanmış Lean 4 Teoremi (174 Özgün TR + 75 CC0, 0 sorry)</div>
+      <div class="val" id="kpiThms">324</div>
+      <div class="lbl" id="lblThms">249 Özgün TR + 75 CC0 (0 sorry)</div>
     </div>
     <div class="kpi teal">
-      <div class="val" id="kpiFiles">29</div>
+      <div class="val" id="kpiFiles">34</div>
       <div class="lbl" id="lblFiles">Derlenen Lean 4 Modülü (Sıfır Mathlib)</div>
     </div>
     <div class="kpi">
-      <div class="val" id="kpiAxioms">47 / 47</div>
+      <div class="val" id="kpiAxioms">68 / 68</div>
       <div class="lbl" id="lblAxioms">Standart Aksiyom Denetimi (#print axioms)</div>
     </div>
     <div class="kpi teal">
-      <div class="val" id="kpiNC">12 / 12 · 52 / 52</div>
-      <div class="lbl" id="lblNC">Negatif Kontrol &amp; Altın Vektör Eşitliği</div>
+      <div class="val" id="kpiNC">16/16 · 72/72</div>
+      <div class="lbl" id="lblNC">Negatif Kontrol &amp; Altın Vektör</div>
     </div>
     <div class="kpi">
-      <div class="val" id="kpiSha">2880b28b</div>
+      <div class="val" id="kpiAnchors">28 / 28</div>
+      <div class="lbl" id="lblAnchors">Resmî Kaynak SHA-256 Çıpası</div>
+    </div>
+    <div class="kpi teal">
+      <div class="val" id="kpiSha">9dd126f7</div>
       <div class="lbl" id="lblSha">Külliyat SHA-256 Mührü</div>
     </div>
   </section>
 
-  <div class="grid-2">
-    <!-- 1. Kelsen Hierarchy Simulator -->
-    <div class="card">
-      <h2 id="hKelsen">1. Kelsen Normlar Hiyerarşisi Çözücü (Hierarchy.lean)</h2>
-      <p class="desc" id="dKelsen">İki çatışan Türk hukuku normu seçin; çekirdek <code>hierarchy_prevailing_consistent</code> kuralını uygulasın.</p>
-      <label for="normA">Norm A</label>
-      <select id="normA" onchange="evalHierarchy()">
-        <option value="5">Anayasa (Seviye 5)</option>
-        <option value="4">AY m.90/5 Temel Hak Andlaşması (Seviye 4)</option>
-        <option value="3" selected>Kanun / OHAL CBK (Seviye 3)</option>
-        <option value="2">Olağan CBK (Seviye 2)</option>
-        <option value="1">Yönetmelik (Seviye 1)</option>
-        <option value="0">Tebliğ (Seviye 0)</option>
-      </select>
-      <label for="normB">Norm B</label>
-      <select id="normB" onchange="evalHierarchy()">
-        <option value="5">Anayasa (Seviye 5)</option>
-        <option value="4">AY m.90/5 Temel Hak Andlaşması (Seviye 4)</option>
-        <option value="3">Kanun / OHAL CBK (Seviye 3)</option>
-        <option value="2" selected>Olağan CBK (Seviye 2)</option>
-        <option value="1">Yönetmelik (Seviye 1)</option>
-        <option value="0">Tebliğ (Seviye 0)</option>
-      </select>
-      <div class="out-box" id="outHierarchy"></div>
-    </div>
-
-    <!-- 2. AYM m.153/3 Deferred Annulment Simulator -->
-    <div class="card">
-      <h2 id="hAYM">2. AYM m.153/3 Ertelemeli İptal Simülatörü (AYM.lean)</h2>
-      <p class="desc" id="dAYM">AYM iptal kararından sonraki günü kaydırın (9 ay = 270. gün yürürlük sınırında boşluk tespiti).</p>
-      <label for="aymDay">Yayım Sonrası Geçen Gün: <strong id="aymDayLbl">200</strong> / 366</label>
-      <input type="range" id="aymDay" min="0" max="366" value="200" oninput="evalAYM()">
-      <label><input type="checkbox" id="aymRep" onchange="evalAYM()"> TBMM Yeni Düzenleme Yürürlüğe Girdi (Gün 270)</label>
-      <div class="out-box" id="outAYM"></div>
-    </div>
-
-    <!-- 3. TCK m.31 & Rational Penalty Calculator -->
-    <div class="card">
-      <h2 id="hTCK">3. TCK m.31 Yaş Izgarası &amp; Kesin Kesir Hesabı (TCK5237.lean)</h2>
-      <p class="desc" id="dTCK">Sıfır kayan nokta (<code>RatTR</code>) ile yaş grubu ve m.62 (1/6) indirim sınırı.</p>
-      <label for="tckAge">Fail Yaşı (Nat)</label>
-      <input type="number" id="tckAge" min="0" max="120" value="16" oninput="evalTCK()">
-      <label for="tckBase">Temel Ceza (Ay)</label>
-      <input type="number" id="tckBase" min="1" max="600" value="36" oninput="evalTCK()">
-      <div class="out-box" id="outTCK"></div>
-    </div>
-
-    <!-- 4. Gunes Dili Parser Sandbox -->
-    <div class="card">
-      <h2 id="hParser">4. Güneş Dili Türkçe Hukuk Ayrıştırıcı (gunes_tr_law_parser.py)</h2>
-      <p class="desc" id="dParser">Resmî mevzuat cümlesinden deterministik atıf, istisna ve deontik kip çıkarımı.</p>
-      <label for="lawTxt">Mevzuat Metni</label>
-      <textarea id="lawTxt" oninput="evalParser()">MADDE 18 - (1) Diğer kanunlarda yer alan hükümler saklı kalmak kaydıyla, 9 uncu maddenin beşinci fıkrasında öngörülen bildirim yükümlülüğünü yerine getirmeyenler hakkında idari para cezası uygulanır.</textarea>
-      <div class="out-box" id="outParser"></div>
-    </div>
-
-    <!-- 5. Labor Law 4857 Simulator -->
-    <div class="card">
-      <h2 id="hLabor">5. 4857 İş Kanunu İhbar &amp; Yıllık İzin Doğrulayıcı (IsKanunu4857.lean)</h2>
-      <p class="desc" id="dLabor">m.17 ihbar süreleri, m.53 yaş tabanı (18 altı / 50 üstü en az 20 gün) ve yeraltı +4 gün kuralı.</p>
-      <label for="iskMonths">Kıdem (Ay)</label>
-      <input type="number" id="iskMonths" min="0" max="600" value="24" oninput="evalLabor()">
-      <label for="iskAge">İşçi Yaşı</label>
-      <input type="number" id="iskAge" min="15" max="80" value="51" oninput="evalLabor()">
-      <label><input type="checkbox" id="iskUnderground" onchange="evalLabor()"> Yeraltı İşinde Çalışıyor (+4 gün)</label>
-      <div class="out-box" id="outLabor"></div>
-    </div>
-
-    <!-- 6. AY m.90/5 & m.148/3 Individual Application Simulator -->
-    <div class="card">
-      <h2 id="hM90">6. AY m.90/5 × AİHS &amp; 30 Gün Bireysel Başvuru (AnayasaM90AIHS.lean)</h2>
-      <p class="desc" id="dM90">4-değerli açık doku mantığı (<code>Hukum</code>): eksik olgu ve ölçülülük takdiri asla ihlale çökmez.</p>
-      <label for="m90Exhaust">Olağan Kanun Yolları Tüketildi mi?</label>
-      <select id="m90Exhaust" onchange="evalM90()">
-        <option value="true" selected>Evet (Tüketildi)</option>
-        <option value="false">Hayır (Tüketilmedi)</option>
-        <option value="none">Belirsiz (Eksik Olgu)</option>
-      </select>
-      <label for="m90Days">Öğrenmeden İtibaren Geçen Gün</label>
-      <input type="number" id="m90Days" min="0" max="120" value="22" oninput="evalM90()">
-      <label><input type="checkbox" id="m90OpenTex" checked onchange="evalM90()"> AY m.13 Ölçülülük Yargısal Takdiri Gerektiriyor</label>
-      <div class="out-box" id="outM90"></div>
-    </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('tabSystem2', this)">1. Frontier Sistem-2 Sorgu</button>
+    <button class="tab-btn" onclick="switchTab('tabSims', this)">2. 8 Canlı Kanun Simülatörü</button>
+    <button class="tab-btn" onclick="switchTab('tabCatalog', this)">3. Lean 4 Teorem Gezgini</button>
+    <button class="tab-btn" onclick="switchTab('tabReplay', this)">4. Anayasa Replay (1982-2026)</button>
+    <button class="tab-btn" onclick="switchTab('tabAudit', this)">5. Doğrulama Kanıtları</button>
+    <button class="tab-btn" onclick="switchTab('tabPedigree', this)">6. Lean 4 Pedigrisi &amp; Ekip</button>
   </div>
 
-  <section class="card" style="margin-bottom:18px;">
-    <h2 id="hRefs">Kaynakça ve Açık Bilim Teşekkürleri</h2>
-    <p class="desc" id="dRefs">
-      Bu çalışmada açık veri ve biçimsel çekirdek katkılarıyla projemize güç katan araştırmacı ve topluluklara teşekkür ederiz:
-    </p>
-    <div class="team-grid">
-      <div class="member"><strong><a href="https://huggingface.co/morfagen" target="_blank" style="color:var(--gold);">morfagen</a></strong><br><span style="color:#CBD5E1;font-weight:400;font-size:0.82rem;">ResmiGazete_Jsonl (2005-2026), ResmiGazete_PDF, Morfagen_TBMM_Tutanak (1,4M s.)</span></div>
-      <div class="member"><strong><a href="https://huggingface.co/boun-tabilab" target="_blank" style="color:var(--gold);">boun-tabilab</a></strong><br><span style="color:#CBD5E1;font-weight:400;font-size:0.82rem;">TabiBERT (Apache-2.0), GNACT, PosUD-BOUN/IMST, MultiNLI-TR</span></div>
-      <div class="member"><strong><a href="https://github.com/lexifina/lean-us-law" target="_blank" style="color:var(--teal);">lexifina/lean-us-law</a></strong><br><span style="color:#CBD5E1;font-weight:400;font-size:0.82rem;">Evrensel 13 Dosyalık Hukuk Çekirdeği (CC0-1.0)</span></div>
-      <div class="member"><strong><a href="https://github.com/richardsondx/lean-canadian-law" target="_blank" style="color:var(--teal);">richardsondx/lean-canadian-law</a></strong><br><span style="color:#CBD5E1;font-weight:400;font-size:0.82rem;">Kesin Rasyonel &amp; Alıntı Desenleri (MIT)</span></div>
-      <div class="member"><strong><a href="https://github.com/mfurkanakinci/lean-turkish-law" target="_blank" style="color:var(--gold);">mfurkanakinci/lean-turkish-law</a></strong><br><span style="color:#CBD5E1;font-weight:400;font-size:0.82rem;">Negatif Kontrol &amp; Kaynak Çıpa Kıyaslaması (MIT)</span></div>
+  <!-- TAB 1: FRONTIER SYSTEM-2 QUERY STUDIO -->
+  <section id="tabSystem2" class="tab-panel active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Frontier Sistem-2 Otomatik Yedeklemeli Hukuk Sorgusu</h2>
+        <p class="desc">WerrOzan çoklu-model yedekleme zinciri (429/503 otomatik geçiş + 180s bekleme) ve answerr.me ikili biliş mimarisi. Anahtar girilmezse Sistem-1 Lean 4 deterministik özeti cevapsız bırakmaz.</p>
+        <div class="pill-row">
+          <button class="preset-btn" onclick="setPresetQuery('Eş ve altsoy birlikte mirasçıysa saklı pay ve tasarruf nisabı oranı nedir?')">TMK Saklı Pay</button>
+          <button class="preset-btn" onclick="setPresetQuery('AY m.90/5 kapsamında AİHS ile iç hukuk kanunu çatışırsa hangisi uygulanır?')">AY m.90/5 × AİHS</button>
+          <button class="preset-btn" onclick="setPresetQuery('4857 sayılı İş Kanunu m.53 uyarınca 51 yaşındaki işçinin yıllık izin tabanı kaç gündür?')">4857 Yıllık İzin</button>
+          <button class="preset-btn" onclick="setPresetQuery('TCK m.7/2 uyarınca suç tarihindeki 24 ay ile karar tarihindeki 36 ay cezadan hangisi uygulanır?')">TCK m.7/2 Lehe Kanun</button>
+          <button class="preset-btn" onclick="setPresetQuery('HMK m.102 adli tatile denk gelen süre ne zaman sona erer?')">HMK Adli Tatil</button>
+        </div>
+        <label for="s2Query">Hukuki Sorgu / Mevzuat Sorusu</label>
+        <textarea id="s2Query">Eş ve altsoy birlikte mirasçıysa TMK m.499 ve m.506 uyarınca yasal miras payı, saklı pay ve tasarruf nisabı oranları nedir?</textarea>
+        <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+          <button class="btn primary" id="s2RunBtn" onclick="runS2Query()">Sistem-1 + Sistem-2 Çalıştır</button>
+          <span class="badge teal" id="s2SourcePill" style="align-self:center;">Hazır (Zero-Key + Auto-Fallback)</span>
+        </div>
+        <div class="out-box" id="s2Output">Sorgu çalıştırıldığında Lean 4 çekirdek dayanakları ve Frontier Sistem-2 yanıtı burada görünür.</div>
+        <label>Model Geçiş İzi (Failover Trace)</label>
+        <div class="out-box" id="s2Trace" style="font-size:0.78rem;color:var(--muted);">-</div>
+      </div>
+
+      <div class="card">
+        <h2>Sistem-1 Lean 4 Dayanakları &amp; İsteğe Bağlı BYOK Ayarları</h2>
+        <p class="desc">API anahtarları yalnızca tarayıcınızın <code>localStorage</code> alanında tutulur; sunucuya veya depoya asla kaydedilmez.</p>
+        <label>Eşleşen Çekirdek Onaylı Teoremler</label>
+        <div id="s2Grounding" style="min-height:68px;padding:8px;background:var(--panel-2);border-radius:8px;border:1px solid var(--border);font-size:0.84rem;color:var(--teal);">
+          Henüz sorgu çalıştırılmadı.
+        </div>
+        <label for="s2GeminiKey">Google Gemini API Anahtarı (8-Modelli Oto-Fallback Zinciri)</label>
+        <input type="password" id="s2GeminiKey" placeholder="İsteğe bağlı (AIza...)">
+        <label for="s2OrKey">OpenRouter API Anahtarı (:free / Frontier Oto-Fallback)</label>
+        <input type="password" id="s2OrKey" placeholder="İsteğe bağlı (sk-or-...)">
+        <label for="s2Endpoint">Özel Yerel Sunucu (tools/system2_router.py --serve)</label>
+        <input type="text" id="s2Endpoint" placeholder="Örn: http://127.0.0.1:8590/v1/query">
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button class="btn teal" onclick="saveS2Keys()">Tarayıcıda Kaydet</button>
+          <button class="btn" onclick="clearS2Keys()">Temizle</button>
+        </div>
+        <div id="s2KeyStatus" style="margin-top:8px;font-size:0.8rem;color:var(--muted);"></div>
+      </div>
     </div>
   </section>
 
-  <section class="card">
-    <h2 id="hTeam">Proje Ekibi, Kurumsal Çatı ve Lisans Mimarisi</h2>
-    <p class="desc" id="dTeam">
-      Açık Çekirdek: <strong>Apache-2.0</strong> · Kurumsal Katman: <strong>ITouch Systems (BSL 1.1 / Ticari)</strong> · Hak Sahibi: <strong>ITouch Systems (Çukurova Üniversitesi Teknokent)</strong> · İletişim: <code>ask@answerr.me</code>
-    </p>
-    <div class="team-grid">
-      <div class="member">Volkan Dağlı</div>
-      <div class="member">Dr. Zerrin Dağlı</div>
-      <div class="member">Dağhan Dağlı</div>
-      <div class="member">Bekirhan Dağlı</div>
-      <div class="member">Semih Salar</div>
-      <div class="member">Av. Murat Emre Özkaya</div>
-      <div class="member">Capt. Emrah Yurtseven</div>
+  <!-- TAB 2: 8 LIVE SIMULATORS -->
+  <section id="tabSims" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>1. Kelsen Normlar Hiyerarşisi (Hierarchy.lean)</h2>
+        <label for="normA">Norm A</label>
+        <select id="normA" onchange="evalHierarchy()">
+          <option value="5">Anayasa (5)</option>
+          <option value="4">AY m.90/5 İnsan Hakları Andlaşması (4)</option>
+          <option value="3" selected>Kanun / OHAL CBK (3)</option>
+          <option value="2">Olağan CBK (2)</option>
+          <option value="1">Yönetmelik (1)</option>
+          <option value="0">Tebliğ (0)</option>
+        </select>
+        <label for="normB">Norm B</label>
+        <select id="normB" onchange="evalHierarchy()">
+          <option value="5">Anayasa (5)</option>
+          <option value="4">AY m.90/5 İnsan Hakları Andlaşması (4)</option>
+          <option value="3">Kanun / OHAL CBK (3)</option>
+          <option value="2" selected>Olağan CBK (2)</option>
+          <option value="1">Yönetmelik (1)</option>
+          <option value="0">Tebliğ (0)</option>
+        </select>
+        <div class="out-box" id="outHierarchy"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. AYM m.153/3 Ertelemeli İptal (AYM.lean)</h2>
+        <label for="aymDay">Yayım Sonrası Geçen Gün: <strong id="aymDayLbl">200</strong> / 366</label>
+        <input type="range" id="aymDay" min="0" max="366" value="200" oninput="evalAYM()">
+        <label><input type="checkbox" id="aymRep" onchange="evalAYM()"> TBMM Yeni Düzenleme Yürürlüğe Girdi (Gün 270)</label>
+        <div class="out-box" id="outAYM"></div>
+      </div>
+
+      <div class="card">
+        <h2>3. TCK m.31 &amp; m.7/2 Lehe Kanun (TCK7LeheKanun.lean)</h2>
+        <label for="tckAge">Fail Yaşı (Nat)</label>
+        <input type="number" id="tckAge" min="0" max="120" value="16" oninput="evalTCK()">
+        <label for="tckBase">Olay Tarihi Temel Ceza (Ay)</label>
+        <input type="number" id="tckBase" min="1" max="600" value="36" oninput="evalTCK()">
+        <label for="tckKarar">Sonraki Kanun Cezası (Ay, m.7/2)</label>
+        <input type="number" id="tckKarar" min="0" max="600" value="18" oninput="evalTCK()">
+        <div class="out-box" id="outTCK"></div>
+      </div>
+
+      <div class="card">
+        <h2>4. 4857 İş Kanunu İhbar &amp; İzin (IsKanunu4857.lean)</h2>
+        <label for="iskMonths">Kıdem (Ay)</label>
+        <input type="number" id="iskMonths" min="0" max="600" value="24" oninput="evalLabor()">
+        <label for="iskAge">İşçi Yaşı</label>
+        <input type="number" id="iskAge" min="15" max="80" value="51" oninput="evalLabor()">
+        <label><input type="checkbox" id="iskUnderground" onchange="evalLabor()"> Yeraltı İşinde Çalışıyor (+4 gün)</label>
+        <div class="out-box" id="outLabor"></div>
+      </div>
+
+      <div class="card">
+        <h2>5. TMK 4721 Miras &amp; Saklı Pay (TMK4721Miras.lean)</h2>
+        <label for="mirasClass">Miras Zümresi</label>
+        <select id="mirasClass" onchange="evalMiras()">
+          <option value="birinci" selected>1. Zümre (Eş + Altsoy)</option>
+          <option value="ikinci">2. Zümre (Eş + Anne-Baba)</option>
+          <option value="ucuncu">3. Zümre (Eş + Büyükanne/Büyükbaba)</option>
+          <option value="yalniz">Yalnız Sağ Kalan Eş</option>
+        </select>
+        <label for="mirasEstate">Toplam Tereke (TL)</label>
+        <input type="number" id="mirasEstate" min="0" value="800000" oninput="evalMiras()">
+        <label for="mirasDisp">Ölüme Bağlı Tasarruf Tutarı (TL)</label>
+        <input type="number" id="mirasDisp" min="0" value="450000" oninput="evalMiras()">
+        <div class="ratio-bar"><div class="ratio-sakli" id="mirasBarSakli"></div><div class="ratio-tasarruf" id="mirasBarTasarruf"></div></div>
+        <div class="out-box" id="outMiras"></div>
+      </div>
+
+      <div class="card">
+        <h2>6. AY m.90/5 × AİHS &amp; 30 Gün Başvuru (AnayasaM90AIHS.lean)</h2>
+        <label for="m90Exhaust">Olağan Kanun Yolları Tüketildi mi?</label>
+        <select id="m90Exhaust" onchange="evalM90()">
+          <option value="true" selected>Evet (Tüketildi)</option>
+          <option value="false">Hayır (Tüketilmedi)</option>
+          <option value="none">Belirsiz (Eksik Olgu)</option>
+        </select>
+        <label for="m90Days">Öğrenmeden İtibaren Geçen Gün</label>
+        <input type="number" id="m90Days" min="0" max="120" value="22" oninput="evalM90()">
+        <label><input type="checkbox" id="m90OpenTex" checked onchange="evalM90()"> AY m.13 Ölçülülük Takdiri (Açık Doku)</label>
+        <div class="out-box" id="outM90"></div>
+      </div>
+
+      <div class="card">
+        <h2>7. HMK 6100 Adli Tatil &amp; 2429 Süre Hesabı (SurelerHMK6100.lean)</h2>
+        <label for="hmkStart">Başlangıç Yıl Günü (1..365, örn. 302 = 29 Ekim)</label>
+        <input type="number" id="hmkStart" min="1" max="365" value="232" oninput="evalHMK()">
+        <label for="hmkTerm">Süre (Gün)</label>
+        <input type="number" id="hmkTerm" min="0" max="120" value="10" oninput="evalHMK()">
+        <label><input type="checkbox" id="hmkRecess" checked onchange="evalHMK()"> Adli Tatile Tabi (HMK m.102-104)</label>
+        <div class="out-box" id="outHMK"></div>
+      </div>
+
+      <div class="card">
+        <h2>8. Güneş Dili Ayrıştırıcı (gunes_tr_law_parser.py)</h2>
+        <label for="lawTxt">Mevzuat Metni</label>
+        <textarea id="lawTxt" oninput="evalParser()">MADDE 18 - (1) Diğer kanunlarda yer alan hükümler saklı kalmak kaydıyla, 9 uncu maddenin beşinci fıkrasında öngörülen bildirim yükümlülüğünü yerine getirmeyenler hakkında idari para cezası uygulanır.</textarea>
+        <div class="out-box" id="outParser"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: LIVE THEOREM EXPLORER -->
+  <section id="tabCatalog" class="tab-panel">
+    <div class="card">
+      <h2>Canlı Lean 4 Teorem Gezgini (<span id="thmCountLbl">324</span>)</h2>
+      <p class="desc">Doğrudan <code>docs/theorem_catalog.json</code> üzerinden tüm çekirdek onaylı teoremler içinde arayın ve GitHub satırına gidin.</p>
+      <div class="grid-2">
+        <div>
+          <label for="thmSearch">Teorem / Modül Ara</label>
+          <input type="text" id="thmSearch" placeholder="Örn: galois, miras, lehe, ay90, zmod9, ilkIsGunu..." oninput="renderCatalog()">
+        </div>
+        <div>
+          <label for="thmOrigin">Köken Filtresi</label>
+          <select id="thmOrigin" onchange="renderCatalog()">
+            <option value="all">Tümü (Özgün TR + CC0-1.0)</option>
+            <option value="original_trlaw">Yalnızca Özgün TR Teoremleri</option>
+            <option value="adapted_cc0">Yalnızca Uyarlanmış CC0-1.0 Çekirdeği</option>
+          </select>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>Teorem</th><th>Modül</th><th>Köken</th><th>Satır</th></tr></thead>
+        <tbody id="thmTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 4: CONSTITUTION REPLAY -->
+  <section id="tabReplay" class="tab-panel">
+    <div class="card">
+      <h2>1982–2026 Anayasa Replay Zaman Tüneli (AnayasaReplay.lean)</h2>
+      <p class="desc">Seçilen yılda hangi anayasal kurumların yürürlükte olduğunu Lean 4 tarih teoremleriyle canlı inceleyin.</p>
+      <label for="replayYear">Tarih Yılı: <strong id="replayYearLbl">2026</strong></label>
+      <input type="range" id="replayYear" min="1982" max="2026" value="2026" oninput="evalReplay()">
+      <div class="team-grid" id="replayGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: VERIFICATION EVIDENCE -->
+  <section id="tabAudit" class="tab-panel">
+    <div class="card">
+      <h2>Çapraz Doğrulama &amp; Negatif Kontroller</h2>
+      <p class="desc" id="goldenSummaryLbl">72 / 72 Altın Vektör Birebir Eşleşti</p>
+      <p class="desc">16 / 16 kasıtlı yanlış iddia (<code>NegativeControls/NC01..NC16</code>) Lean 4 çekirdeği tarafından reddedilir.</p>
+    </div>
+    <div class="card">
+      <h2>Resmî Mevzuat SHA-256 Kaynak Çıpaları (FSEK m.31)</h2>
+      <table>
+        <thead><tr><th>Kanun &amp; Madde</th><th>Lean Modülü</th><th>SHA-256 Özeti</th></tr></thead>
+        <tbody id="anchorsTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 6: PEDIGREE, TEAM & LICENSE -->
+  <section id="tabPedigree" class="tab-panel">
+    <div class="card">
+      <h2>WERR / Dagli Lab Lean 4 Bilim ve Hukuk Pedigrisi</h2>
+      <p class="desc">
+        <code>lean-tr-law</code>, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A₈³, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde <strong>2.950+ aranabilir 0-sorry teorem</strong> barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır.
+      </p>
+    </div>
+    <div class="card">
+      <h2>Proje Ekibi, Hak Sahibi ve 3-Katmanlı Open-Core Lisans</h2>
+      <p class="desc">
+        Açık Çekirdek: <strong>Apache-2.0</strong> · Kurumsal Katman: <strong>ITouch Systems (BSL 1.1)</strong> · Hak Sahibi: <strong>ITouch Systems (Cukurova University Technopark)</strong> · İletişim: <code>ask@answerr.me</code>
+      </p>
+      <div class="team-grid">
+        <div class="member">Volkan Dağlı</div>
+        <div class="member">Dr. Zerrin Dağlı</div>
+        <div class="member">Dağhan Dağlı</div>
+        <div class="member">Bekirhan Dağlı</div>
+        <div class="member">Semih Salar</div>
+        <div class="member">Av. Murat Emre Özkaya</div>
+        <div class="member">Capt. Emrah Yurtseven</div>
+      </div>
     </div>
   </section>
 
   <footer>
-    <span id="footerSlogan">ITouch Systems (Çukurova Üniversitesi Teknokent) · Hukuk tahmin edilmez, kanıtlanır.</span>
+    <span id="footerSlogan">ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır.</span>
     <span><a href="ecosystem.html" style="color:var(--teal);margin-right:14px;">Teknoloji Külliyatı &amp; Yayınlar</a><a href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" style="color:var(--gold);">NOTICE</a></span>
   </footer>
 </div>
 
-<script>
-const NORM_NAMES = [
-  "Tebliğ (0)", "Yönetmelik (1)", "Olağan CBK (2)",
-  "Kanun / OHAL CBK (3)", "AY m.90/5 İnsan Hakları Andlaşması (4)", "Anayasa (5)"
-];
-let curLang = "tr";
-
-function evalHierarchy() {
-  const a = parseInt(document.getElementById("normA").value, 10);
-  const b = parseInt(document.getElementById("normB").value, 10);
-  const box = document.getElementById("outHierarchy");
-  if (a > b) {
-    box.textContent = `SONUÇ: Norm A üstündür (${NORM_NAMES[a]} > ${NORM_NAMES[b]}).\nTeorem: hierarchy_prevailing_consistent (0 sorry)\nGerekçe: NormRank.overrides = true`;
-  } else if (b > a) {
-    box.textContent = `SONUÇ: Norm B üstündür (${NORM_NAMES[b]} > ${NORM_NAMES[a]}).\nTeorem: hierarchy_prevailing_consistent (0 sorry)\nGerekçe: NormRank.overrides = true`;
-  } else {
-    box.textContent = `SONUÇ: Eşit kademe (${NORM_NAMES[a]}).\nÇözüm: lex posterior (sonraki tarihli kanun) veya lex specialis (özel hüküm) uygulanır.`;
-  }
-}
-
-function evalAYM() {
-  const d = parseInt(document.getElementById("aymDay").value, 10);
-  const rep = document.getElementById("aymRep").checked;
-  document.getElementById("aymDayLbl").textContent = d;
-  const box = document.getElementById("outAYM");
-  if (d < 270) {
-    box.className = "out-box";
-    box.textContent = `Gün ${d} < 270 (Erteleme Penceresi):\nHüküm YÜRÜRLÜKTE (inForceOn = true).\nTeorem: aym_270_still_active_day_1269`;
-  } else if (!rep) {
-    box.className = "out-box warn";
-    box.textContent = `Gün ${d} >= 270 (İptal Yürürlüğe Girdi, Yeni Yasa YOK):\nUYARI: Kanıtlı Kanun Boşluğu (Gap)!\nTanık: annulment_effective_creates_gap`;
-  } else {
-    box.className = "out-box";
-    box.textContent = `Gün ${d} >= 270 (TBMM Yeni Düzenleme Yürürlükte):\nBoşluk KAPATILDI (Complete = true).\nTeorem: aym_270_repaired_complete`;
-  }
-}
-
-function evalTCK() {
-  const age = Math.max(0, parseInt(document.getElementById("tckAge").value || "0", 10));
-  const base = Math.max(1, parseInt(document.getElementById("tckBase").value || "1", 10));
-  let bracket = "", num = 1, den = 1;
-  if (age < 12) { bracket = "[0, 12) · TCK m.31/1: Ceza sorumluluğu yok"; num = 0; den = 1; }
-  else if (age < 15) { bracket = "[12, 15) · TCK m.31/2: 1/2 indirim (50%)"; num = 1; den = 2; }
-  else if (age < 18) { bracket = "[15, 18) · TCK m.31/3: 1/3 indirim -> 2/3 kalan"; num = 2; den = 3; }
-  else { bracket = "[18, ∞) · Tam ceza ehliyeti"; num = 1; den = 1; }
-  const afterAge = Math.floor((base * num) / den);
-  const afterM62 = Math.floor((afterAge * 5) / 6);
-  document.getElementById("outTCK").textContent =
-    `${bracket}\nYaş sonrası kesin tamsayı (RatTR): ${afterAge} ay\nTCK m.62 (1/6 takdiri indirim -> 5/6) sonrası: ${afterM62} ay\nTeorem: tck_m31_consistent & tck_m31_complete (0 sorry)`;
-}
-
-function evalParser() {
-  const txt = document.getElementById("lawTxt").value;
-  const ov = [];
-  if (/saklı\s+kalmak\s+kaydıyla/i.test(txt)) ov.push("sakliKalmakKaydiyla");
-  if (/bakılmaksızın/i.test(txt)) ov.push("bakilmaksizin");
-  if (/aksine\s+hüküm\s+bulunmadıkça/i.test(txt)) ov.push("aksineHukumBulunmadikca");
-  let deontic = "may";
-  if (/yasaktır|aktarılamaz|işlenemez/i.test(txt)) deontic = "mustNot";
-  else if (/uygulanmaz|aranmaz/i.test(txt)) deontic = "mayNot";
-  else if (/uygulanır|zorunludur|hükmolunur|bildirilir/i.test(txt)) deontic = "must";
-  const refs = [];
-  const re = /(\d+)\s*(?:[’']?(?:inci|ıncı|üncü|uncu|nci|ncı|ncü|ncu))?\s+madde(?:sinin|sine|sinde|sinden|si|nin|ne|nde|nden)?(?:\s+(birinci|ikinci|üçüncü|dördüncü|beşinci|\d+)\.?\s*fıkra)?/gi;
-  let m;
-  while ((m = re.exec(txt)) !== null) {
-    refs.push(`m.${m[1]}${m[2] ? "/" + m[2] : ""}`);
-  }
-  document.getElementById("outParser").textContent =
-    `Deontik Kip: Norm.${deontic}\nİstisna Operatörleri: [${ov.join(", ") || "yok"}]\nTespit Edilen Atıflar: [${refs.join(", ") || "yok"}]`;
-}
-
-function toggleLang() {
-  curLang = curLang === "tr" ? "en" : "tr";
-  document.getElementById("langBtn").textContent = curLang === "tr" ? "EN" : "TR";
-  const tr = curLang === "tr";
-  document.getElementById("heroTitle").innerHTML = tr
-    ? "Türk Mevzuatı İçin <em>Makine Onaylı</em> Biçimsel Doğrulama"
-    : "<em>Machine-Checked</em> Formal Verification for Turkish Law";
-  document.getElementById("heroSub").textContent = tr
-    ? "Saf Core Lean 4 (v4.21.0, sıfır Mathlib, 0 sorry), Güneş Dili deterministik Türkçe morfoloji ayrıştırıcısı ve Sabit-Depolamalı (O(1) / 24-Bayt) WERR mimarisiyle Kelsen normlar hiyerarşisi, AYM m.153/3 ertelemeli iptal takibi ve kesin rasyonel hukuk matematiği."
-    : "Pure Core Lean 4 (v4.21.0, zero Mathlib, 0 sorry), Gunes Dili deterministic Turkish morphology parser, and Constant-Storage (O(1) / 24-Byte) WERR routing for Kelsen norm hierarchy, Constitutional Court Art. 153(3) deferred annulments, and float-free statutory math.";
-  document.getElementById("lblThms").textContent = tr
-    ? "Doğrulanmış Lean 4 Teoremi (174 Özgün TR + 75 CC0, 0 sorry)" : "Verified Lean 4 Theorems (174 Original TR + 75 CC0, 0 sorry)";
-  document.getElementById("lblFiles").textContent = tr
-    ? "Derlenen Lean 4 Modülü (Sıfır Mathlib)" : "Lean 4 Modules Compiled (Zero Mathlib)";
-  document.getElementById("lblAxioms").textContent = tr
-    ? "Standart Aksiyom Denetimi (#print axioms)" : "Standard Axiom Audit (#print axioms)";
-  document.getElementById("lblNC").textContent = tr
-    ? "Negatif Kontrol & Altın Vektör Eşitliği" : "Negative Controls & Golden Parity";
-  document.getElementById("lblSha").textContent = tr
-    ? "Külliyat SHA-256 Mührü" : "Corpus SHA-256 Seal";
-  document.getElementById("hKelsen").textContent = tr
-    ? "1. Kelsen Normlar Hiyerarşisi Çözücü (Hierarchy.lean)" : "1. Kelsen Norm Hierarchy Resolver (Hierarchy.lean)";
-  document.getElementById("hAYM").textContent = tr
-    ? "2. AYM m.153/3 Ertelemeli İptal Simülatörü (AYM.lean)" : "2. Constitutional Court Art. 153(3) Deferral Simulator (AYM.lean)";
-  document.getElementById("hTCK").textContent = tr
-    ? "3. TCK m.31 Yaş Izgarası & Kesin Kesir Hesabı (TCK5237.lean)" : "3. Penal Code Art. 31 Age Grid & Rational Math (TCK5237.lean)";
-  document.getElementById("hParser").textContent = tr
-    ? "4. Güneş Dili Türkçe Hukuk Ayrıştırıcı (gunes_tr_law_parser.py)" : "4. Gunes Dili Turkish Legal Parser (gunes_tr_law_parser.py)";
-  document.getElementById("hLabor").textContent = tr
-    ? "5. 4857 İş Kanunu İhbar & Yıllık İzin Doğrulayıcı (IsKanunu4857.lean)" : "5. Labor Law 4857 Notice & Leave Verifier (IsKanunu4857.lean)";
-  document.getElementById("hM90").textContent = tr
-    ? "6. AY m.90/5 × AİHS & 30 Gün Bireysel Başvuru (AnayasaM90AIHS.lean)" : "6. Art. 90/5 ECHR & 30-Day Application Verifier (AnayasaM90AIHS.lean)";
-  document.getElementById("hRefs").textContent = tr
-    ? "Kaynakça ve Açık Bilim Teşekkürleri" : "References & Open-Science Acknowledgments";
-  document.getElementById("hTeam").textContent = tr
-    ? "Proje Ekibi, Kurumsal Çatı ve Lisans Mimarisi" : "Project Team, Rights Holder & Licensing Architecture";
-  document.getElementById("ecoLink").textContent = tr
-    ? "Teknoloji Külliyatı & Kaynakça" : "Technology Corpus & References";
-  document.getElementById("footerSlogan").textContent = tr
-    ? "ITouch Systems (Çukurova Üniversitesi Teknokent) · Hukuk tahmin edilmez, kanıtlanır."
-    : "ITouch Systems (Cukurova University Technopark) · Law is not guessed; it is proved.";
-}
-
-function evalLabor() {
-  const months = Math.max(0, parseInt(document.getElementById("iskMonths").value || "0", 10));
-  const age = Math.max(15, parseInt(document.getElementById("iskAge").value || "15", 10));
-  const ug = document.getElementById("iskUnderground").checked;
-  const ihbar = months < 6 ? 14 : (months < 18 ? 28 : (months < 36 ? 42 : 56));
-  const years = Math.floor(months / 12);
-  let izin = 0;
-  if (years >= 1) {
-    let base = years <= 5 ? 14 : (years < 15 ? 20 : 26);
-    if (age <= 18 || age >= 50) base = Math.max(base, 20);
-    izin = base + (ug ? 4 : 0);
-  }
-  document.getElementById("outLabor").textContent =
-    `4857 m.17 İhbar Süresi: ${ihbar} gün (${ihbar/7} hafta)\n4857 m.53 Yıllık İzin (${years} tam yıl, yaş ${age}): ${izin} gün\nTeoremler: ihbar_monoton & yillikIzin_ust_sinir_30 (0 sorry)`;
-}
-
-function evalM90() {
-  const exh = document.getElementById("m90Exhaust").value;
-  const days = Math.max(0, parseInt(document.getElementById("m90Days").value || "0", 10));
-  const openTex = document.getElementById("m90OpenTex").checked;
-  const box = document.getElementById("outM90");
-  if (exh === "none") {
-    box.className = "out-box";
-    box.textContent = "HÜKÜM: belirsiz (.eksikOlgu)\nOlağan kanun yollarının tüketilip tüketilmediği belirsiz; ihlale çökmez.\nTeorem: m148_eksik_olgu_ihlal_olmaz";
-  } else if (exh === "false") {
-    box.className = "out-box warn";
-    box.textContent = "HÜKÜM: ihlal (Kabul Edilemezlik)\nAY m.148/3: Olağan kanun yolları tüketilmemiş.\nTeorem: m148_ic_hukuk_tukenmezse_ihlal";
-  } else if (days > 30) {
-    box.className = "out-box warn";
-    box.textContent = `HÜKÜM: ihlal (Süre Aşımı: ${days} > 30 gün)\n6216 s.K. m.47/5: 30 günlük süre aşılmış.\nTeorem: m148_30_gun_asimi_ihlal`;
-  } else if (openTex) {
-    box.className = "out-box";
-    box.textContent = "HÜKÜM: belirsiz (.acikDoku)\nAY m.13 ölçülülük denetimi yargısal takdir alanındadır (L4 sınırı korunur).\nTeorem: m148_acik_doku_asla_ihlal_degil";
-  } else {
-    box.className = "out-box";
-    box.textContent = "HÜKÜM: saglandi\nAY m.148/3 şekli kabul edilebilirlik şartları sağlandı.\nTeorem: m148_suresinde_ve_acik_saglandi";
-  }
-}
-
-fetch("verified_metrics.json").then(r => r.ok ? r.json() : null).then(d => {
-  if (!d) return;
-  document.getElementById("kpiThms").textContent = d.total_theorems;
-  document.getElementById("kpiFiles").textContent = d.files_checked;
-  document.getElementById("kpiAxioms").textContent = `${d.verified_axiom_checks} / ${d.verified_axiom_checks}`;
-  document.getElementById("kpiNC").textContent = `${d.negative_controls_passed} / ${d.negative_controls_total} · ${d.golden_vectors_passed} / ${d.golden_vectors_total}`;
-  document.getElementById("kpiSha").textContent = d.corpus_sha256.slice(0, 8);
-}).catch(() => {});
-
-evalHierarchy(); evalAYM(); evalTCK(); evalParser(); evalLabor(); evalM90();
-</script>
+<script src="js/system2_router.js"></script>
+<script src="js/studio.js"></script>
 </body>
 </html>

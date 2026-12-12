@@ -1,0 +1,2276 @@
+{
+  "repo": "pCwOrM/lean-tr-law",
+  "total_theorems": 324,
+  "original_trlaw_theorems": 249,
+  "adapted_kernel_theorems": 75,
+  "theorems": [
+    {
+      "name": "core_refs_sound",
+      "module": "TrLaw.Acts.Anayasa1982",
+      "file": "TrLaw/Acts/Anayasa1982.lean",
+      "line": 40,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "anayasa_m11_over_kanun",
+      "module": "TrLaw.Acts.Anayasa1982",
+      "file": "TrLaw/Acts/Anayasa1982.lean",
+      "line": 42,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "anayasa_m90_5_over_kanun",
+      "module": "TrLaw.Acts.Anayasa1982",
+      "file": "TrLaw/Acts/Anayasa1982.lean",
+      "line": 44,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kanun_over_cbk_m104_17",
+      "module": "TrLaw.Acts.Anayasa1982",
+      "file": "TrLaw/Acts/Anayasa1982.lean",
+      "line": 45,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "cbk_vs_kanun_resolved_consistent",
+      "module": "TrLaw.Acts.Anayasa1982",
+      "file": "TrLaw/Acts/Anayasa1982.lean",
+      "line": 56,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "aym_270_still_active_day_1269",
+      "module": "TrLaw.Acts.Anayasa1982",
+      "file": "TrLaw/Acts/Anayasa1982.lean",
+      "line": 86,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "aym_270_repaired_complete",
+      "module": "TrLaw.Acts.Anayasa1982",
+      "file": "TrLaw/Acts/Anayasa1982.lean",
+      "line": 106,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m90_aihs_refs_sound",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 36,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m90_aihs_refs_expanded",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 38,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yasam_uc_belgede_dokunulmaz",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 72,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "iskence_uc_belgede_dokunulmaz",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 74,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "geriye_yurumezlik_uc_belgede_dokunulmaz",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 75,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ortak_cekirdek_ay_ve_aihs_korur",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 76,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "aihs_cekirdek_iccpr_icinde",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 81,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ifade_ohal_sinirli_askiya_alinabilir",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 86,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ay90_5_aihs_kanunu_yener",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 103,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ay90_5_anayasa_altinda",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 105,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ay90_5_catisma_tutarli",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 106,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m148_eksik_olgu_ihlal_olmaz",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 133,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m148_ic_hukuk_tukenmezse_ihlal",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 137,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m148_30_gun_asimi_ihlal",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 141,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m148_olcululuk_acik_doku_korunur",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 145,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m148_suresinde_ve_acik_saglandi",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 150,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m148_acik_doku_asla_ihlal_degil",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 155,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m148_sure_grid_consistent",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 169,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m148_sure_grid_complete",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 174,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m90_okuma_uzayi_16_hucre",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 209,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m90_okuma_usul_eksik_ihlal",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 211,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m90_okuma_temel_hak_disi_belirsiz",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 215,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m90_okuma_uyumlu_daima_saglandi",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 219,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m90_okuma_uzayi_catisma_uretir",
+      "module": "TrLaw.Acts.AnayasaM90AIHS",
+      "file": "TrLaw/Acts/AnayasaM90AIHS.lean",
+      "line": 223,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ilk_dort_madde_1982den_beri_degismez",
+      "module": "TrLaw.Acts.AnayasaReplay",
+      "file": "TrLaw/Acts/AnayasaReplay.lean",
+      "line": 22,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m90_5_2004_oncesi_yok",
+      "module": "TrLaw.Acts.AnayasaReplay",
+      "file": "TrLaw/Acts/AnayasaReplay.lean",
+      "line": 26,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m90_5_2004_ve_sonrasi_aktif",
+      "module": "TrLaw.Acts.AnayasaReplay",
+      "file": "TrLaw/Acts/AnayasaReplay.lean",
+      "line": 31,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m148_3_2010_oncesi_yok",
+      "module": "TrLaw.Acts.AnayasaReplay",
+      "file": "TrLaw/Acts/AnayasaReplay.lean",
+      "line": 35,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m148_3_2010_ve_sonrasi_aktif",
+      "module": "TrLaw.Acts.AnayasaReplay",
+      "file": "TrLaw/Acts/AnayasaReplay.lean",
+      "line": 40,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m104_17_2017_oncesi_yok",
+      "module": "TrLaw.Acts.AnayasaReplay",
+      "file": "TrLaw/Acts/AnayasaReplay.lean",
+      "line": 44,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "m104_17_2017_ve_sonrasi_aktif",
+      "module": "TrLaw.Acts.AnayasaReplay",
+      "file": "TrLaw/Acts/AnayasaReplay.lean",
+      "line": 49,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "anayasa_replay_monoton",
+      "module": "TrLaw.Acts.AnayasaReplay",
+      "file": "TrLaw/Acts/AnayasaReplay.lean",
+      "line": 53,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "anayasa_2026_tum_kurumlar_aktif",
+      "module": "TrLaw.Acts.AnayasaReplay",
+      "file": "TrLaw/Acts/AnayasaReplay.lean",
+      "line": 59,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "anayasa_1982_yalniz_cekirdek_aktif",
+      "module": "TrLaw.Acts.AnayasaReplay",
+      "file": "TrLaw/Acts/AnayasaReplay.lean",
+      "line": 63,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ay90_5_bireysel_basvurudan_once_geldi",
+      "module": "TrLaw.Acts.AnayasaReplay",
+      "file": "TrLaw/Acts/AnayasaReplay.lean",
+      "line": 70,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "bireysel_basvuru_cbk_oncesi_geldi",
+      "module": "TrLaw.Acts.AnayasaReplay",
+      "file": "TrLaw/Acts/AnayasaReplay.lean",
+      "line": 74,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "fsek_tkhk_refs_sound",
+      "module": "TrLaw.Acts.FSEK5846TKHK6502",
+      "file": "TrLaw/Acts/FSEK5846TKHK6502.lean",
+      "line": 33,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "fsek_m31_resmi_mevzuat_daima_serbest",
+      "module": "TrLaw.Acts.FSEK5846TKHK6502",
+      "file": "TrLaw/Acts/FSEK5846TKHK6502.lean",
+      "line": 48,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "fsek_m27_70_yil_icinde_korunur",
+      "module": "TrLaw.Acts.FSEK5846TKHK6502",
+      "file": "TrLaw/Acts/FSEK5846TKHK6502.lean",
+      "line": 52,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "fsek_m27_70_yil_sonrasi_kamu_mali",
+      "module": "TrLaw.Acts.FSEK5846TKHK6502",
+      "file": "TrLaw/Acts/FSEK5846TKHK6502.lean",
+      "line": 56,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "fsek_m27_grid_consistent",
+      "module": "TrLaw.Acts.FSEK5846TKHK6502",
+      "file": "TrLaw/Acts/FSEK5846TKHK6502.lean",
+      "line": 70,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "fsek_m27_grid_complete",
+      "module": "TrLaw.Acts.FSEK5846TKHK6502",
+      "file": "TrLaw/Acts/FSEK5846TKHK6502.lean",
+      "line": 75,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "cayma_14_gun_ici_saglandi",
+      "module": "TrLaw.Acts.FSEK5846TKHK6502",
+      "file": "TrLaw/Acts/FSEK5846TKHK6502.lean",
+      "line": 90,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "cayma_14_gun_sonrasi_bilgilendirmeli_ihlal",
+      "module": "TrLaw.Acts.FSEK5846TKHK6502",
+      "file": "TrLaw/Acts/FSEK5846TKHK6502.lean",
+      "line": 98,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "cayma_bilgilendirme_yoksa_365_gun",
+      "module": "TrLaw.Acts.FSEK5846TKHK6502",
+      "file": "TrLaw/Acts/FSEK5846TKHK6502.lean",
+      "line": 103,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "cayma_365_gun_sonrasi_ihlal",
+      "module": "TrLaw.Acts.FSEK5846TKHK6502",
+      "file": "TrLaw/Acts/FSEK5846TKHK6502.lean",
+      "line": 107,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "cayma_suresi_bilgilendirmesiz_uzar",
+      "module": "TrLaw.Acts.FSEK5846TKHK6502",
+      "file": "TrLaw/Acts/FSEK5846TKHK6502.lean",
+      "line": 112,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tkhk_alti_ay_karine_saglandi",
+      "module": "TrLaw.Acts.FSEK5846TKHK6502",
+      "file": "TrLaw/Acts/FSEK5846TKHK6502.lean",
+      "line": 118,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tkhk_tasinmaz_tasinirdan_uzun",
+      "module": "TrLaw.Acts.FSEK5846TKHK6502",
+      "file": "TrLaw/Acts/FSEK5846TKHK6502.lean",
+      "line": 125,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "isKanunu_refs_sound",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 52,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "isKanunu_refs_expanded",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 54,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ihbar_alt_sinir",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 66,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ihbar_ust_sinir",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 71,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ihbar_monoton",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 76,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ihbar_grid_consistent",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 93,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ihbar_grid_complete",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 98,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yillikIzin_bir_yil_alti_sifir",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 119,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yillikIzin_yas_18_alti_taban_20",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 123,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yillikIzin_yas_50_ustu_taban_20",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 130,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yillikIzin_yeralti_arti4",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 137,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "temelYillikIzin_monoton",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 142,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yillikIzin_ust_sinir_30",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 148,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "fazlaSure_lt_fazlaCalisma",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 162,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "fazlaCalisma_ucret_artirir",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 164,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "fazlaSure_ucret_artirir",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 170,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "haftalik_45_saat_esik",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 178,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yillik_270_saat_tavan_kontrol",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 184,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kidem_sifir_yil",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 191,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kidem_tavan_asmaz",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 195,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kidem_monoton_yil",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 203,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kidem_monoton_ucret",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 213,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hakliFesih_alti_isgunu_asimi_ihlal",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 234,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hakliFesih_bir_yil_asimi_ihlal",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 238,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hakliFesih_acikDoku_ihlal_degil",
+      "module": "TrLaw.Acts.IsKanunu4857",
+      "file": "TrLaw/Acts/IsKanunu4857.lean",
+      "line": 243,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kvkk_article_count",
+      "module": "TrLaw.Acts.KVKK6698",
+      "file": "TrLaw/Acts/KVKK6698.lean",
+      "line": 63,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kvkk_refs_all_sound",
+      "module": "TrLaw.Acts.KVKK6698",
+      "file": "TrLaw/Acts/KVKK6698.lean",
+      "line": 84,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kvkk_refs_sound_expanded",
+      "module": "TrLaw.Acts.KVKK6698",
+      "file": "TrLaw/Acts/KVKK6698.lean",
+      "line": 86,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kvkk_m9_pre_2024_consistent",
+      "module": "TrLaw.Acts.KVKK6698",
+      "file": "TrLaw/Acts/KVKK6698.lean",
+      "line": 103,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kvkk_m9_post_2024_consistent",
+      "module": "TrLaw.Acts.KVKK6698",
+      "file": "TrLaw/Acts/KVKK6698.lean",
+      "line": 116,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kvkk_breach_72h_consistent",
+      "module": "TrLaw.Acts.KVKK6698",
+      "file": "TrLaw/Acts/KVKK6698.lean",
+      "line": 140,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kvkk_breach_72h_complete",
+      "module": "TrLaw.Acts.KVKK6698",
+      "file": "TrLaw/Acts/KVKK6698.lean",
+      "line": 145,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kvkk_m18_limits_consistent",
+      "module": "TrLaw.Acts.KVKK6698",
+      "file": "TrLaw/Acts/KVKK6698.lean",
+      "line": 160,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kvkk_m18_limits_compliable",
+      "module": "TrLaw.Acts.KVKK6698",
+      "file": "TrLaw/Acts/KVKK6698.lean",
+      "line": 170,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hmk_sure_refs_sound",
+      "module": "TrLaw.Acts.SurelerHMK6100",
+      "file": "TrLaw/Acts/SurelerHMK6100.lean",
+      "line": 37,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "cumhuriyet_bayrami_tatil",
+      "module": "TrLaw.Acts.SurelerHMK6100",
+      "file": "TrLaw/Acts/SurelerHMK6100.lean",
+      "line": 67,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "zafer_bayrami_tatil",
+      "module": "TrLaw.Acts.SurelerHMK6100",
+      "file": "TrLaw/Acts/SurelerHMK6100.lean",
+      "line": 69,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "adli_tatil_araligi_dogru",
+      "module": "TrLaw.Acts.SurelerHMK6100",
+      "file": "TrLaw/Acts/SurelerHMK6100.lean",
+      "line": 70,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ilkIsGunu_asla_geri_gitmez",
+      "module": "TrLaw.Acts.SurelerHMK6100",
+      "file": "TrLaw/Acts/SurelerHMK6100.lean",
+      "line": 73,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ilkIsGunu_is_gununde_sabit",
+      "module": "TrLaw.Acts.SurelerHMK6100",
+      "file": "TrLaw/Acts/SurelerHMK6100.lean",
+      "line": 82,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hmk_adli_tatil_7_gun_uzar",
+      "module": "TrLaw.Acts.SurelerHMK6100",
+      "file": "TrLaw/Acts/SurelerHMK6100.lean",
+      "line": 86,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hmk_sure_asla_kisalmaz",
+      "module": "TrLaw.Acts.SurelerHMK6100",
+      "file": "TrLaw/Acts/SurelerHMK6100.lean",
+      "line": 91,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hmk_29_ekim_30_ekime_sarkar",
+      "module": "TrLaw.Acts.SurelerHMK6100",
+      "file": "TrLaw/Acts/SurelerHMK6100.lean",
+      "line": 96,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hmk_19_mayis_ilk_is_gunu_141",
+      "module": "TrLaw.Acts.SurelerHMK6100",
+      "file": "TrLaw/Acts/SurelerHMK6100.lean",
+      "line": 98,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "adli_tatil_sonu_30_agustos_icin_250",
+      "module": "TrLaw.Acts.SurelerHMK6100",
+      "file": "TrLaw/Acts/SurelerHMK6100.lean",
+      "line": 99,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tbk_refs_sound",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 34,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozel_lt_genel",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 43,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "haksizFiil_ogrenme_le_azami",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 45,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tbk_m146_consistent",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 62,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tbk_m146_complete",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 67,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tbk_m147_consistent",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 73,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tbk_m147_complete",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 78,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "minRat_le_left",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 94,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "minRat_le_right",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 102,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "applyToNat_monoton_rat",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 108,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kiraArtisi_tufeyi_asmaz",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 145,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kiraArtisi_sozlesmeyi_asmaz",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 150,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yeniKira_eskisinden_az_degil",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 155,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kiraArtis_monoton_eskiKira",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 160,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "gabin_bes_yil_tavan",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 180,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "gabin_acik_oransizlik_belirsiz",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 187,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "muteselsil_rucu_korunum",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 196,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "muteselsil_eksik_odemede_rucu_yok",
+      "module": "TrLaw.Acts.TBK6098",
+      "file": "TrLaw/Acts/TBK6098.lean",
+      "line": 203,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tck_m31_consistent",
+      "module": "TrLaw.Acts.TCK5237",
+      "file": "TrLaw/Acts/TCK5237.lean",
+      "line": 26,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tck_m31_complete",
+      "module": "TrLaw.Acts.TCK5237",
+      "file": "TrLaw/Acts/TCK5237.lean",
+      "line": 32,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tck_m31_broken_finds_gap_12",
+      "module": "TrLaw.Acts.TCK5237",
+      "file": "TrLaw/Acts/TCK5237.lean",
+      "line": 44,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tck_indirim_sirasi_1_6_lt_1_3_lt_1_2",
+      "module": "TrLaw.Acts.TCK5237",
+      "file": "TrLaw/Acts/TCK5237.lean",
+      "line": 57,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tck_m43_artirim_araligi_gecerli",
+      "module": "TrLaw.Acts.TCK5237",
+      "file": "TrLaw/Acts/TCK5237.lean",
+      "line": 61,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tck_m62_strictly_reduces",
+      "module": "TrLaw.Acts.TCK5237",
+      "file": "TrLaw/Acts/TCK5237.lean",
+      "line": 68,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tck7_refs_sound",
+      "module": "TrLaw.Acts.TCK7LeheKanun",
+      "file": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "line": 29,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "lehe_olaydan_agir_olamaz",
+      "module": "TrLaw.Acts.TCK7LeheKanun",
+      "file": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "line": 41,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "lehe_karardan_agir_olamaz",
+      "module": "TrLaw.Acts.TCK7LeheKanun",
+      "file": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "line": 45,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "lehe_global_optimal",
+      "module": "TrLaw.Acts.TCK7LeheKanun",
+      "file": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "line": 49,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "lehe_komutatif",
+      "module": "TrLaw.Acts.TCK7LeheKanun",
+      "file": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "line": 54,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "lehe_idempotent",
+      "module": "TrLaw.Acts.TCK7LeheKanun",
+      "file": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "line": 58,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "lehe_monoton",
+      "module": "TrLaw.Acts.TCK7LeheKanun",
+      "file": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "line": 62,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "suc_olmaktan_cikarma_sifir",
+      "module": "TrLaw.Acts.TCK7LeheKanun",
+      "file": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "line": 67,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "foldl_min_le_init",
+      "module": "TrLaw.Acts.TCK7LeheKanun",
+      "file": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "line": 72,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "foldl_min_le_mem",
+      "module": "TrLaw.Acts.TCK7LeheKanun",
+      "file": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "line": 80,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "leheZincir_olaydan_agir_olamaz",
+      "module": "TrLaw.Acts.TCK7LeheKanun",
+      "file": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "line": 91,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "leheZincir_her_elemandan_kucuk_esit",
+      "module": "TrLaw.Acts.TCK7LeheKanun",
+      "file": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "line": 95,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "leheZincir_sifir_yutar",
+      "module": "TrLaw.Acts.TCK7LeheKanun",
+      "file": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "line": 99,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "geciciKanun_olay_tarihi_uygulanir",
+      "module": "TrLaw.Acts.TCK7LeheKanun",
+      "file": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "line": 104,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "olaganKanun_lehe_uygulanir",
+      "module": "TrLaw.Acts.TCK7LeheKanun",
+      "file": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "line": 108,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "infaz_agir_ceza_ihlal",
+      "module": "TrLaw.Acts.TCK7LeheKanun",
+      "file": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "line": 121,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "infaz_yorum_acikDoku_korunur",
+      "module": "TrLaw.Acts.TCK7LeheKanun",
+      "file": "TrLaw/Acts/TCK7LeheKanun.lean",
+      "line": 125,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tmk_miras_refs_sound",
+      "module": "TrLaw.Acts.TMK4721Miras",
+      "file": "TrLaw/Acts/TMK4721Miras.lean",
+      "line": 33,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "miras_payi_bire_tam_korunum",
+      "module": "TrLaw.Acts.TMK4721Miras",
+      "file": "TrLaw/Acts/TMK4721Miras.lean",
+      "line": 56,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "es_payi_zumre_arttikca_buyur",
+      "module": "TrLaw.Acts.TMK4721Miras",
+      "file": "TrLaw/Acts/TMK4721Miras.lean",
+      "line": 60,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tereke_dagitimi_tereke_asmaz",
+      "module": "TrLaw.Acts.TMK4721Miras",
+      "file": "TrLaw/Acts/TMK4721Miras.lean",
+      "line": 66,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "sakli_pay_ve_tasarruf_bire_esit",
+      "module": "TrLaw.Acts.TMK4721Miras",
+      "file": "TrLaw/Acts/TMK4721Miras.lean",
+      "line": 86,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "sakli_pay_biri_asmaz",
+      "module": "TrLaw.Acts.TMK4721Miras",
+      "file": "TrLaw/Acts/TMK4721Miras.lean",
+      "line": 90,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birinci_ve_ikinci_zumre_sakli_pay_esit",
+      "module": "TrLaw.Acts.TMK4721Miras",
+      "file": "TrLaw/Acts/TMK4721Miras.lean",
+      "line": 94,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tenkis_sinir_icinde_sifir",
+      "module": "TrLaw.Acts.TMK4721Miras",
+      "file": "TrLaw/Acts/TMK4721Miras.lean",
+      "line": 106,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tenkis_tasarrufu_asmaz",
+      "module": "TrLaw.Acts.TMK4721Miras",
+      "file": "TrLaw/Acts/TMK4721Miras.lean",
+      "line": 112,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tenkis_sonrasi_sinir_icinde",
+      "module": "TrLaw.Acts.TMK4721Miras",
+      "file": "TrLaw/Acts/TMK4721Miras.lean",
+      "line": 118,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tereke_korunumu_sakli_ve_tasarruf",
+      "module": "TrLaw.Acts.TMK4721Miras",
+      "file": "TrLaw/Acts/TMK4721Miras.lean",
+      "line": 124,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ttk_refs_sound",
+      "module": "TrLaw.Acts.TTK6102",
+      "file": "TrLaw/Acts/TTK6102.lean",
+      "line": 32,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ttk_nisap_sirasi",
+      "module": "TrLaw.Acts.TTK6102",
+      "file": "TrLaw/Acts/TTK6102.lean",
+      "line": 42,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "nisap_monoton_katilim",
+      "module": "TrLaw.Acts.TTK6102",
+      "file": "TrLaw/Acts/TTK6102.lean",
+      "line": 52,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tam_katilim_her_nisabi_saglar",
+      "module": "TrLaw.Acts.TTK6102",
+      "file": "TrLaw/Acts/TTK6102.lean",
+      "line": 58,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ttk_m82_10_yil_tutarli",
+      "module": "TrLaw.Acts.TTK6102",
+      "file": "TrLaw/Acts/TTK6102.lean",
+      "line": 74,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ttk_m82_10_yil_tam",
+      "module": "TrLaw.Acts.TTK6102",
+      "file": "TrLaw/Acts/TTK6102.lean",
+      "line": 79,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tasiyici_tavan_koli_alt_sinir",
+      "module": "TrLaw.Acts.TTK6102",
+      "file": "TrLaw/Acts/TTK6102.lean",
+      "line": 94,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tasiyici_tavan_kg_alt_sinir",
+      "module": "TrLaw.Acts.TTK6102",
+      "file": "TrLaw/Acts/TTK6102.lean",
+      "line": 99,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tasiyici_tavan_monoton_koli",
+      "module": "TrLaw.Acts.TTK6102",
+      "file": "TrLaw/Acts/TTK6102.lean",
+      "line": 104,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tasiyici_tavan_monoton_kg",
+      "module": "TrLaw.Acts.TTK6102",
+      "file": "TrLaw/Acts/TTK6102.lean",
+      "line": 110,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tasiyici_sorumluluk_tavan_asmaz",
+      "module": "TrLaw.Acts.TTK6102",
+      "file": "TrLaw/Acts/TTK6102.lean",
+      "line": 116,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tasiyici_sorumluluk_zarari_asmaz",
+      "module": "TrLaw.Acts.TTK6102",
+      "file": "TrLaw/Acts/TTK6102.lean",
+      "line": 121,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "deniz_zamanasimi_1_yil_lt_tbk_10_yil",
+      "module": "TrLaw.Acts.TTK6102",
+      "file": "TrLaw/Acts/TTK6102.lean",
+      "line": 128,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ttk_m1188_consistent",
+      "module": "TrLaw.Acts.TTK6102",
+      "file": "TrLaw/Acts/TTK6102.lean",
+      "line": 137,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ttk_m1188_complete",
+      "module": "TrLaw.Acts.TTK6102",
+      "file": "TrLaw/Acts/TTK6102.lean",
+      "line": 142,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "catma_kusur_orani_acik_doku",
+      "module": "TrLaw.Acts.TTK6102",
+      "file": "TrLaw/Acts/TTK6102.lean",
+      "line": 157,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "catma_iki_yil_zamanasimi_ihlal",
+      "module": "TrLaw.Acts.TTK6102",
+      "file": "TrLaw/Acts/TTK6102.lean",
+      "line": 162,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "vergi_refs_sound",
+      "module": "TrLaw.Acts.VUK213KDV3065",
+      "file": "TrLaw/Acts/VUK213KDV3065.lean",
+      "line": 34,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "vuk_m114_5_yil_tutarli",
+      "module": "TrLaw.Acts.VUK213KDV3065",
+      "file": "TrLaw/Acts/VUK213KDV3065.lean",
+      "line": 47,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "vuk_m114_5_yil_tam",
+      "module": "TrLaw.Acts.VUK213KDV3065",
+      "file": "TrLaw/Acts/VUK213KDV3065.lean",
+      "line": 52,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ttk_saklama_vuk_saklamayi_kapsar",
+      "module": "TrLaw.Acts.VUK213KDV3065",
+      "file": "TrLaw/Acts/VUK213KDV3065.lean",
+      "line": 58,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "vergi_ziyai_sirasi",
+      "module": "TrLaw.Acts.VUK213KDV3065",
+      "file": "TrLaw/Acts/VUK213KDV3065.lean",
+      "line": 68,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kacakcilik_standart_uc_kati",
+      "module": "TrLaw.Acts.VUK213KDV3065",
+      "file": "TrLaw/Acts/VUK213KDV3065.lean",
+      "line": 72,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "gec_beyan_standarttan_az",
+      "module": "TrLaw.Acts.VUK213KDV3065",
+      "file": "TrLaw/Acts/VUK213KDV3065.lean",
+      "line": 78,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kdv_oran_sirasi",
+      "module": "TrLaw.Acts.VUK213KDV3065",
+      "file": "TrLaw/Acts/VUK213KDV3065.lean",
+      "line": 96,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kdv_monoton_matrah",
+      "module": "TrLaw.Acts.VUK213KDV3065",
+      "file": "TrLaw/Acts/VUK213KDV3065.lean",
+      "line": 100,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kdv_1_le_10",
+      "module": "TrLaw.Acts.VUK213KDV3065",
+      "file": "TrLaw/Acts/VUK213KDV3065.lean",
+      "line": 105,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kdv_10_le_20",
+      "module": "TrLaw.Acts.VUK213KDV3065",
+      "file": "TrLaw/Acts/VUK213KDV3065.lean",
+      "line": 111,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kdv_brut_ge_matrah",
+      "module": "TrLaw.Acts.VUK213KDV3065",
+      "file": "TrLaw/Acts/VUK213KDV3065.lean",
+      "line": 117,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kdv_sifir_matrah_sifir",
+      "module": "TrLaw.Acts.VUK213KDV3065",
+      "file": "TrLaw/Acts/VUK213KDV3065.lean",
+      "line": 122,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kdv_brut_korunum",
+      "module": "TrLaw.Acts.VUK213KDV3065",
+      "file": "TrLaw/Acts/VUK213KDV3065.lean",
+      "line": 127,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "norm_overrides_irrefl",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 9,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "norm_overrides_asymm",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 15,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "norm_overrides_trans",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 20,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "norm_anayasa_en_ust",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 25,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "norm_teblig_en_alt",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 28,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "rat_equiv_refl",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 38,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "rat_equiv_symm",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 40,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "rat_equiv_trans",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 42,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "rat_le_refl",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 54,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "rat_le_trans",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 58,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "rat_add_comm_equiv",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 73,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "rat_mul_comm_equiv",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 78,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "rat_apply_monoton_base",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 83,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "galois_baglantisi",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 96,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kural_ekleme_uyumu_daraltir",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 104,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "bos_yukumluluk_herkes_uyumlu",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 109,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "zmod9_bound",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 123,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "zmod9_ideal_iff_dvd3",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 127,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "zmod9_ideal_add_closed",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 131,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "zmod9_ideal_mul_closed",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 136,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "zmod9_zero_in_ideal",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 143,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "zmod9_three_in_ideal",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 147,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "zmod9_six_in_ideal",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 151,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kademeli_monoton",
+      "module": "TrLaw.Logic.AlgebraicLaw",
+      "file": "TrLaw/Logic/AlgebraicLaw.lean",
+      "line": 163,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "consistent_of_sub",
+      "module": "TrLaw.Logic.Amend",
+      "file": "TrLaw/Logic/Amend.lean",
+      "line": 12,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "complete_of_super",
+      "module": "TrLaw.Logic.Amend",
+      "file": "TrLaw/Logic/Amend.lean",
+      "line": 18,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "redundant_consistent",
+      "module": "TrLaw.Logic.Amend",
+      "file": "TrLaw/Logic/Amend.lean",
+      "line": 37,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "withDefault_consistent",
+      "module": "TrLaw.Logic.Amend",
+      "file": "TrLaw/Logic/Amend.lean",
+      "line": 50,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "withDefault_determinate",
+      "module": "TrLaw.Logic.Amend",
+      "file": "TrLaw/Logic/Amend.lean",
+      "line": 61,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "onDay_mem",
+      "module": "TrLaw.Logic.AYM",
+      "file": "TrLaw/Logic/AYM.lean",
+      "line": 46,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "inForce_during_deferral",
+      "module": "TrLaw.Logic.AYM",
+      "file": "TrLaw/Logic/AYM.lean",
+      "line": 55,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "not_inForce_after_effective",
+      "module": "TrLaw.Logic.AYM",
+      "file": "TrLaw/Logic/AYM.lean",
+      "line": 63,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "replacement_closes_annulment_gap",
+      "module": "TrLaw.Logic.AYM",
+      "file": "TrLaw/Logic/AYM.lean",
+      "line": 84,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "consistent_of_compliable",
+      "module": "TrLaw.Logic.Comply",
+      "file": "TrLaw/Logic/Comply.lean",
+      "line": 20,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "exists_conduct",
+      "module": "TrLaw.Logic.Comply",
+      "file": "TrLaw/Logic/Comply.lean",
+      "line": 47,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Norm.clash_iff",
+      "module": "TrLaw.Logic.Comply",
+      "file": "TrLaw/Logic/Comply.lean",
+      "line": 59,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Norm.consistent_iff_compliable",
+      "module": "TrLaw.Logic.Comply",
+      "file": "TrLaw/Logic/Comply.lean",
+      "line": 64,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "values_consistent_iff_compliable",
+      "module": "TrLaw.Logic.Comply",
+      "file": "TrLaw/Logic/Comply.lean",
+      "line": 91,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Limit.clash_iff",
+      "module": "TrLaw.Logic.Comply",
+      "file": "TrLaw/Logic/Comply.lean",
+      "line": 123,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "le_maxl",
+      "module": "TrLaw.Logic.Comply",
+      "file": "TrLaw/Logic/Comply.lean",
+      "line": 138,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "maxl_zero_or_mem",
+      "module": "TrLaw.Logic.Comply",
+      "file": "TrLaw/Logic/Comply.lean",
+      "line": 146,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Limit.consistent_iff_compliable",
+      "module": "TrLaw.Logic.Comply",
+      "file": "TrLaw/Logic/Comply.lean",
+      "line": 158,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Norm.not_compliable",
+      "module": "TrLaw.Logic.Comply",
+      "file": "TrLaw/Logic/Comply.lean",
+      "line": 192,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "values_not_compliable",
+      "module": "TrLaw.Logic.Comply",
+      "file": "TrLaw/Logic/Comply.lean",
+      "line": 199,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "rat_add_le_one_iff",
+      "module": "TrLaw.Logic.DeonticTR",
+      "file": "TrLaw/Logic/DeonticTR.lean",
+      "line": 46,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "apply_le_base_of_le_one",
+      "module": "TrLaw.Logic.DeonticTR",
+      "file": "TrLaw/Logic/DeonticTR.lean",
+      "line": 51,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "penalty_reduction_lt_base",
+      "module": "TrLaw.Logic.DeonticTR",
+      "file": "TrLaw/Logic/DeonticTR.lean",
+      "line": 59,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "eval_congr",
+      "module": "TrLaw.Logic.Grid",
+      "file": "TrLaw/Logic/Grid.lean",
+      "line": 34,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "mem_thresholdsOn",
+      "module": "TrLaw.Logic.Grid",
+      "file": "TrLaw/Logic/Grid.lean",
+      "line": 54,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "decide_congr'",
+      "module": "TrLaw.Logic.Grid",
+      "file": "TrLaw/Logic/Grid.lean",
+      "line": 60,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "GCond.eval_repv",
+      "module": "TrLaw.Logic.Grid",
+      "file": "TrLaw/Logic/Grid.lean",
+      "line": 65,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "take_length",
+      "module": "TrLaw.Logic.Grid",
+      "file": "TrLaw/Logic/Grid.lean",
+      "line": 99,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "vecFun_take",
+      "module": "TrLaw.Logic.Grid",
+      "file": "TrLaw/Logic/Grid.lean",
+      "line": 104,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "take_repv_mem",
+      "module": "TrLaw.Logic.Grid",
+      "file": "TrLaw/Logic/Grid.lean",
+      "line": 115,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "consistent_iff",
+      "module": "TrLaw.Logic.Grid",
+      "file": "TrLaw/Logic/Grid.lean",
+      "line": 152,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "complete_iff",
+      "module": "TrLaw.Logic.Grid",
+      "file": "TrLaw/Logic/Grid.lean",
+      "line": 186,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "GCond.agree_iff",
+      "module": "TrLaw.Logic.Grid",
+      "file": "TrLaw/Logic/Grid.lean",
+      "line": 226,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "anayasa_overrides_kanun",
+      "module": "TrLaw.Logic.Hierarchy",
+      "file": "TrLaw/Logic/Hierarchy.lean",
+      "line": 34,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ay90_overrides_kanun",
+      "module": "TrLaw.Logic.Hierarchy",
+      "file": "TrLaw/Logic/Hierarchy.lean",
+      "line": 36,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kanun_overrides_cbk",
+      "module": "TrLaw.Logic.Hierarchy",
+      "file": "TrLaw/Logic/Hierarchy.lean",
+      "line": 37,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "cbk_overrides_yonetmelik",
+      "module": "TrLaw.Logic.Hierarchy",
+      "file": "TrLaw/Logic/Hierarchy.lean",
+      "line": 38,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yonetmelik_overrides_teblig",
+      "module": "TrLaw.Logic.Hierarchy",
+      "file": "TrLaw/Logic/Hierarchy.lean",
+      "line": 39,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hierarchy_prevailing_consistent",
+      "module": "TrLaw.Logic.Hierarchy",
+      "file": "TrLaw/Logic/Hierarchy.lean",
+      "line": 56,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "determinate_of",
+      "module": "TrLaw.Logic.Law",
+      "file": "TrLaw/Logic/Law.lean",
+      "line": 36,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Contradiction.inconsistent",
+      "module": "TrLaw.Logic.Law",
+      "file": "TrLaw/Logic/Law.lean",
+      "line": 54,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Gap.incomplete",
+      "module": "TrLaw.Logic.Law",
+      "file": "TrLaw/Logic/Law.lean",
+      "line": 66,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Circular.undetermined",
+      "module": "TrLaw.Logic.Law",
+      "file": "TrLaw/Logic/Law.lean",
+      "line": 113,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Paradox.unsatisfiable",
+      "module": "TrLaw.Logic.Law",
+      "file": "TrLaw/Logic/Law.lean",
+      "line": 123,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Inverted.unfaithful",
+      "module": "TrLaw.Logic.Law",
+      "file": "TrLaw/Logic/Law.lean",
+      "line": 166,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "rep_le",
+      "module": "TrLaw.Logic.Measure",
+      "file": "TrLaw/Logic/Measure.lean",
+      "line": 40,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "rep_mem",
+      "module": "TrLaw.Logic.Measure",
+      "file": "TrLaw/Logic/Measure.lean",
+      "line": 47,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "le_rep",
+      "module": "TrLaw.Logic.Measure",
+      "file": "TrLaw/Logic/Measure.lean",
+      "line": 63,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "rep_lt_iff",
+      "module": "TrLaw.Logic.Measure",
+      "file": "TrLaw/Logic/Measure.lean",
+      "line": 74,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Cond.eval_rep",
+      "module": "TrLaw.Logic.Measure",
+      "file": "TrLaw/Logic/Measure.lean",
+      "line": 78,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "test_rep",
+      "module": "TrLaw.Logic.Measure",
+      "file": "TrLaw/Logic/Measure.lean",
+      "line": 128,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "yields_const",
+      "module": "TrLaw.Logic.Measure",
+      "file": "TrLaw/Logic/Measure.lean",
+      "line": 134,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "consistent_iff",
+      "module": "TrLaw.Logic.Measure",
+      "file": "TrLaw/Logic/Measure.lean",
+      "line": 139,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "complete_iff",
+      "module": "TrLaw.Logic.Measure",
+      "file": "TrLaw/Logic/Measure.lean",
+      "line": 160,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "clash_symm",
+      "module": "TrLaw.Logic.Norm",
+      "file": "TrLaw/Logic/Norm.lean",
+      "line": 22,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "clash_irrefl",
+      "module": "TrLaw.Logic.Norm",
+      "file": "TrLaw/Logic/Norm.lean",
+      "line": 24,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "belirsiz_asla_ihlal_degil",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 94,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "belirsiz_asla_saglandi_degil",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 100,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "catisma_asla_saglandi_degil",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 104,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "catisma_asla_ihlal_degil",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 108,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "acikDoku_eksikOlgu_ayri",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 112,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "degil_belirsiz_sinif_korur",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 116,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "degil_catisma_sinif_korur",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 120,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "degil_saglandi_ihlal",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 124,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "degil_ihlal_saglandi",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 128,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "degil_degil_sinif",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 132,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ve_catisma_sol",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 136,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ve_catisma_sag",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 140,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ve_saglandi_belirsiz_korur",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 144,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ve_belirsiz_saglandi_korur",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 148,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ve_ihlal_saglandi_ihlal",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 152,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ve_saglandi_saglandi",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 156,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "veya_catisma_sol",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 160,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "veya_saglandi_belirsiz_saglandi",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 164,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "veya_belirsiz_ihlal_belirsiz",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 168,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "veya_ihlal_ihlal",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 172,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yorumUzayi_bos_normBoslugu",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 176,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yorumUzayi_tek_korur",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 180,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "grade_trichotomy",
+      "module": "TrLaw.Logic.Reading",
+      "file": "TrLaw/Logic/Reading.lean",
+      "line": 22,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "genuine_not_drafting",
+      "module": "TrLaw.Logic.Reading",
+      "file": "TrLaw/Logic/Reading.lean",
+      "line": 30,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "sound_not_genuine",
+      "module": "TrLaw.Logic.Reading",
+      "file": "TrLaw/Logic/Reading.lean",
+      "line": 34,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "genuine_iff",
+      "module": "TrLaw.Logic.Reading",
+      "file": "TrLaw/Logic/Reading.lean",
+      "line": 37,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "specialis_drafting",
+      "module": "TrLaw.Logic.Reading",
+      "file": "TrLaw/Logic/Reading.lean",
+      "line": 48,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Law.mem_pull",
+      "module": "TrLaw.Logic.Refine",
+      "file": "TrLaw/Logic/Refine.lean",
+      "line": 13,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Rule.Dead.pull",
+      "module": "TrLaw.Logic.Refine",
+      "file": "TrLaw/Logic/Refine.lean",
+      "line": 43,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Duty.Impossible.pull",
+      "module": "TrLaw.Logic.Refine",
+      "file": "TrLaw/Logic/Refine.lean",
+      "line": 47,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Law.Consistent.pull",
+      "module": "TrLaw.Logic.Refine",
+      "file": "TrLaw/Logic/Refine.lean",
+      "line": 50,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Law.Complete.pull",
+      "module": "TrLaw.Logic.Refine",
+      "file": "TrLaw/Logic/Refine.lean",
+      "line": 57,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "prevailing_consistent",
+      "module": "TrLaw.Logic.Resolution",
+      "file": "TrLaw/Logic/Resolution.lean",
+      "line": 16,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "prevailing_by_rank_consistent",
+      "module": "TrLaw.Logic.Resolution",
+      "file": "TrLaw/Logic/Resolution.lean",
+      "line": 34,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "specific_unordered",
+      "module": "TrLaw.Logic.Resolution",
+      "file": "TrLaw/Logic/Resolution.lean",
+      "line": 46,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "withDefault_complete",
+      "module": "TrLaw.Logic.Resolution",
+      "file": "TrLaw/Logic/Resolution.lean",
+      "line": 56,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "consistent_unique",
+      "module": "TrLaw.Logic.Resolution",
+      "file": "TrLaw/Logic/Resolution.lean",
+      "line": 66,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "specialis_pair",
+      "module": "TrLaw.Logic.Resolution",
+      "file": "TrLaw/Logic/Resolution.lean",
+      "line": 71,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "specialis_pair'",
+      "module": "TrLaw.Logic.Resolution",
+      "file": "TrLaw/Logic/Resolution.lean",
+      "line": 85,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "unordered_pair",
+      "module": "TrLaw.Logic.Resolution",
+      "file": "TrLaw/Logic/Resolution.lean",
+      "line": 99,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Defs.plain_determined",
+      "module": "TrLaw.Logic.Resolution",
+      "file": "TrLaw/Logic/Resolution.lean",
+      "line": 110,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Defs.plain_satisfiable",
+      "module": "TrLaw.Logic.Resolution",
+      "file": "TrLaw/Logic/Resolution.lean",
+      "line": 114,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "defs_determined_of_rank",
+      "module": "TrLaw.Logic.Resolution",
+      "file": "TrLaw/Logic/Resolution.lean",
+      "line": 122,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "mem_contradictions",
+      "module": "TrLaw.Logic.Search",
+      "file": "TrLaw/Logic/Search.lean",
+      "line": 31,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "consistent_iff",
+      "module": "TrLaw.Logic.Search",
+      "file": "TrLaw/Logic/Search.lean",
+      "line": 49,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "complete_iff",
+      "module": "TrLaw.Logic.Search",
+      "file": "TrLaw/Logic/Search.lean",
+      "line": 69,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "dead_iff",
+      "module": "TrLaw.Logic.Search",
+      "file": "TrLaw/Logic/Search.lean",
+      "line": 101,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "forall_cases",
+      "module": "TrLaw.Logic.Search",
+      "file": "TrLaw/Logic/Search.lean",
+      "line": 117,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Fault.unsound",
+      "module": "TrLaw.Logic.Sound",
+      "file": "TrLaw/Logic/Sound.lean",
+      "line": 38,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "sound_iff_no_fault",
+      "module": "TrLaw.Logic.Sound",
+      "file": "TrLaw/Logic/Sound.lean",
+      "line": 48,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "Sound.determinate",
+      "module": "TrLaw.Logic.Sound",
+      "file": "TrLaw/Logic/Sound.lean",
+      "line": 84,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "onDay_mem",
+      "module": "TrLaw.Logic.Time",
+      "file": "TrLaw/Logic/Time.lean",
+      "line": 33,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "posterior_consistent",
+      "module": "TrLaw.Logic.Time",
+      "file": "TrLaw/Logic/Time.lean",
+      "line": 39,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "past_when_written",
+      "module": "TrLaw.Logic.Time",
+      "file": "TrLaw/Logic/Time.lean",
+      "line": 48,
+      "origin": "adapted_cc0"
+    },
+    {
+      "name": "canli_var",
+      "module": "TrLaw.Struct.Basic",
+      "file": "TrLaw/Struct/Basic.lean",
+      "line": 43,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "nthAlt_mem",
+      "module": "TrLaw.Struct.Basic",
+      "file": "TrLaw/Struct/Basic.lean",
+      "line": 59,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "gecerli_var",
+      "module": "TrLaw.Struct.Basic",
+      "file": "TrLaw/Struct/Basic.lean",
+      "line": 98,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yururlukte_canli",
+      "module": "TrLaw.Struct.Basic",
+      "file": "TrLaw/Struct/Basic.lean",
+      "line": 113,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "Atif.gecerli_saglam",
+      "module": "TrLaw.Struct.Basic",
+      "file": "TrLaw/Struct/Basic.lean",
+      "line": 151,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "Atif.tum_saglam",
+      "module": "TrLaw.Struct.Basic",
+      "file": "TrLaw/Struct/Basic.lean",
+      "line": 156,
+      "origin": "original_trlaw"
+    }
+  ]
+}

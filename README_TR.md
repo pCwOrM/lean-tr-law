@@ -4,15 +4,15 @@
 
 [![Lisans: Apache-2.0](https://img.shields.io/badge/Lisans-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Sıfır_Mathlib)-purple.svg)](lean-toolchain)
-[![Doğrulanmış Teorem: 249](https://img.shields.io/badge/Doğrulanmış_Teorem-249_(174_Özgün_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
+[![Doğrulanmış Teorem: 324](https://img.shields.io/badge/Doğrulanmış_Teorem-324_(249_Özgün_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
 [![Rota: A+B+C | L3](https://img.shields.io/badge/Rota-A%2BB%2BC_(Bommarito_L3)-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
-[![Negatif Kontrol: 12/12](https://img.shields.io/badge/Negatif_Kontrol-12%2F12_Reddedildi-10b981.svg)](NegativeControls)
+[![Negatif Kontrol: 16/16](https://img.shields.io/badge/Negatif_Kontrol-16%2F16_Reddedildi-10b981.svg)](NegativeControls)
 [![Canlı Portal](https://img.shields.io/badge/GitHub_Pages-Etkileşimli_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
 [![English README](https://img.shields.io/badge/Lang-English_README-C8933B.svg)](README.md)
 
 `lean-tr-law`, Türk mevzuatını istatistiksel LLM tahminlerine bırakmak yerine doğrudan **Core Lean 4 tip kuramı çekirdeği** (`0 sorry`, `0` özel aksiyom, `0` `native_decide`, sıfır Mathlib) tarafından derlenip kanıtlanan biçimsel bir mantık, O(1) yapı grafı, evrensel L3 hesaplayıcıları ve sınırlı Rota C açık doku mantığı olarak modeller.
 
-* Resmî Mevzuat Kaynakları (FSEK m.31): `mevzuat.gov.tr` ve `resmigazete.gov.tr` (5846 sayılı FSEK m.31 gereği telif dışı resmî metinler), [data/source_anchors.json](data/source_anchors.json) içinde **20/20 SHA-256 birebir kaynak çıpası** ile mühürlenmiştir.
+* Resmî Mevzuat Kaynakları (FSEK m.31): `mevzuat.gov.tr` ve `resmigazete.gov.tr` (5846 sayılı FSEK m.31 gereği telif dışı resmî metinler), [data/source_anchors.json](data/source_anchors.json) içinde **28/28 SHA-256 birebir kaynak çıpası** ile mühürlenmiştir.
 * Kapsam Sınırı ve Tekrarlanabilirlik: [WHAT_LEAN_PROVES.md](WHAT_LEAN_PROVES.md) | [REPRODUCE.md](REPRODUCE.md)
 * Etkileşimli Web Portalı: [https://pcworm.github.io/lean-tr-law/](https://pcworm.github.io/lean-tr-law/)
 * Teknoloji Külliyatı ve Kaynakça: [https://pcworm.github.io/lean-tr-law/ecosystem.html](https://pcworm.github.io/lean-tr-law/ecosystem.html)
@@ -33,7 +33,7 @@ python -m pytest tests -v
 
 **Gözlemlenen Çıktı (`tools/lean_audit.py`):**
 ```text
-Files: 29 | Total: 249 (174 original TR + 75 adapted CC0) | Axiom checks: 47 | NegControls: 12/12 | Golden: 52/52 | Anchors: 20/20 | Violations: 0
+Files: 34 | Total: 324 (249 original TR + 75 adapted CC0) | Axiom checks: 68 | NegControls: 16/16 | Golden: 72/72 | Anchors: 28/28 | Violations: 0
 ```
 
 ---
@@ -67,7 +67,7 @@ Files: 29 | Total: 249 (174 original TR + 75 adapted CC0) | Axiom checks: 47 | N
 ## 3-Katmanlı Open-Core Lisanslama ve Ekip
 
 - Açık Çekirdek ve Pilot Mevzuat (bu depo): `Apache-2.0` ([LICENSE](LICENSE) ve [NOTICE](NOTICE)).
-- Kurumsal Çalışma Zamanı & Sektör Paketleri: `ITouch Systems` Ticari / `BSL 1.1` (Sabit-Depolamalı `O(1) / 24-Bayt` WERR yönlendirme, tam Güneş Dili motoru, canlı Resmî Gazete / AYM API, Werracle kurumsal uyum).
+- Kurumsal Çalışma Zamanı & Sektör Paketleri: `ITouch Systems (BSL 1.1)` (Sabit-Depolamalı `O(1) / 24-Bayt` WERR yönlendirme, tam Güneş Dili motoru, canlı Resmî Gazete / AYM API, Werracle uyumluluk katmanı).
 - Hak Sahibi ve Tek Kurum: `ITouch Systems (Cukurova University Technopark)`
 - İletişim: `ask@answerr.me`
 
