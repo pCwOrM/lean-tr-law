@@ -59,5 +59,30 @@
         });
       });
     }
+
+    document.querySelectorAll("pre.code-block").forEach(pre => {
+      if (pre.parentElement && pre.parentElement.classList.contains("copy-wrap")) return;
+      const wrap = document.createElement("div");
+      wrap.className = "copy-wrap";
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.textContent = getLang() === "tr" ? "Kopyala" : "Copy";
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pre.textContent || "");
+          btn.textContent = getLang() === "tr" ? "Kopyalandı" : "Copied";
+        } catch (_) {
+          btn.textContent = getLang() === "tr" ? "Hazır" : "Ready";
+        }
+        setTimeout(() => {
+          btn.textContent = getLang() === "tr" ? "Kopyala" : "Copy";
+        }, 1600);
+      });
+      wrap.appendChild(btn);
+    });
   });
 })(window);

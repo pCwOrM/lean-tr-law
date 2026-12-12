@@ -30,6 +30,12 @@
       Saf Core Lean 4 (v4.21.0, sıfır Mathlib, 0 sorry), Güneş Dili deterministik ayrıştırıcısı, Frontier Sistem-2 otomatik yedeklemeli sorgu motoru ve Rota A+B+C açık doku mantığı.
     </p>
     <div class="slogan-pill" data-tr="Hukuk tahmin edilmez, kanıtlanır." data-en="Law is not guessed; it is proved.">Hukuk tahmin edilmez, kanıtlanır.</div>
+    <div class="status-strip">
+      <a class="status-pill green" href="https://github.com/pCwOrM/lean-tr-law/actions" target="_blank" data-tr="CI: Yeşil · Lean 4 + Playwright E2E" data-en="CI: Green · Lean 4 + Playwright E2E">CI: Yeşil · Lean 4 + Playwright E2E</a>
+      <span class="status-pill gold">Route A+B+C · L3</span>
+      <span class="status-pill teal" data-tr="BM HRC Global Gap Köprüsü" data-en="UN HRC Global Gap Bridge">BM HRC Global Gap Köprüsü</span>
+      <span class="status-pill gold" data-tr="Yargıtay YİBK / HGK / CGK (TMK m.1)" data-en="Yargıtay YİBK / HGK / CGK (TMK Art. 1)">Yargıtay YİBK / HGK / CGK (TMK m.1)</span>
+    </div>
   </section>
 
   <section class="kpi-row">
@@ -61,7 +67,7 @@
 
   <div class="tab-bar">
     <button class="tab-btn active" onclick="switchTab('tabSystem2', this)" data-tr="1. Frontier Sistem-2 Sorgu" data-en="1. Frontier System-2 Query">1. Frontier Sistem-2 Sorgu</button>
-    <button class="tab-btn" onclick="switchTab('tabSims', this)" data-tr="2. 9 Canlı Kanun Simülatörü" data-en="2. 9 Statutory Simulators">2. 9 Canlı Kanun Simülatörü</button>
+    <button class="tab-btn" onclick="switchTab('tabSims', this)" data-tr="2. 10 Canlı Kanun Simülatörü" data-en="2. 10 Statutory Simulators">2. 10 Canlı Kanun Simülatörü</button>
     <button class="tab-btn" onclick="switchTab('tabCatalog', this)" data-tr="3. Lean 4 Teorem Gezgini" data-en="3. Lean 4 Theorem Explorer">3. Lean 4 Teorem Gezgini</button>
     <button class="tab-btn" onclick="switchTab('tabReplay', this)" data-tr="4. Anayasa Replay (1982-2026)" data-en="4. Constitution Replay (1982-2026)">4. Anayasa Replay (1982-2026)</button>
     <button class="tab-btn" onclick="switchTab('tabAudit', this)" data-tr="5. Doğrulama Kanıtları" data-en="5. Verification Evidence">5. Doğrulama Kanıtları</button>
@@ -243,6 +249,26 @@
         <label><input type="checkbox" id="tbLisPendens" onchange="evalTreatyBridge()"> Başka Uluslararası Mercide Derdest (OP m.5/2-a &amp; AİHS m.35/2-b)</label>
         <div class="out-box" id="outTreatyBridge"></div>
       </div>
+
+      <div class="card">
+        <h2>10. TMK m.1 Boşluk Doldurma &amp; Direnme / TCK m.2 Kıyas (YargitayIctihatTMK1.lean)</h2>
+        <label for="ygLawState">Kanun Metni Durumu</label>
+        <select id="ygLawState" onchange="evalYargitayGap()">
+          <option value="normBoslugu" selected>Kanun Boşluğu (.belirsiz .normBoslugu)</option>
+          <option value="ihlal">Açık Kanun İhlali (.ihlal)</option>
+          <option value="saglandi">Açık Kanun Uygunluğu (.saglandi)</option>
+          <option value="acikDoku">Yargısal Takdir (.belirsiz .acikDoku)</option>
+        </select>
+        <label for="ygType">Yargıtay İçtihat Türü (Kelsen Kademe 3)</label>
+        <select id="ygType" onchange="evalYargitayGap()">
+          <option value="hgk" selected>HGK — Hukuk Genel Kurulu (TMK m.1 / HMK m.373/5)</option>
+          <option value="cgk">CGK — Ceza Genel Kurulu (CMK m.307/5 / TCK m.2/3)</option>
+          <option value="yibk">YİBK — İçtihadı Birleştirme (2797 s.K. m.45/5 Erga Omnes)</option>
+        </select>
+        <label><input type="checkbox" id="ygResistance" onchange="evalYargitayGap()"> Direnme Dosyası (HMK m.373/5 &amp; CMK m.307/5)</label>
+        <label><input type="checkbox" id="ygAnalogy" onchange="evalYargitayGap()"> CGK Kıyasla Yeni Suç/Ceza İhdas Ediyor (TCK m.2/3)</label>
+        <div class="out-box" id="outYargitayGap"></div>
+      </div>
     </div>
   </section>
 
@@ -307,8 +333,8 @@
   <section id="tabPedigree" class="tab-panel">
     <div class="card">
       <h2 data-tr="WERR / Dagli Lab Lean 4 Bilim ve Hukuk Pedigrisi" data-en="WERR / Dagli Lab Lean 4 Science &amp; Law Pedigree">WERR / Dagli Lab Lean 4 Bilim ve Hukuk Pedigrisi</h2>
-      <p class="desc" data-tr="lean-tr-law, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A8^3, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde 2.922 aranabilir 0-sorry teorem barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır." data-en="lean-tr-law is the legal verification pillar of the WERR Lean 4 ecosystem spanning 15 original packages and 4 external axiom-free libraries totaling 2,922 searchable 0-sorry theorems.">
-        <code>lean-tr-law</code>, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A₈³, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde <strong>2.922 aranabilir 0-sorry teorem</strong> barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır.
+      <p class="desc" data-tr="lean-tr-law, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A8^3, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde 2.988 aranabilir 0-sorry teorem barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır." data-en="lean-tr-law is the legal verification pillar of the WERR Lean 4 ecosystem spanning 15 original packages and 4 external axiom-free libraries totaling 2,988 searchable 0-sorry theorems.">
+        <code>lean-tr-law</code>, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A₈³, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde <strong>2.988 aranabilir 0-sorry teorem</strong> barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır.
       </p>
     </div>
     <div class="card">
@@ -330,7 +356,7 @@
 
   <footer>
     <span id="footerSlogan" data-tr="ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır." data-en="ITouch Systems (Cukurova University Technopark) · Law is not guessed; it is proved.">ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır.</span>
-    <span><a href="kilavuz.html" style="color:var(--teal);margin-right:12px;">Kılavuz</a><a href="teknoloji.html" style="color:var(--teal);margin-right:12px;">Teknoloji</a><a href="halk-dili.html" style="color:var(--teal);margin-right:12px;">Halk Diliyle</a><a href="ecosystem.html" style="color:var(--teal);margin-right:12px;">Külliyat</a><a href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" style="color:var(--gold);">NOTICE</a></span>
+    <span class="footer-links"><a href="index.html">Stüdyo</a><a href="kilavuz.html">Kılavuz</a><a href="teknoloji.html">Teknoloji</a><a href="halk-dili.html">Halk Diliyle</a><a href="ecosystem.html">Külliyat</a><a class="notice-link" href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" target="_blank">NOTICE</a></span>
   </footer>
 </div>
 

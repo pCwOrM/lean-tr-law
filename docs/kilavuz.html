@@ -35,9 +35,9 @@
   <div class="grid-2">
     <div class="card gold-top">
       <h2 data-tr="1. Hukukçular İçin 4 Adımda Stüdyo" data-en="1. Four-Step Studio Guide for Lawyers">1. Hukukçular İçin 4 Adımda Stüdyo</h2>
-      <p data-tr="Adım 1 (Frontier Sorgu): Sorunuzu yazın veya hazır senaryolardan birini seçip Sistem-1 + Sistem-2 Çalıştır butonuna basın." data-en="Step 1 (Frontier Query): Type your question or pick a preset and click Run System-1 + System-2."><strong>Adım 1 (Frontier Sorgu):</strong> Sorunuzu yazın veya hazır senaryolardan birini seçip <code>Sistem-1 + Sistem-2 Çalıştır</code> butonuna basın.</p>
-      <p data-tr="Adım 2 (8 Canlı Simülatör): Kelsen hiyerarşisi, AYM m.153/3 ertelemeli iptal, TCK yaş/lehe kanun, 4857 İş Kanunu, TMK miras/saklı pay ve HMK süre hesabını anında test edin." data-en="Step 2 (8 Simulators): Test Kelsen hierarchy, AYM Art. 153/3 deferral, TCK age/lex mitior, Labor Law 4857, TMK inheritance, and HMK deadlines."><strong>Adım 2 (8 Canlı Simülatör):</strong> Kelsen hiyerarşisi, AYM m.153/3, TCK yaş/lehe kanun, 4857 İş Kanunu, TMK miras/saklı pay ve HMK süre hesabını anında test edin.</p>
-      <p data-tr="Adım 3 (Teorem Gezgini): 390 doğrulanmış teoremde arama yapıp GitHub üzerindeki gerçek Lean 4 ispat satırına tek tıkla gidin." data-en="Step 3 (Theorem Explorer): Search across 390 verified theorems and jump to exact Lean 4 proof lines on GitHub."><strong>Adım 3 (Teorem Gezgini):</strong> 390 doğrulanmış teoremde arama yapıp GitHub üzerindeki gerçek Lean 4 ispat satırına tek tıkla gidin.</p>
+      <p data-tr="Adım 1 (Frontier Sorgu): Sorunuzu yazın veya hazır senaryolardan birini seçip Sistem-1 + Sistem-2 Çalıştır butonuna basın." data-en="Step 1 (Frontier Query): Type your question or pick a preset and click Run System-1 + System-2."><strong>Adım 1 (Frontier Sorgu):</strong> Sorunuzu yazın veya hazır senaryolardan birini seçip <a href="index.html#tabSystem2" style="color:var(--teal);font-weight:700;">Sistem-1 + Sistem-2 Çalıştır</a> butonuna basın.</p>
+      <p data-tr="Adım 2 (10 Canlı Simülatör): Kelsen + Yargıtay YİBK/HGK/CGK hiyerarşisi, AYM m.153/3, TCK yaş/lehe kanun, 4857 İş Kanunu, TMK miras, HMK süreler, BM HRC Protokol 15 köprüsü ve TMK m.1 boşluk doldurmayı anında test edin." data-en="Step 2 (10 Simulators): Test Kelsen + Yargitay YIBK/HGK/CGK hierarchy, AYM Art. 153/3, TCK age/lex mitior, Labor Law 4857, TMK inheritance, HMK deadlines, UN HRC Protocol 15 bridge, and TMK Art. 1 gap-filling."><strong>Adım 2 (10 Canlı Simülatör):</strong> Kelsen + Yargıtay YİBK/HGK/CGK hiyerarşisi, AYM m.153/3, TCK yaş/lehe kanun, 4857 İş Kanunu, TMK miras, HMK süreler, BM HRC Protokol 15 köprüsü ve TMK m.1 boşluk doldurmayı <a href="index.html#tabSims" style="color:var(--teal);font-weight:700;">Simülatörler</a> sekmesinde anında test edin.</p>
+      <p data-tr="Adım 3 (Teorem Gezgini): 390 doğrulanmış teoremde arama yapıp GitHub üzerindeki gerçek Lean 4 ispat satırına tek tıkla gidin." data-en="Step 3 (Theorem Explorer): Search across 390 verified theorems and jump to exact Lean 4 proof lines on GitHub."><strong>Adım 3 (Teorem Gezgini):</strong> 390 doğrulanmış teoremde arama yapıp <a href="index.html#tabCatalog" style="color:var(--teal);font-weight:700;">Teorem Gezgini</a> üzerinden gerçek Lean 4 ispat satırına tek tıkla gidin.</p>
       <p data-tr="Adım 4 (Açık Doku Sınırı): Çıktıda belirsiz (.acikDoku) görürseniz konu yargısal takdir alanındadır; sistem tahmin yürütmez." data-en="Step 4 (Open Texture): Whenever you see belirsiz (.acikDoku), the matter lies in judicial discretion rather than fixed arithmetic."><strong>Adım 4 (Açık Doku Sınırı):</strong> Çıktıda <code>belirsiz (.acikDoku)</code> görürseniz konu yargısal takdir alanındadır; sistem tahmin yürütmez.</p>
     </div>
 
@@ -55,7 +55,23 @@ python -m pytest tests -v</pre>
   </div>
 
   <div class="card">
-    <h2 data-tr="3. Frontier Sistem-2 Otomatik Yedekleme Ayarları" data-en="3. Frontier System-2 Auto-Fallback Configuration">3. Frontier Sistem-2 Otomatik Yedekleme Ayarları</h2>
+    <h2 data-tr="3. Hızlı Senaryo Matrisi (Doğrudan Stüdyo Bağlantıları)" data-en="3. Quick Scenario Matrix (Direct Studio Deep-Links)">3. Hızlı Senaryo Matrisi (Doğrudan Stüdyo Bağlantıları)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Hukuki Konu</th><th>İlgili Lean 4 Modülü</th><th>Stüdyo Sekmesi</th></tr></thead>
+        <tbody>
+          <tr><td>Kelsen + Yargıtay YİBK / HGK / CGK &amp; TMK m.1</td><td><code>Hierarchy.lean</code>, <code>YargitayIctihatTMK1.lean</code></td><td><a href="index.html#tabSims" style="color:var(--teal);">Simülatör 1 &amp; 10</a></td></tr>
+          <tr><td>BM HRC Genel Yorumları (GC 29/32/34) × AİHS m.35/46</td><td><code>HumanRightsTreatyBody.lean</code>, <code>AnayasaM90AIHS.lean</code></td><td><a href="index.html#tabSims" style="color:var(--teal);">Simülatör 6 &amp; 9</a></td></tr>
+          <tr><td>TMK Saklı Pay, TBK Kira Tavanı, 4857 İzin &amp; HMK Süre</td><td><code>TMK4721Miras</code>, <code>TBK6098</code>, <code>IsKanunu4857</code>, <code>SurelerHMK6100</code></td><td><a href="index.html#tabSims" style="color:var(--teal);">Simülatör 4, 5 &amp; 7</a></td></tr>
+          <tr><td>1982–2026 Anayasa Kurumları Tarihsel Yürürlük</td><td><code>AnayasaReplay.lean</code></td><td><a href="index.html#tabReplay" style="color:var(--teal);">Anayasa Replay</a></td></tr>
+          <tr><td>92/92 Altın Vektör &amp; 39/39 Resmî SHA-256 Çıpa</td><td><code>Eval.lean</code>, <code>data/source_anchors.json</code></td><td><a href="index.html#tabAudit" style="color:var(--teal);">Doğrulama Kanıtları</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 data-tr="4. Frontier Sistem-2 Otomatik Yedekleme Ayarları" data-en="4. Frontier System-2 Auto-Fallback Configuration">4. Frontier Sistem-2 Otomatik Yedekleme Ayarları</h2>
     <p data-tr="Sistem üç katmanda çalışır: (1) İsteğe bağlı yerel sunucu (tools/system2_router.py --serve), (2) Tarayıcı içi BYOK Gemini 8-model ve OpenRouter zinciri (429/503 hatalarında 180s bekleme ile sonraki modele geçer), (3) Sıfır-anahtar deterministik Lean 4 özeti." data-en="The router runs in three layers: (1) Optional local server (tools/system2_router.py --serve), (2) In-browser BYOK Gemini 8-model and OpenRouter cascade (180s cooldown on 429), (3) Guaranteed zero-key deterministic Lean 4 brief.">
       Sistem üç katmanda çalışır: (1) İsteğe bağlı yerel sunucu, (2) Tarayıcı içi BYOK Gemini 8-model ve OpenRouter zinciri (429/503 hatalarında otomatik geçiş + 180 saniye bekleme), (3) Sıfır-anahtar deterministik Lean 4 özeti.
     </p>
@@ -67,7 +83,7 @@ python tools/system2_router.py --query "TMK saklı pay oranı nedir?"</pre>
   </div>
 
   <section>
-    <h2 style="color:var(--gold);margin-bottom:12px;" data-tr="4. Sıkça Sorulan Sorular" data-en="4. Frequently Asked Questions">4. Sıkça Sorulan Sorular</h2>
+    <h2 style="color:var(--gold);margin-bottom:12px;" data-tr="5. Sıkça Sorulan Sorular" data-en="5. Frequently Asked Questions">5. Sıkça Sorulan Sorular</h2>
     <details class="acc" open>
       <summary data-tr="API anahtarı girmezsem Sistem-2 sorgu sekmesi çalışır mı?" data-en="Does the System-2 query tab work without an API key?">API anahtarı girmezsem Sistem-2 sorgu sekmesi çalışır mı? <span>+</span></summary>
       <p data-tr="Evet. Hiçbir anahtar girilmediğinde veya tüm bulut kotaları dolduğunda sistem otomatik olarak deterministik Sistem-1 Lean 4 dayanak özetine düşer ve eşleşen teoremleri sunar." data-en="Yes. Without keys or when cloud quotas are exhausted, it automatically falls back to the deterministic System-1 Lean 4 grounding brief.">Evet. Hiçbir anahtar girilmediğinde veya tüm bulut kotaları dolduğunda sistem otomatik olarak deterministik Sistem-1 Lean 4 dayanak özetine düşer ve eşleşen teoremleri sunar.</p>
@@ -84,11 +100,19 @@ python tools/system2_router.py --query "TMK saklı pay oranı nedir?"</pre>
       <summary data-tr="Negatif Kontrol (24/24) neyi kanıtlar?" data-en="What do the 24/24 Negative Controls prove?">Negatif Kontrol (24/24) neyi kanıtlar? <span>+</span></summary>
       <p data-tr="Modelimizin her şeyi doğru kabul etmediğini gösterir. Örneğin 10 yaşındaki çocuğa ceza ehliyeti verilmesi veya kira artışının TÜFE tavanını aşması gibi 24 kasıtlı yanlış iddia Lean 4 çekirdeği tarafından derlenmez ve reddedilir." data-en="They prove the model does not rubber-stamp invalid claims: 24 deliberately false statements (e.g. under-12 criminal liability or rent exceeding CPI cap) are rejected by the Lean 4 compiler.">Modelimizin her şeyi doğru kabul etmediğini gösterir. 24 kasıtlı yanlış iddia Lean 4 çekirdeği tarafından derlenmez ve reddedilir.</p>
     </details>
+    <details class="acc">
+      <summary data-tr="Yargıtay HGK/CGK kararları açık kanun hükmünü bozabilir mi?" data-en="Can Yargitay HGK/CGK precedents override an explicit statute?">Yargıtay HGK/CGK kararları açık kanun hükmünü bozabilir mi? <span>+</span></summary>
+      <p data-tr="Hayır. NormRank içinde YİBK, HGK ve CGK kanunla eş basamaktadır (level = 3); ancak açık kanun çatışmasında kanun üstündür. HGK ve CGK yalnızca TMK m.1 kapsamındaki kanun boşluğunu (.normBoslugu) doldurur; CGK TCK m.2/3 gereği kıyasla yeni suç veya ceza ihdas edemez." data-en="No. YIBK, HGK, and CGK sit at statutory level 3, but explicit statutory text prevails in direct conflict. They fill statutory gaps (.normBoslugu) under TMK Art. 1, while CGK is strictly barred from creating crimes by analogy (TCK Art. 2/3).">Hayır. <code>NormRank</code> içinde YİBK, HGK ve CGK kanunla eş basamaktadır (<code>level = 3</code>); açık kanun çatışmasında kanun üstündür. Yalnızca TMK m.1 kapsamındaki kanun boşluğunu (<code>.normBoslugu</code>) doldurur ve CGK kıyasla yeni suç/ceza ihdas edemez.</p>
+    </details>
+    <details class="acc">
+      <summary data-tr="BM HRC Antlaşma Organı köprüsü küresel alanda neyi çözer?" data-en="What does the UN HRC Treaty-Body bridge solve globally?">BM HRC Antlaşma Organı köprüsü küresel alanda neyi çözer? <span>+</span></summary>
+      <p data-tr="Küresel lean-law-map sentezinde boş kalan BM Genel Yorumları (GC 29/32/34), Bireysel Başvuru Görüşleri (OP-ICCPR m.5) ve Sonuç Gözlemlerini (A-E takip notları) çok-maddeli AİHS (m.35 Protokol 15, m.8-11, m.46) ve AY m.90/5 ile doğrudan birleştirir." data-en="It addresses the global formalization gap by modeling UN HRC General Comments (GC 29/32/34), Individual Views (OP-ICCPR Art. 5), and Concluding Observations (A-E grades) alongside multi-article ECHR and Turkish Constitution Art. 90/5.">Küresel <code>lean-law-map</code> sentezinde boş kalan BM Genel Yorumları (GC 29/32/34), Bireysel Başvuru Görüşleri (OP-ICCPR m.5) ve Sonuç Gözlemlerini çok-maddeli AİHS ve AY m.90/5 ile birleştirir.</p>
+    </details>
   </section>
 
   <footer>
     <span data-tr="ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır." data-en="ITouch Systems (Cukurova University Technopark) · Law is not guessed; it is proved.">ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır.</span>
-    <span><a href="index.html" style="color:var(--teal);margin-right:12px;">Stüdyo</a><a href="teknoloji.html" style="color:var(--teal);margin-right:12px;">Teknoloji</a><a href="halk-dili.html" style="color:var(--teal);">Halk Diliyle</a></span>
+    <span class="footer-links"><a href="index.html">Stüdyo</a><a href="kilavuz.html">Kılavuz</a><a href="teknoloji.html">Teknoloji</a><a href="halk-dili.html">Halk Diliyle</a><a href="ecosystem.html">Külliyat</a><a class="notice-link" href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" target="_blank">NOTICE</a></span>
   </footer>
 </div>
 <script src="js/nav.js"></script>

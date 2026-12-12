@@ -167,6 +167,13 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
         page.locator("#tbLisPendens").check()
         assert "derdestlik" in page.locator("#outTreatyBridge").inner_text().lower()
 
+        page.locator("#ygLawState").select_option("normBoslugu")
+        page.locator("#ygType").select_option("hgk")
+        assert "boşluk dolduruldu" in page.locator("#outYargitayGap").inner_text().lower()
+        page.locator("#ygType").select_option("cgk")
+        page.locator("#ygAnalogy").check()
+        assert "tck m.2/3" in page.locator("#outYargitayGap").inner_text().lower()
+
         # Tab 3: Theorem Explorer
         page.locator("button.tab-btn[onclick*='tabCatalog']").click()
         metrics = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
@@ -237,6 +244,10 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
                 first_det.locator("summary").click()
                 is_open = first_det.get_attribute("open") is not None
                 assert is_open != was_open, f"Accordion did not toggle on {acc_page}"
+
+        # Deep-link hash navigation check
+        page.goto(f"{portal_url}/index.html#tabSims", wait_until="networkidle")
+        assert "active" in (page.locator("#tabSims").get_attribute("class") or "")
 
         assert not console_errors, f"Console errors during functional test: {console_errors}"
         assert not page_errors, f"Page errors during functional test: {page_errors}"

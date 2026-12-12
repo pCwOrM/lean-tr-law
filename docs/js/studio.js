@@ -23,7 +23,15 @@
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
     const panel = $(tabId);
     if (panel) panel.classList.add("active");
-    if (btnEl) btnEl.classList.add("active");
+    if (btnEl) {
+      btnEl.classList.add("active");
+    } else {
+      const matchBtn = document.querySelector(`.tab-btn[onclick*="'${tabId}'"]`);
+      if (matchBtn) matchBtn.classList.add("active");
+    }
+    if (history.replaceState) {
+      history.replaceState(null, "", `#${tabId}`);
+    }
   };
 
   window.setPresetQuery = function (txt) {
@@ -264,6 +272,41 @@
       `Dayanak: TrLaw.Acts.HumanRightsTreatyBody (inter_regime_lis_pendens_mutex)`;
   };
 
+  window.evalYargitayGap = function () {
+    const state = $("ygLawState").value;
+    const tur = $("ygType").value;
+    const res = $("ygResistance").checked;
+    const analogy = $("ygAnalogy").checked;
+    const box = $("outYargitayGap");
+    const scope = tur === "yibk"
+      ? "genelBaglayiciErgaOmnes (2797 s.K. m.45/5)"
+      : res
+        ? "somutDirenmeBaglayici (HMK m.373/5 / CMK m.307/5)"
+        : "yolGostericiIctihat";
+
+    if (state !== "normBoslugu") {
+      box.className = "out-box";
+      const thm = state === "acikDoku" ? "acik_doku_takdiri_ictihatla_kapatilmaz" : "acik_kanun_ihlal_ictihatla_bozulamaz";
+      box.textContent =
+        `KANUN KORUNDU (${state}): İçtihat açık kanun hükmünü veya açık doku takdirini bozamaz.\n` +
+        `Bağlayıcılık: ${scope} | Teorem: ${thm}`;
+      return;
+    }
+
+    if (tur === "cgk" && analogy) {
+      box.className = "out-box warn";
+      box.textContent =
+        `REDDEDİLDİ (.ihlal): TCK m.2/3 uyarınca Ceza Genel Kurulu kıyas yoluyla yeni suç veya ceza ihdas edemez!\n` +
+        `Teorem: cgk_kiyasla_yeni_suc_ihdas_edemez`;
+      return;
+    }
+
+    box.className = "out-box";
+    box.textContent =
+      `BOŞLUK DOLDURULDU (.saglandi): TMK m.1 kapsamında ${tur.toUpperCase()} kararı .normBoslugu boşluğunu kapattı.\n` +
+      `Bağlayıcılık: ${scope} | Teorem: ${tur}_kanun_boslugunu_doldurur`;
+  };
+
   // --- Theorem Explorer ---
   window.renderCatalog = function () {
     if (!catalogData || !catalogData.theorems) return;
@@ -357,7 +400,12 @@
       }
     } catch (_) {}
 
-    evalHierarchy(); evalAYM(); evalTCK(); evalLabor(); evalMiras(); evalM90(); evalHMK(); evalParser(); evalTreatyBridge(); evalReplay();
+    evalHierarchy(); evalAYM(); evalTCK(); evalLabor(); evalMiras(); evalM90(); evalHMK(); evalParser(); evalTreatyBridge(); evalYargitayGap(); evalReplay();
+
+    const hashTab = (window.location.hash || "").replace("#", "");
+    if (["tabSystem2", "tabSims", "tabCatalog", "tabReplay", "tabAudit", "tabPedigree"].includes(hashTab)) {
+      window.switchTab(hashTab, null);
+    }
   }
 
   document.addEventListener("DOMContentLoaded", hydrate);

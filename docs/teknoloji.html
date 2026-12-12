@@ -71,9 +71,9 @@
     </div>
 
     <div class="card teal-top">
-      <h2>2. Kelsen + AYM m.153/3 + Anayasa Replay</h2>
-      <p>6 kademeli Kelsen normlar hiyerarşisi (<code>Anayasa > AY m.90/5 > Kanun/OHAL CBK > Olağan CBK > Yönetmelik > Tebliğ</code>) çatışan kuralları deterministik çözer. <code>AYM.lean</code> ise 1 yıllık ertelemeli iptal süresinin dolduğu gün doğan kanun boşluğunu (<code>Gap</code>) otomatik tanıklar.</p>
-      <p><code>AnayasaReplay.lean</code>, 1982'den 2026'ya tüm anayasal kurumların yürürlük tarihini noktasal olarak doğrular.</p>
+      <h2>2. Kelsen + Yargıtay YİBK / HGK / CGK + AYM Replay</h2>
+      <p>Kelsen normlar hiyerarşisi (<code>Anayasa (5) &gt; AY m.90/5 (4) &gt; Kanun / OHAL CBK = YİBK / HGK / CGK (3) &gt; Olağan CBK (2) &gt; Yönetmelik (1) &gt; Tebliğ (0)</code>) açık kanun çatışmasında kanuna öncelik verirken, <code>YargitayIctihatTMK1.lean</code> ile TMK m.1 kanun boşluklarını doldurur ve TCK m.2/3 kıyas yasağı ile HMK m.373/5 / CMK m.307/5 direnme kesinliğini kanıtlar.</p>
+      <p><code>AYM.lean</code> ertelemeli iptal süresinin dolduğu gün doğan kanun boşluğunu (<code>Gap</code>) tanıklar; <code>AnayasaReplay.lean</code> ise 1982'den 2026'ya tüm anayasal kurumların yürürlük tarihini noktasal doğrular.</p>
     </div>
 
     <div class="card teal-top">
@@ -84,15 +84,27 @@
 
     <div class="card gold-top">
       <h2>4. 3-Katmanlı Open-Core &amp; Çift Veri Kanalı</h2>
-      <p><strong>Açık Çekirdek (Apache-2.0):</strong> Tüm Lean 4 modülleri, 13 kanun paketi, negatif kontroller ve doğrulama araçları herkese açıktır.</p>
+      <p><strong>Açık Çekirdek (Apache-2.0):</strong> Tüm Lean 4 modülleri, 15 kanun ve uluslararası antlaşma organı paketi, 24 negatif kontrol ve doğrulama araçları herkese açıktır.</p>
       <p><strong>Kurumsal Katman:</strong> <code>ITouch Systems (BSL 1.1)</code> altında canlı Resmî Gazete/AYM API, tam Güneş Dili motoru ve Werracle uyum katmanı yer alır.</p>
       <p><strong>Çift Veri Kanalı:</strong> Kanal A (<code>mevzuat.gov.tr</code> / <code>resmigazete.gov.tr</code> FSEK m.31 + <code>TabiBERT</code>) ve Kanal B (<code>morfagen</code> + <code>boun-tabilab</code>).</p>
+    </div>
+
+    <div class="card teal-top">
+      <h2>5. Küresel İnsan Hakları &amp; BM Antlaşma Organı Köprüsü</h2>
+      <p><code>HumanRightsTreatyBody.lean</code> ve <code>AnayasaM90AIHS.lean</code>, küresel <code>lean-law-map</code> sentezinde boş bırakılan BM İnsan Hakları Komitesi Genel Yorumlarını (<code>GC No. 29/32/34</code>), Bireysel Başvuru Görüşlerini (<code>OP-ICCPR m.5</code>) ve Sonuç Gözlemlerini (<code>ICCPR m.40</code> takip notları A-E) biçimselleştirir.</p>
+      <p>Ayrıca AİHS Protokol 15 (180 günden 120 güne daralma), AİHS m.8-11 ile GC No. 34 izomorfizmi, rejimler arası derdestlik dışlaması ve AİHS m.46 kararlarının CMK m.311/1-f / HMK m.375/1-i 365 günlük yargılamanın yenilenmesi süresine köprüsü kanıtlanır.</p>
+    </div>
+
+    <div class="card gold-top">
+      <h2>6. Çekirdek Güvencesi &amp; Canlı Yeşil CI</h2>
+      <p>Her gönderim Ubuntu üzerinde GitHub Actions (<code>Lean 4 &amp; Python CI</code>) tarafından sıfırdan doğrulanır: <code>390</code> teorem (<code>315</code> özgün TR + <code>75</code> CC0-1.0), <code>86/86</code> standart aksiyom denetimi, <code>24/24</code> negatif kontrol, <code>92/92</code> Lean-Python altın vektör eşitliği ve <code>39/39</code> SHA-256 kaynak çıpası.</p>
+      <p>Buna ek olarak Playwright + Chromium E2E test takımı (<code>tests/test_ui_e2e.py</code>) mobil, tablet ve masaüstü ekranlarda sıfır taşma ve tam işlevsellik doğrulaması yapar.</p>
     </div>
   </div>
 
   <footer>
     <span data-tr="ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır." data-en="ITouch Systems (Cukurova University Technopark) · Law is not guessed; it is proved.">ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır.</span>
-    <span><a href="index.html" style="color:var(--teal);margin-right:12px;">Stüdyo</a><a href="kilavuz.html" style="color:var(--teal);margin-right:12px;">Kılavuz</a><a href="halk-dili.html" style="color:var(--teal);">Halk Diliyle</a></span>
+    <span class="footer-links"><a href="index.html">Stüdyo</a><a href="kilavuz.html">Kılavuz</a><a href="teknoloji.html">Teknoloji</a><a href="halk-dili.html">Halk Diliyle</a><a href="ecosystem.html">Külliyat</a><a class="notice-link" href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" target="_blank">NOTICE</a></span>
   </footer>
 </div>
 <script src="js/nav.js"></script>
