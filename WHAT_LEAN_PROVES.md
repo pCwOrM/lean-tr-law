@@ -4,7 +4,7 @@ This document defines the exact epistemic boundary of `pCwOrM/lean-tr-law` follo
 
 ## 1. Kernel-Verified Claims (`0 sorry`, Standard Axioms Only)
 
-Every theorem in `TrLaw/` compiles under `leanprover/lean4:v4.21.0` with **zero Mathlib dependencies**, **zero `sorry`**, **zero `admit`**, **zero custom `axiom`**, **zero `unsafe`**, **zero `native_decide`**, and **zero `@[implemented_by]`**. Every public theorem across all 38 Lean files is audited via `#print axioms` in `TrLaw/Verify.lean` and depends only on standard Lean foundations (`propext`, `Classical.choice`, `Quot.sound`) or zero axioms (`433/433` unique public theorem checks; `10` internal helper lemmas are `private`).
+Every theorem in `TrLaw/` compiles under `leanprover/lean4:v4.21.0` with **zero Mathlib dependencies**, **zero `sorry`**, **zero `admit`**, **zero custom `axiom`**, **zero `unsafe`**, **zero `native_decide`**, and **zero `@[implemented_by]`**. Every public theorem across all 38 Lean files is audited via `#print axioms` in `TrLaw/Verify.lean` and depends only on standard Lean foundations (`propext`, `Classical.choice`, `Quot.sound`) or zero axioms (`436/436` unique public theorem checks; `10` internal helper lemmas are `private`).
 
 The Lean 4 kernel proves:
 1. **Six-Tier Kelsen Norm Hierarchy (`TrLaw/Logic/Hierarchy.lean` & `AlgebraicLaw.lean`):** Strict partial order (`irrefl`, `asymm`, `trans`) across `Anayasa > AY m.90/5 Human Rights Treaties > Kanun / OHAL CBK > Olağan CBK > Yönetmelik > Tebliğ` and consistency restoration under `lex superior` and `lex posterior`.
@@ -47,7 +47,7 @@ The Lean 4 kernel proves:
 
 ## 4. Fault & Metric Split Transparency
 
-- Kernel-Proved Theorems: `368` original TR theorems and `75` adapted CC0-1.0 theorems (`lexifina/lean-us-law`) = `443` total (`0 sorry`; `433/433` unique public theorems audited via `#print axioms`) are always counted and reported separately in `docs/verified_metrics.json`.
+- Kernel-Proved Theorems: `371` original TR theorems and `75` adapted CC0-1.0 theorems (`lexifina/lean-us-law`) = `446` total (`0 sorry`; `436/436` unique public theorems audited via `#print axioms`) are always counted and reported separately in `docs/verified_metrics.json`.
 - Negative Controls: `27/27` kernel-rejected files under `NegativeControls/`.
 - Runtime / Differential Checks: `371/371` golden vectors and `39/39` source SHA-256 anchors are verified deterministically at runtime, not counted as Lean theorems.
 - LLM-Only Unverified Findings: `0`.

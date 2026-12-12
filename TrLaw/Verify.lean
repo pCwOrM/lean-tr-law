@@ -437,6 +437,9 @@ on standard Lean 4 foundations (`propext`, `Classical.choice`, `Quot.sound`) or 
 #print axioms TrLaw.Corpus.TreatyAudit.echr_art15_derogation_refs_complete
 #print axioms TrLaw.Corpus.TreatyAudit.fabricated_iccpr_art20_ref_rejected
 #print axioms TrLaw.Corpus.TreatyAudit.fabricated_echr_art1_ref_rejected
+#print axioms TrLaw.Corpus.TreatyAudit.source_units_no_unts_chrome
+#print axioms TrLaw.Corpus.TreatyAudit.source_units_no_un_doc_chrome
+#print axioms TrLaw.Corpus.TreatyAudit.echr_units_no_spread_page_nums
 #print axioms TrLaw.Corpus.TreatyAudit.treaty_corpus_refs_nonempty
 #print axioms TrLaw.Corpus.ResmiGazeteAudit.rg_laws_nonempty
 #print axioms TrLaw.Corpus.ResmiGazeteAudit.rg_aym_ledger_nonempty

@@ -2,12 +2,12 @@
   "repo": "pCwOrM/lean-tr-law",
   "toolchain": "leanprover/lean4:v4.21.0",
   "files_checked": 38,
-  "total_theorems": 443,
-  "original_trlaw_theorems": 368,
+  "total_theorems": 446,
+  "original_trlaw_theorems": 371,
   "adapted_kernel_theorems": 75,
   "sorry_count": 0,
   "violations": [],
-  "verified_axiom_checks": 433,
+  "verified_axiom_checks": 436,
   "negative_controls_total": 27,
   "negative_controls_passed": 27,
   "golden_vectors_total": 371,
@@ -59,6 +59,34 @@
           ]
         }
       },
+      "text_hygiene": {
+        "unts_chrome_hits": 0,
+        "echr_spread_page_num_hits": 0,
+        "un_doc_chrome_hits": 0,
+        "known_scanned_pdf_ocr_errata": [
+          {
+            "doc": "UN_ICCPR_OP",
+            "article": 41,
+            "pdf_text_layer": "Article 4L 1.",
+            "official_text": "Article 41. 1.",
+            "handling": "Heading normalized to Article 41. for article indexing; body preserved from pinned PDF."
+          },
+          {
+            "doc": "UN_ICCPR_OP",
+            "article": 42,
+            "pdf_text_layer": "(o) The Commission shall consist of five persons",
+            "official_text": "(b) The Commission shall consist of five persons",
+            "handling": "Preserved verbatim from SHA-256 pinned 1966 UNTS Vol. 999 PDF scan (flagged transparently; not silently edited)."
+          },
+          {
+            "doc": "UN_ICCPR_OP",
+            "article": 17,
+            "pdf_text_layer": "interference Q attacks",
+            "official_text": "interference or attacks",
+            "handling": "Preserved verbatim from SHA-256 pinned 1966 UNTS Vol. 999 PDF scan (flagged transparently; not silently edited)."
+          }
+        ]
+      },
       "pdfs_verified": 6
     },
     "resmi_gazete_corpus": {
@@ -79,8 +107,8 @@
     }
   },
   "fault_split": {
-    "kernel_proved_theorems": 443,
-    "original_trlaw_theorems": 368,
+    "kernel_proved_theorems": 446,
+    "original_trlaw_theorems": 371,
     "adapted_cc0_theorems": 75,
     "kernel_rejected_negative_controls": 27,
     "differential_golden_vectors": 371,
@@ -104,7 +132,7 @@
     "TrLaw/Acts/VUK213KDV3065.lean": 14,
     "TrLaw/Acts/YargitayIctihatTMK1.lean": 17,
     "TrLaw/Corpus/ResmiGazeteAudit.lean": 5,
-    "TrLaw/Corpus/TreatyAudit.lean": 15,
+    "TrLaw/Corpus/TreatyAudit.lean": 18,
     "TrLaw/Eval.lean": 0,
     "TrLaw/Logic/AlgebraicLaw.lean": 24,
     "TrLaw/Logic/Amend.lean": 5,
@@ -127,5 +155,5 @@
     "TrLaw/Struct/Basic.lean": 10,
     "TrLaw/Verify.lean": 0
   },
-  "corpus_sha256": "f67e686bbb80e013aff6bc0b65200d80843f79fbb9ac1135107c051e2dcf21ad"
+  "corpus_sha256": "84c81c95b6aa4a7693cdd649d3c5b1075900d213a51d0e9cf2e2a053a3109256"
 }

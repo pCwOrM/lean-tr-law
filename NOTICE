@@ -65,6 +65,13 @@ Third-Party & Upstream Attributions:
          (`[compliant, missing facts]` vs `[violation, missing facts]`), leading
          to our formalized impossibility theorem (`yorumUzayi_yalniz_hukumle_birlesmez`)
          and constant-storage O(1) 6-bit `YorumOzeti` monoid homomorphism.
+     (c) https://x.com/promptitative/status/2131759765797920789 — audited the
+         embedded PDF text layer in `TrLaw/Corpus/TreatyAudit.lean`, spotting
+         OCR-garbled `Vol. 999,1-14668` footers, ECHR dual spread page numbers,
+         and 1966 UNTS scan OCR glyphs (`(o) The Commission`), leading to our
+         kernel text-hygiene proofs (`source_units_no_unts_chrome`,
+         `source_units_no_un_doc_chrome`, `echr_units_no_spread_page_nums`) and
+         transparent `known_scanned_pdf_ocr_errata` ledger.
    - Lukasz Szoszkiewicz (@lszoszk, Adam Mickiewicz University,
      https://github.com/pCwOrM/lean-tr-law/issues/1) for identifying UNTS Vol. 999
      reservation leakage and Art. 4(2) parenthetical truncation in

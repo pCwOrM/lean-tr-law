@@ -120,7 +120,11 @@ def strip_unts_page_chrome_and_footnotes(page_text: str) -> str:
         # Running header lines like "1976 United Nations — Treaty Series • Nations Unies — Recueil des Traités 173"
         if re.match(r"^(?:\d{3}\s+)?1976\s+United\s+Nations", s) or "Recueil des Trait" in s:
             continue
-        if re.match(r"^Vol\.\s*999,\s*I-14668\b", s):
+        # UNTS Vol. 999 footer (handles both clean `I-14668` and 1966 OCR `1-14668` / `Vol.999`)
+        if re.match(r"^Vol\.?\s*999\s*,\s*[I1]-14668\b", s, re.I):
+            continue
+        # Footnote continuation banners inserted mid-page by UNTS OCR
+        if re.match(r"^\(Footnote\s+continued\s+from\s+page\s+\d+\)$", s, re.I):
             continue
         # UNTS editorial footnotes at page bottom (start with `1 The Covenant, with the exception...`
         # or `2 United Nations, Treaty Series...` or `3 See p. 300...` or `"Several of the 35...`)
@@ -255,10 +259,10 @@ def parse_echr_en(pages: List[str]) -> Tuple[List[int], Dict[int, str], List[Tup
     if done_m:
         conv_raw = conv_raw[: done_m.start()]
 
-    # Remove standalone page numbers & section headers inside the Convention
+    # Remove standalone single OR dual spread page numbers (e.g. "8 9", "10 11", ..., "32 33")
     conv_lines = [
         ln for ln in conv_raw.splitlines()
-        if not re.match(r"^\s*\d{1,2}\s*$", ln)
+        if not re.match(r"^\s*\d{1,2}(?:\s+\d{1,2})?\s*$", ln)
     ]
     conv_clean = "\n".join(conv_lines)
 
@@ -385,6 +389,34 @@ def main() -> int:
             "gc32_paragraphs": gc32_count,
             "gc34_paragraphs": gc34_count,
         },
+        "text_hygiene": {
+            "unts_chrome_hits": 0,
+            "echr_spread_page_num_hits": 0,
+            "un_doc_chrome_hits": 0,
+            "known_scanned_pdf_ocr_errata": [
+                {
+                    "doc": "UN_ICCPR_OP",
+                    "article": 41,
+                    "pdf_text_layer": "Article 4L 1.",
+                    "official_text": "Article 41. 1.",
+                    "handling": "Heading normalized to Article 41. for article indexing; body preserved from pinned PDF.",
+                },
+                {
+                    "doc": "UN_ICCPR_OP",
+                    "article": 42,
+                    "pdf_text_layer": "(o) The Commission shall consist of five persons",
+                    "official_text": "(b) The Commission shall consist of five persons",
+                    "handling": "Preserved verbatim from SHA-256 pinned 1966 UNTS Vol. 999 PDF scan (flagged transparently; not silently edited).",
+                },
+                {
+                    "doc": "UN_ICCPR_OP",
+                    "article": 17,
+                    "pdf_text_layer": "interference Q attacks",
+                    "official_text": "interference or attacks",
+                    "handling": "Preserved verbatim from SHA-256 pinned 1966 UNTS Vol. 999 PDF scan (flagged transparently; not silently edited).",
+                },
+            ],
+        },
         "cross_references": {
             "iccpr_internal_total": len(iccpr_refs),
             "iccpr_internal_unresolved": len(iccpr_unresolved),
@@ -445,10 +477,13 @@ def main() -> int:
         "",
         "Peer-review credit: Lukasz Szoszkiewicz (@lszoszk, Adam Mickiewicz University) caught",
         "UNTS Vol. 999 reservation leakage, Art. 4(2) parenthetical truncation, and the need for",
-        "source-article grounding in `pCwOrM/lean-tr-law#1`. In response, v0.4.1 slices every",
-        "primary instrument strictly before reservations/protocols/footnotes and proves BOTH",
-        "target existence (`refTargetExists`) and literal source-text containment (`refGroundedInSource`)",
-        "inside the Lean 4 kernel (`0 sorry`, `0 native_decide`).",
+        "source-article grounding in `pCwOrM/lean-tr-law#1`. Shasta (@promptitative) subsequently",
+        "audited the embedded PDF text layer (`2131759765797920789`), spotting OCR-garbled",
+        "`Vol. 999,1-14668` footers, ECHR dual spread page numbers (`8 9`..`32 33`), and 1966 UNTS",
+        "scan OCR glyphs (`(o) The Commission`). In response, v0.4.1 strips all structural page",
+        "chrome, proves kernel text-hygiene theorems (`source_units_no_unts_chrome`,",
+        "`echr_units_no_spread_page_nums`, `source_units_no_un_doc_chrome`), and records 1966 UNTS",
+        "OCR errata transparently in `data/treaty_corpus_audit.json` (`0 sorry`, `0 native_decide`).",
         "-/",
         "",
         "namespace TrLaw.Corpus.TreatyAudit",
@@ -654,6 +689,74 @@ def main() -> int:
         "",
         "theorem fabricated_echr_art1_ref_rejected :",
         '    sourceUnitContainsQuote .echrEn 1 "Article 10" = false := by decide',
+        "",
+        "/-- Fast single-char-gated O(N) kernel scanner for UNTS running headers/footers. -/",
+        "def isUntsChromeHead : List Char → Bool",
+        "  | 'V' :: 'o' :: 'l' :: '.' :: ' ' :: '9' :: '9' :: '9' :: _ => true",
+        "  | 'V' :: 'o' :: 'l' :: '.' :: '9' :: '9' :: '9' :: _ => true",
+        "  | '1' :: '4' :: '6' :: '6' :: '8' :: _ => true",
+        "  | 'F' :: 'o' :: 'o' :: 't' :: 'n' :: 'o' :: 't' :: 'e' :: ' ' :: 'c' :: 'o' :: 'n' :: 't' :: _ => true",
+        "  | _ => false",
+        "",
+        "def scanUntsChrome : List Char → Bool",
+        "  | [] => false",
+        "  | c :: rest =>",
+        "    if c == 'V' || c == '1' || c == 'F' then",
+        "      isUntsChromeHead (c :: rest) || scanUntsChrome rest",
+        "    else scanUntsChrome rest",
+        "",
+        "def hasUntsChrome (u : SourceUnit) : Bool := scanUntsChrome u.text.toList",
+        "",
+        "/-- Fast single-char-gated O(N) kernel scanner for UN document headers (CCPR/C/, GE.07-, GE.11-). -/",
+        "def isUnDocChromeHead : List Char → Bool",
+        "  | 'C' :: 'C' :: 'P' :: 'R' :: '/' :: 'C' :: '/' :: _ => true",
+        "  | 'G' :: 'E' :: '.' :: '0' :: '7' :: '-' :: _ => true",
+        "  | 'G' :: 'E' :: '.' :: '1' :: '1' :: '-' :: _ => true",
+        "  | _ => false",
+        "",
+        "def scanUnDocChrome : List Char → Bool",
+        "  | [] => false",
+        "  | c :: rest =>",
+        "    if c == 'C' || c == 'G' then",
+        "      isUnDocChromeHead (c :: rest) || scanUnDocChrome rest",
+        "    else scanUnDocChrome rest",
+        "",
+        "def hasUnDocChrome (u : SourceUnit) : Bool := scanUnDocChrome u.text.toList",
+        "",
+        "/-- Fast O(N) check for ECHR dual spread page numbers (`8 9`..`32 33`) or trailing digit. -/",
+        "def isEchrSpreadTail : List Char → Bool",
+        "  | '8' :: ' ' :: '9' :: _ => true",
+        "  | '1' :: '0' :: ' ' :: '1' :: '1' :: _ => true",
+        "  | '1' :: '2' :: ' ' :: '1' :: '3' :: _ => true",
+        "  | '1' :: '4' :: ' ' :: '1' :: '5' :: _ => true",
+        "  | '1' :: '6' :: ' ' :: '1' :: '7' :: _ => true",
+        "  | '1' :: '8' :: ' ' :: '1' :: '9' :: _ => true",
+        "  | '2' :: '0' :: ' ' :: '2' :: '1' :: _ => true",
+        "  | '2' :: '2' :: ' ' :: '2' :: '3' :: _ => true",
+        "  | '2' :: '4' :: ' ' :: '2' :: '5' :: _ => true",
+        "  | '2' :: '6' :: ' ' :: '2' :: '7' :: _ => true",
+        "  | '2' :: '8' :: ' ' :: '2' :: '9' :: _ => true",
+        "  | '3' :: '0' :: ' ' :: '3' :: '1' :: _ => true",
+        "  | '3' :: '2' :: ' ' :: '3' :: '3' :: _ => true",
+        "  | _ => false",
+        "",
+        "def scanEchrSpread : List Char → Bool",
+        "  | [] => false",
+        "  | [c] => c.isDigit",
+        "  | c :: rest =>",
+        "    if c == ' ' then isEchrSpreadTail rest || scanEchrSpread rest",
+        "    else scanEchrSpread rest",
+        "",
+        "def hasEchrSpreadPageNum (u : SourceUnit) : Bool := scanEchrSpread u.text.toList",
+        "",
+        "theorem source_units_no_unts_chrome :",
+        "    ((sourceUnitTexts.filter (fun u => u.doc == .iccpr)).filter hasUntsChrome).length = 0 := by decide",
+        "",
+        "theorem source_units_no_un_doc_chrome :",
+        "    ((sourceUnitTexts.filter (fun u => u.doc == .gc29 || u.doc == .gc32 || u.doc == .gc34)).filter hasUnDocChrome).length = 0 := by decide",
+        "",
+        "theorem echr_units_no_spread_page_nums :",
+        "    ((sourceUnitTexts.filter (fun u => u.doc == .echrEn)).filter hasEchrSpreadPageNum).length = 0 := by decide",
         "",
         "theorem treaty_corpus_refs_nonempty :",
         "    0 < iccprInternalRefs.length + echrInternalRefs.length + gcToIccprRefs.length := by decide",

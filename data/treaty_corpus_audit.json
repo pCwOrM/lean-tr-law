@@ -60,6 +60,34 @@
     "gc32_paragraphs": 65,
     "gc34_paragraphs": 52
   },
+  "text_hygiene": {
+    "unts_chrome_hits": 0,
+    "echr_spread_page_num_hits": 0,
+    "un_doc_chrome_hits": 0,
+    "known_scanned_pdf_ocr_errata": [
+      {
+        "doc": "UN_ICCPR_OP",
+        "article": 41,
+        "pdf_text_layer": "Article 4L 1.",
+        "official_text": "Article 41. 1.",
+        "handling": "Heading normalized to Article 41. for article indexing; body preserved from pinned PDF."
+      },
+      {
+        "doc": "UN_ICCPR_OP",
+        "article": 42,
+        "pdf_text_layer": "(o) The Commission shall consist of five persons",
+        "official_text": "(b) The Commission shall consist of five persons",
+        "handling": "Preserved verbatim from SHA-256 pinned 1966 UNTS Vol. 999 PDF scan (flagged transparently; not silently edited)."
+      },
+      {
+        "doc": "UN_ICCPR_OP",
+        "article": 17,
+        "pdf_text_layer": "interference Q attacks",
+        "official_text": "interference or attacks",
+        "handling": "Preserved verbatim from SHA-256 pinned 1966 UNTS Vol. 999 PDF scan (flagged transparently; not silently edited)."
+      }
+    ]
+  },
   "cross_references": {
     "iccpr_internal_total": 20,
     "iccpr_internal_unresolved": 0,

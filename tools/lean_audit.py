@@ -212,6 +212,7 @@ def audit_lean_files(run_expensive_checks: bool = True) -> Dict[str, Any]:
         corpus_audit["treaty_corpus"] = {
             "instruments": td.get("instruments", {}),
             "cross_references": {k: v for k, v in td.get("cross_references", {}).items() if k != "unresolved_samples"},
+            "text_hygiene": td.get("text_hygiene", {}),
             "pdfs_verified": len(td.get("sources", [])),
         }
     if rg_json.exists():

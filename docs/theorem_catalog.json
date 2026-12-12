@@ -1,7 +1,7 @@
 {
   "repo": "pCwOrM/lean-tr-law",
-  "total_theorems": 443,
-  "original_trlaw_theorems": 368,
+  "total_theorems": 446,
+  "original_trlaw_theorems": 371,
   "adapted_kernel_theorems": 75,
   "theorems": [
     {
@@ -1839,10 +1839,31 @@
       "origin": "original_trlaw"
     },
     {
+      "name": "source_units_no_unts_chrome",
+      "module": "TrLaw.Corpus.TreatyAudit",
+      "file": "TrLaw/Corpus/TreatyAudit.lean",
+      "line": 650,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "source_units_no_un_doc_chrome",
+      "module": "TrLaw.Corpus.TreatyAudit",
+      "file": "TrLaw/Corpus/TreatyAudit.lean",
+      "line": 653,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "echr_units_no_spread_page_nums",
+      "module": "TrLaw.Corpus.TreatyAudit",
+      "file": "TrLaw/Corpus/TreatyAudit.lean",
+      "line": 656,
+      "origin": "original_trlaw"
+    },
+    {
       "name": "treaty_corpus_refs_nonempty",
       "module": "TrLaw.Corpus.TreatyAudit",
       "file": "TrLaw/Corpus/TreatyAudit.lean",
-      "line": 591,
+      "line": 659,
       "origin": "original_trlaw"
     },
     {

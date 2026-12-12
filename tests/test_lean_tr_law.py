@@ -87,10 +87,10 @@ def test_lean_audit_zero_sorry_zero_violations():
     assert res["violations"] == []
     assert res["sorry_count"] == 0
     assert res["files_checked"] == 38
-    assert res["total_theorems"] == 443
-    assert res["original_trlaw_theorems"] == 368
+    assert res["total_theorems"] == 446
+    assert res["original_trlaw_theorems"] == 371
     assert res["adapted_kernel_theorems"] == 75
-    assert res["verified_axiom_checks"] == 433
+    assert res["verified_axiom_checks"] == 436
     assert res["negative_controls_total"] == 27
     assert res["negative_controls_passed"] == 27
     assert res["golden_vectors_total"] == 371
@@ -109,6 +109,11 @@ def test_lean_audit_zero_sorry_zero_violations():
     assert spots["iccpr_art53_refs"] == [48]
     assert spots["echr_art1_refs"] == []
     assert spots["echr_art15_non_derogable_refs"] == [2, 3, 4, 7]
+    th = tc["text_hygiene"]
+    assert th["unts_chrome_hits"] == 0
+    assert th["echr_spread_page_num_hits"] == 0
+    assert th["un_doc_chrome_hits"] == 0
+    assert len(th["known_scanned_pdf_ocr_errata"]) >= 3
     assert res["corpus_audit"]["resmi_gazete_corpus"]["laws_parsed"] == 250
     assert res["corpus_audit"]["resmi_gazete_corpus"]["laws_consecutive_from_1"] == 236
     assert res["corpus_audit"]["resmi_gazete_corpus"]["intra_law_refs_checked"] == 14

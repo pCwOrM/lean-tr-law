@@ -1,13 +1,13 @@
 {
   "schema": "werr.lean4_science_bridge.v3",
-  "generated_utc": "2026-12-12T14:28:00Z",
+  "generated_utc": "2026-12-12T15:20:32Z",
   "total_suites": 15,
   "total_files": 93,
-  "total_verified_theorems": 1388,
+  "total_verified_theorems": 1391,
   "external_reference_suites_count": 4,
   "external_reference_files": 69,
   "external_reference_theorems": 1653,
-  "total_searchable_theorems": 3041,
+  "total_searchable_theorems": 3044,
   "zero_sorry_verified": true,
   "suites": [
     {
@@ -1683,7 +1683,7 @@
       "doi": "https://pcworm.github.io/lean-tr-law/",
       "arxiv": "v0.4.1 (Core Lean 4, Zero Mathlib)",
       "files_count": 25,
-      "theorems_count": 368,
+      "theorems_count": 371,
       "real_sorry_files": [],
       "files": [
         "TrLaw/Acts/Anayasa1982.lean",
@@ -1975,6 +1975,9 @@
         "echr_art15_derogation_refs_complete",
         "fabricated_iccpr_art20_ref_rejected",
         "fabricated_echr_art1_ref_rejected",
+        "source_units_no_unts_chrome",
+        "source_units_no_un_doc_chrome",
+        "echr_units_no_spread_page_nums",
         "treaty_corpus_refs_nonempty",
         "norm_overrides_irrefl",
         "norm_overrides_asymm",
