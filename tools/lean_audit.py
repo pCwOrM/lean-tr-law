@@ -82,6 +82,10 @@ def verify_negative_controls() -> Dict[str, Any]:
             passed += 1
         else:
             failed_files.append(ncf.name)
+    if ANCHORS_JSON.exists():
+        (REPO_ROOT / "docs" / "source_anchors.json").write_text(
+            ANCHORS_JSON.read_text(encoding="utf-8"), encoding="utf-8"
+        )
     return {
         "total": len(nc_files),
         "passed": passed,
@@ -92,7 +96,9 @@ def verify_negative_controls() -> Dict[str, Any]:
 def verify_source_anchors() -> Dict[str, Any]:
     if not ANCHORS_JSON.exists():
         return {"total": 0, "verified": 0, "errors": ["data/source_anchors.json missing"]}
-    data = json.loads(ANCHORS_JSON.read_text(encoding="utf-8"))
+    raw_anchors = ANCHORS_JSON.read_text(encoding="utf-8")
+    (REPO_ROOT / "docs" / "source_anchors.json").write_text(raw_anchors, encoding="utf-8")
+    data = json.loads(raw_anchors)
     anchors = data.get("anchors", [])
     verified = 0
     errors: List[str] = []
@@ -111,6 +117,10 @@ def verify_source_anchors() -> Dict[str, Any]:
             errors.append(f"{a.get('kanun_no')} m.{a.get('madde')}: quote not found in {a.get('lean_module')}")
             continue
         verified += 1
+    if ANCHORS_JSON.exists():
+        (REPO_ROOT / "docs" / "source_anchors.json").write_text(
+            ANCHORS_JSON.read_text(encoding="utf-8"), encoding="utf-8"
+        )
     return {
         "total": len(anchors),
         "verified": verified,
@@ -193,6 +203,10 @@ def audit_lean_files(run_expensive_checks: bool = True) -> Dict[str, Any]:
         nc_res = {"total": len(list(NC_DIR.glob("NC*.lean"))), "passed": 0, "unexpectedly_accepted": []}
         golden_res = {"total": 0, "passed": 0, "all_passed": False}
 
+    if ANCHORS_JSON.exists():
+        (REPO_ROOT / "docs" / "source_anchors.json").write_text(
+            ANCHORS_JSON.read_text(encoding="utf-8"), encoding="utf-8"
+        )
     return {
         "repo": "pCwOrM/lean-tr-law",
         "toolchain": (REPO_ROOT / "lean-toolchain").read_text(encoding="utf-8").strip(),

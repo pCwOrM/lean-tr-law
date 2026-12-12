@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lean-tr-law | Halk Diliyle Anlatım</title>
+<link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.3.0</span></a>
+      <button class="menu-toggle" id="menuToggleBtn" aria-expanded="false" onclick="toggleMobileMenu()">Menü</button>
+      <nav class="nav-links" id="portalNavLinks">
+        <a class="btn" href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a>
+        <a class="btn" href="kilavuz.html" data-tr="Kullanım Kılavuzu" data-en="User Guide">Kullanım Kılavuzu</a>
+        <a class="btn" href="teknoloji.html" data-tr="Teknoloji" data-en="Technology">Teknoloji</a>
+        <a class="btn primary active-page" href="halk-dili.html" data-tr="Halk Diliyle" data-en="Plain Language">Halk Diliyle</a>
+        <a class="btn" href="ecosystem.html" data-tr="Külliyat" data-en="Corpus">Külliyat</a>
+        <button class="btn" id="langBtn" onclick="toggleLang()">EN</button>
+        <a class="btn" href="https://github.com/pCwOrM/lean-tr-law" target="_blank">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 data-html="1" data-tr="<em>Halk Diliyle</em>: Kanun Matematiği Nedir?" data-en="<em>In Plain Words</em>: What Is Proved Law?"><em>Halk Diliyle</em>: Kanun Matematiği Nedir?</h1>
+    <p data-tr="Karmaşık terimler olmadan, günlük hayatımızdaki örneklerle: Bir bilgisayar kanun maddesini nasıl tahmin etmeden, şaşmaz bir terazi gibi hesaplar?" data-en="Without technical jargon: how can a computer check statutory deadlines and shares like an exact scale instead of guessing?">
+      Karmaşık terimler olmadan, günlük hayatımızdaki örneklerle: Bir bilgisayar kanun maddesini nasıl tahmin etmeden, şaşmaz bir terazi gibi hesaplar?
+    </p>
+    <div class="slogan-pill" data-tr="Hukuk tahmin edilmez, kanıtlanır." data-en="Law is not guessed; it is proved.">Hukuk tahmin edilmez, kanıtlanır.</div>
+  </section>
+
+  <div class="grid-2">
+    <div class="card gold-top">
+      <h2>Sohbet Robotu Neden Uydurur, Bu Sistem Neden Uyduramaz?</h2>
+      <p>Sıradan yapay zekâ araçları cümleleri kelime olasılığıyla tamamlar. Bazen var olmayan bir kanun maddesini varmış gibi yazabilir veya kira artışını yanlış çarpabilir.</p>
+      <p><strong>lean-tr-law</strong> ise kelime tahmin etmez. Kanunun açık sayılarını, sürelerini ve oranlarını matematiksel bir hesap makinesi gibi doğrudan mantık süzgecinden geçirir. Bir kuralda boşluk veya çelişki varsa bunu daha çalıştırmadan yakalar.</p>
+    </div>
+
+    <div class="card teal-top">
+      <h2>Makine Hâkimin Yerine mi Geçiyor?</h2>
+      <p>Hayır. Kanunlarda iki tür alan vardır. Birincisi gün sayısı, yaş sınırı, miras payı gibi net ölçülerdir. İkincisi ise "haklı neden", "dürüstlük", "ölçülülük" gibi insan vicdanı ve mahkeme takdiri gerektiren alanlardır.</p>
+      <p>Sistemimiz bu sınırı kesinlikle aşmaz. Mahkeme takdiri gerektiren yerde kesin hüküm vermez; konuyu açıkça <strong>"Takdir Alanı (Belirsiz)"</strong> olarak işaretler ve kararı insana bırakır.</p>
+    </div>
+  </div>
+
+  <div class="callout gold">
+    <strong>Kısa Özet:</strong> Hesap işi terazidedir, vicdan ve yargı işi hâkimdedir. İkisi birbirine karışmadığı için hata payı sıfıra iner.
+  </div>
+
+  <section style="margin-top:20px;">
+    <h2 style="color:var(--gold);margin-bottom:12px;">Günlük Hayattan 6 Örnek Soru</h2>
+
+    <details class="acc" open>
+      <summary>1. İşten ayrılırken ihbar süresi ve yıllık izin hakkım nasıl hesaplanır? <span>+</span></summary>
+      <p>İş Kanunu 17. maddeye göre çalışma sürenize göre ihbar süresi 2, 4, 6 veya 8 haftadır. Yıllık izinde ise 53. madde bir koruma kalkanı koyar: 18 yaşından küçük veya 50 yaşından büyükseniz yıllık izniniz en az 20 gün olur. Yeraltı işlerinde buna 4 gün daha eklenir.</p>
+      <p><a href="index.html" style="color:var(--teal);font-weight:700;">Stüdyoda İş Kanunu simülatörünü dene</a></p>
+    </details>
+
+    <details class="acc">
+      <summary>2. Ev sahibi kirayı sözleşmedeki yüksek orandan artırabilir mi? <span>+</span></summary>
+      <p>Borçlar Kanunu 344. madde buna izin vermez. Sözleşmede yazan oran ile son 12 aylık TÜFE ortalamasından hangisi daha düşükse o uygulanır. Sistemimiz bu hesabı kuruşu kuruşuna tam kesirle yapar, yuvarlama hatasına izin vermez.</p>
+      <p><a href="index.html" style="color:var(--teal);font-weight:700;">Stüdyoda Kira Tavanı kanıtını gör</a></p>
+    </details>
+
+    <details class="acc">
+      <summary>3. Eş ve çocuklar birlikte mirasçıysa saklı pay nasıl korunur? <span>+</span></summary>
+      <p>Türk Medeni Kanunu 499 ve 506. maddelere göre eşin payı 1/4, altsoyun payı 3/4 oranındadır ve toplamları her zaman tam 1 eder. Saklı pay toplamı 5/8 olduğundan, mirasbırakan malvarlığının en fazla 3/8'i üzerinde serbestçe tasarruf edebilir.</p>
+      <p><a href="index.html" style="color:var(--teal);font-weight:700;">Stüdyoda Miras ve Saklı Pay hesaplayıcısını aç</a></p>
+    </details>
+
+    <details class="acc">
+      <summary>4. İnternetten aldığım ürünü kaç gün içinde iade edebilirim? <span>+</span></summary>
+      <p>Tüketici Kanunu 48. madde size 14 gün boyunca hiçbir gerekçe göstermeden cayma hakkı tanır. Satıcı bu hakkınız konusunda sizi önceden bilgilendirmediyse süre 14 günden 365 güne (1 yıla) uzar.</p>
+    </details>
+
+    <details class="acc">
+      <summary>5. Dava süresinin son günü bayrama veya adli tatile denk gelirse ne olur? <span>+</span></summary>
+      <p>Sürenin son günü hafta sonuna veya 29 Ekim gibi bir resmî bayrama denk gelirse süre takip eden ilk iş gününe uzar. Süre 20 Temmuz ile 31 Ağustos arasındaki adli tatile rastlarsa kanun gereği otomatik olarak 7 Eylül'e kadar uzatılmış sayılır.</p>
+      <p><a href="index.html" style="color:var(--teal);font-weight:700;">Stüdyoda HMK Süre Hesaplayıcıyı dene</a></p>
+    </details>
+
+    <details class="acc">
+      <summary>6. Suç işlendikten sonra ceza kanunu değişirse hangisi uygulanır? <span>+</span></summary>
+      <p>Anayasa 38 ve Türk Ceza Kanunu 7. maddeye göre sanığın aleyhine geçmişe yürüme yasaktır; buna karşılık sonraki kanun daha hafif bir ceza getirmişse failin lehine olan o hafif kanun uygulanır.</p>
+    </details>
+  </section>
+
+  <footer>
+    <span data-tr="ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır." data-en="ITouch Systems (Cukurova University Technopark) · Law is not guessed; it is proved.">ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır.</span>
+    <span><a href="index.html" style="color:var(--teal);margin-right:12px;">Stüdyo</a><a href="kilavuz.html" style="color:var(--teal);margin-right:12px;">Kılavuz</a><a href="teknoloji.html" style="color:var(--teal);">Teknoloji</a></span>
+  </footer>
+</div>
+<script src="js/nav.js"></script>
+</body>
+</html>

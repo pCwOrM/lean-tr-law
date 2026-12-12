@@ -181,19 +181,19 @@
     const box = $("outM90");
     if (exh === "none") {
       box.className = "out-box";
-      box.textContent = "HÜKÜM: belirsiz (.eksikOlgu) — İhlale çökmez.\nTeorem: m148_eksik_olgu_ihlal_olmaz";
+      box.textContent = "HÜKÜM: belirsiz (.eksikOlgu) : İhlale çökmez.\nTeorem: m148_eksik_olgu_ihlal_olmaz";
     } else if (exh === "false") {
       box.className = "out-box warn";
-      box.textContent = "HÜKÜM: ihlal — AY m.148/3 olağan kanun yolları tüketilmemiş.\nTeorem: m148_ic_hukuk_tukenmezse_ihlal";
+      box.textContent = "HÜKÜM: ihlal : AY m.148/3 olağan kanun yolları tüketilmemiş.\nTeorem: m148_ic_hukuk_tukenmezse_ihlal";
     } else if (days > 30) {
       box.className = "out-box warn";
-      box.textContent = `HÜKÜM: ihlal — 6216 m.47/5 30 günlük süre aşılmış (${days} > 30).\nTeorem: m148_30_gun_asimi_ihlal`;
+      box.textContent = `HÜKÜM: ihlal : 6216 m.47/5 30 günlük süre aşılmış (${days} > 30).\nTeorem: m148_30_gun_asimi_ihlal`;
     } else if (openTex) {
       box.className = "out-box";
-      box.textContent = "HÜKÜM: belirsiz (.acikDoku) — AY m.13 ölçülülük takdiri L4 yargı alanındadır.\nTeorem: m148_acik_doku_asla_ihlal_degil";
+      box.textContent = "HÜKÜM: belirsiz (.acikDoku) : AY m.13 ölçülülük takdiri L4 yargı alanındadır.\nTeorem: m148_acik_doku_asla_ihlal_degil";
     } else {
       box.className = "out-box";
-      box.textContent = "HÜKÜM: saglandi — AY m.148/3 şekli kabul edilebilirlik şartları tamam.\nTeorem: m148_suresinde_ve_acik_saglandi";
+      box.textContent = "HÜKÜM: saglandi : AY m.148/3 şekli kabul edilebilirlik şartları tamam.\nTeorem: m148_suresinde_ve_acik_saglandi";
     }
   };
 
@@ -271,20 +271,9 @@
     }).join("");
   };
 
-  // --- Bilingual Toggle ---
-  window.toggleLang = function () {
-    curLang = curLang === "tr" ? "en" : "tr";
-    const tr = curLang === "tr";
-    $("langBtn").textContent = tr ? "EN" : "TR";
-    $("heroTitle").innerHTML = tr
-      ? "Türk Mevzuatı İçin <em>Makine Onaylı</em> Doğrulama Stüdyosu"
-      : "<em>Machine-Checked</em> Legal Verification Studio for Turkish Law";
-    $("heroSub").textContent = tr
-      ? "Saf Core Lean 4 (v4.21.0, sıfır Mathlib, 0 sorry), Güneş Dili deterministik ayrıştırıcısı, Frontier Sistem-2 otomatik yedeklemeli sorgu motoru ve Rota A+B+C açık doku mantığı."
-      : "Pure Core Lean 4 (v4.21.0, zero Mathlib, 0 sorry), Gunes Dili deterministic parser, Frontier System-2 auto-fallback router, and Route A+B+C open-texture logic.";
-    $("footerSlogan").textContent = tr
-      ? "ITouch Systems (Çukurova Üniversitesi Teknokent) · Hukuk tahmin edilmez, kanıtlanır."
-      : "ITouch Systems (Cukurova University Technopark) · Law is not guessed; it is proved.";
+  // --- Sync with nav.js global language switcher ---
+  window.onPortalLangChange = function (lang) {
+    curLang = lang;
   };
 
   // --- Initial Data Hydrate ---
@@ -316,7 +305,7 @@
     } catch (_) {}
 
     try {
-      const aRes = await fetch("https://raw.githubusercontent.com/pCwOrM/lean-tr-law/main/data/source_anchors.json");
+      const aRes = await fetch("source_anchors.json");
       if (aRes.ok) {
         anchorsData = await aRes.json();
         $("anchorsTableBody").innerHTML = (anchorsData.anchors || []).map(a =>

@@ -1,8 +1,8 @@
-# Reproducing All `lean-tr-law` Builds, Proofs, and Audits
+# Reproducing All `lean-tr-law` Builds, Proofs, Audits & UI Tests
 
 ## Prerequisites
 - **Lean 4:** `leanprover/lean4:v4.21.0` (managed via `elan`, pinned in `lean-toolchain`). Zero Mathlib dependency.
-- **Python:** Python 3.11+ with `pytest`.
+- **Python:** Python 3.11+ with `pytest` (and `playwright` for optional local browser E2E UI verification).
 
 ## Full Verification Sequence
 
@@ -11,19 +11,22 @@
 lake build
 lake build trlaw_eval
 
-# 2. Verify representative theorems with #print axioms
+# 2. Verify representative theorems with #print axioms (68/68 checks)
 lake env lean TrLaw/Verify.lean
 
 # 3. Run the deterministic audit gate:
 #    - Zero sorry / admit / custom axiom / unsafe / native_decide / implemented_by
-#    - 12/12 kernel-rejected negative controls (NegativeControls/NC*.lean)
-#    - 18+ official source SHA-256 anchors (data/source_anchors.json)
-#    - 52/52 Lean vs Python differential golden vectors (lake exe trlaw_eval)
-#    - Updates docs/verified_metrics.json and docs/golden_vectors_report.json
+#    - 16/16 kernel-rejected negative controls (NegativeControls/NC01..NC16)
+#    - 28/28 official source SHA-256 anchors (data/source_anchors.json -> docs/source_anchors.json)
+#    - 72/72 Lean vs Python differential golden vectors (lake exe trlaw_eval)
+#    - Updates docs/verified_metrics.json, docs/theorem_catalog.json, docs/golden_vectors_report.json
 python tools/lean_audit.py
 
-# 4. Run the Python test suite
+# 4. Run the Python & Browser E2E test suite
 python -m pytest tests -v
+
+# 5. Optional: Start the local Frontier System-2 Auto-Fallback HTTP API
+python tools/system2_router.py --serve --host 127.0.0.1 --port 8590
 ```
 
-On Windows PowerShell, all four commands run identically.
+On Windows PowerShell, all commands run identically.

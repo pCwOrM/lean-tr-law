@@ -14,7 +14,10 @@
 
 * Official Legislative Sources (FSEK Art. 31): `mevzuat.gov.tr` and `resmigazete.gov.tr` (public domain legislative texts under Law No. 5846 Art. 31), pinned with **28/28 SHA-256 verbatim source anchors** in [data/source_anchors.json](data/source_anchors.json).
 * Epistemic Boundary & Reproducibility: [WHAT_LEAN_PROVES.md](WHAT_LEAN_PROVES.md) | [REPRODUCE.md](REPRODUCE.md)
-* Interactive Web Portal: [https://pcworm.github.io/lean-tr-law/](https://pcworm.github.io/lean-tr-law/)
+* Interactive Web Studio: [https://pcworm.github.io/lean-tr-law/](https://pcworm.github.io/lean-tr-law/)
+* User Guide: [https://pcworm.github.io/lean-tr-law/kilavuz.html](https://pcworm.github.io/lean-tr-law/kilavuz.html)
+* Technology & Architecture: [https://pcworm.github.io/lean-tr-law/teknoloji.html](https://pcworm.github.io/lean-tr-law/teknoloji.html)
+* Plain-Language Guide: [https://pcworm.github.io/lean-tr-law/halk-dili.html](https://pcworm.github.io/lean-tr-law/halk-dili.html)
 * Technology Corpus & References: [https://pcworm.github.io/lean-tr-law/ecosystem.html](https://pcworm.github.io/lean-tr-law/ecosystem.html)
 * Turkish Documentation: [README_TR.md](README_TR.md)
 

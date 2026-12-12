@@ -1,0 +1,234 @@
+"""
+End-to-end Playwright UI, mobile responsiveness, and functional UX tests
+for the lean-tr-law 5-page static portal (docs/).
+"""
+from __future__ import annotations
+
+import functools
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Generator
+
+import pytest
+from playwright.sync_api import sync_playwright
+
+DOCS_DIR = Path(__file__).resolve().parent.parent / "docs"
+PAGES = ["index.html", "kilavuz.html", "teknoloji.html", "halk-dili.html", "ecosystem.html"]
+VIEWPORTS = [
+    ("mobile", {"width": 375, "height": 812}),
+    ("tablet", {"width": 768, "height": 1024}),
+    ("desktop", {"width": 1440, "height": 900}),
+]
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, format: str, *args: object) -> None:
+        pass
+
+
+@pytest.fixture(scope="module")
+def portal_url() -> Generator[str, None, None]:
+    handler = functools.partial(QuietHandler, directory=str(DOCS_DIR))
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f"http://127.0.0.1:{port}"
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+@pytest.mark.parametrize("vp_name,viewport", VIEWPORTS)
+def test_all_pages_responsive_and_clean(portal_url: str, vp_name: str, viewport: dict) -> None:
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(viewport=viewport)
+        page = context.new_page()
+
+        console_errors: list[str] = []
+        page_errors: list[str] = []
+        bad_responses: list[str] = []
+
+        page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+        page.on(
+            "response",
+            lambda res: bad_responses.append(f"{res.status} {res.url}")
+            if res.status >= 400 and "favicon.ico" not in res.url
+            else None,
+        )
+
+        for pg in PAGES:
+            page.goto(f"{portal_url}/{pg}", wait_until="networkidle")
+            metrics = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
+            assert metrics["sw"] <= metrics["iw"] + 1, (
+                f"Horizontal overflow on {pg} at {vp_name}: scrollWidth={metrics['sw']} > innerWidth={metrics['iw']}"
+            )
+            body_text = page.inner_text("body")
+            assert "ticari" not in body_text.lower(), f"Forbidden word 'Ticari' found on {pg}"
+            assert "commercial" not in body_text.lower(), f"Forbidden word 'Commercial' found on {pg}"
+            if pg in ("teknoloji.html", "ecosystem.html"):
+                assert "BSL 1.1" in body_text, f"BSL 1.1 missing on {pg}"
+
+            if vp_name == "mobile":
+                toggle = page.locator("#menuToggleBtn")
+                nav = page.locator("#portalNavLinks")
+                assert toggle.is_visible(), f"Mobile menu toggle hidden on {pg}"
+                toggle.click()
+                assert "open" in (nav.get_attribute("class") or ""), f"Mobile menu did not open on {pg}"
+                toggle.click()
+
+        assert not console_errors, f"Console errors at {vp_name}: {console_errors}"
+        assert not page_errors, f"Page errors at {vp_name}: {page_errors}"
+        assert not bad_responses, f"HTTP >=400 responses at {vp_name}: {bad_responses}"
+        browser.close()
+
+
+def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(viewport={"width": 375, "height": 812})
+        page = context.new_page()
+
+        console_errors: list[str] = []
+        page_errors: list[str] = []
+        page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+
+        page.goto(f"{portal_url}/index.html", wait_until="networkidle")
+        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '324'")
+
+        # Tab 1: System-2 Query & Key management
+        page.locator("button:has-text('TMK Saklı Pay')").click()
+        assert "saklı pay" in page.locator("#s2Query").input_value().lower()
+        page.locator("#s2RunBtn").click()
+        page.wait_for_function("() => (document.getElementById('s2Output')?.textContent || '').trim().length > 20")
+        assert len(page.locator("#s2Trace").inner_text().strip()) > 0
+        assert len(page.locator("#s2Grounding").inner_text().strip()) > 0
+
+        page.locator("#s2GeminiKey").fill("test-dummy-key")
+        page.locator("button.btn.teal").click()
+        assert "saklandı" in page.locator("#s2KeyStatus").inner_text().lower() or "saved" in page.locator("#s2KeyStatus").inner_text().lower()
+        page.locator("button:has-text('Temizle')").click()
+
+        # Tab 2: 8 Simulators + mobile overflow check
+        page.locator("button.tab-btn[onclick*='tabSims']").click()
+        metrics = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
+        assert metrics["sw"] <= metrics["iw"] + 1
+
+        page.locator("#normA").select_option("1")
+        page.locator("#normB").select_option("3")
+        assert len(page.locator("#outHierarchy").inner_text().strip()) > 5
+
+        page.locator("#aymDay").fill("366")
+        page.locator("#aymDay").dispatch_event("input")
+        assert len(page.locator("#outAYM").inner_text().strip()) > 5
+
+        page.locator("#tckAge").fill("14")
+        page.locator("#tckBase").fill("12")
+        page.locator("#tckKarar").fill("6")
+        page.locator("#tckKarar").dispatch_event("input")
+        assert len(page.locator("#outTCK").inner_text().strip()) > 5
+
+        page.locator("#iskMonths").fill("18")
+        page.locator("#iskAge").fill("22")
+        page.locator("#iskMonths").dispatch_event("input")
+        assert len(page.locator("#outLabor").inner_text().strip()) > 5
+
+        page.locator("#mirasClass").select_option("birinci")
+        page.locator("#mirasEstate").fill("1200000")
+        page.locator("#mirasDisp").fill("700000")
+        page.locator("#mirasDisp").dispatch_event("input")
+        assert len(page.locator("#outMiras").inner_text().strip()) > 5
+
+        page.locator("#m90Exhaust").select_option("true")
+        page.locator("#m90Days").fill("30")
+        page.locator("#m90Exhaust").dispatch_event("change")
+        assert len(page.locator("#outM90").inner_text().strip()) > 5
+
+        page.locator("#hmkStart").fill("10")
+        page.locator("#hmkTerm").fill("14")
+        page.locator("#hmkRecess").uncheck()
+        assert len(page.locator("#outHMK").inner_text().strip()) > 5
+
+        page.locator("#lawTxt").fill("Madde 5 - Veri sorumlusu gerekli teknik ve idari tedbirleri almak zorundadır.")
+        page.locator("#lawTxt").dispatch_event("input")
+        assert len(page.locator("#outParser").inner_text().strip()) > 5
+
+        # Tab 3: Theorem Explorer
+        page.locator("button.tab-btn[onclick*='tabCatalog']").click()
+        metrics = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
+        assert metrics["sw"] <= metrics["iw"] + 1
+        assert "324 / 324" in page.locator("#thmCountLbl").inner_text()
+
+        page.locator("#thmOrigin").select_option("original_trlaw")
+        assert "249 / 324" in page.locator("#thmCountLbl").inner_text()
+
+        page.locator("#thmOrigin").select_option("adapted_cc0")
+        assert "75 / 324" in page.locator("#thmCountLbl").inner_text()
+
+        page.locator("#thmOrigin").select_option("all")
+        page.locator("#thmSearch").fill("Hierarchy")
+        page.locator("#thmSearch").dispatch_event("input")
+        assert page.locator("#thmTableBody tr").count() >= 1
+
+        # Tab 4: Constitution Replay
+        page.locator("button.tab-btn[onclick*='tabReplay']").click()
+        metrics = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
+        assert metrics["sw"] <= metrics["iw"] + 1
+        page.locator("#replayYear").fill("1982")
+        page.locator("#replayYear").dispatch_event("input")
+        assert "1982" in page.locator("#replayYearLbl").inner_text()
+        grid_1982 = page.locator("#replayGrid").inner_text()
+        page.locator("#replayYear").fill("2026")
+        page.locator("#replayYear").dispatch_event("input")
+        assert "2026" in page.locator("#replayYearLbl").inner_text()
+        grid_2026 = page.locator("#replayGrid").inner_text()
+        assert grid_1982 != grid_2026
+
+        # Tab 5: Audit Evidence & Golden Vectors
+        page.locator("button.tab-btn[onclick*='tabAudit']").click()
+        metrics = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
+        assert metrics["sw"] <= metrics["iw"] + 1
+        assert "72 / 72" in page.locator("#goldenSummaryLbl").inner_text()
+        assert page.locator("#anchorsTableBody tr").count() == 28
+
+        # Tab 6: Team & BSL 1.1 Pedigree
+        page.locator("button.tab-btn[onclick*='tabPedigree']").click()
+        metrics = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
+        assert metrics["sw"] <= metrics["iw"] + 1
+        ped_text = page.locator("#tabPedigree").inner_text()
+        assert "BSL 1.1" in ped_text
+        assert "Volkan Dağlı" in ped_text
+        assert "Dr. Zerrin Dağlı" in ped_text
+
+        # TR/EN toggle persistence across pages (open mobile menu if langBtn is collapsed)
+        if not page.locator("#langBtn").is_visible():
+            page.locator("#menuToggleBtn").click()
+        page.locator("#langBtn").click()
+        assert "Machine-Checked" in page.locator("#heroTitle").inner_text()
+        page.goto(f"{portal_url}/kilavuz.html", wait_until="networkidle")
+        lang_val = page.evaluate("() => localStorage.getItem('leantrlaw_lang')")
+        assert lang_val == "en"
+        # Toggle back to TR
+        if not page.locator("#langBtn").is_visible():
+            page.locator("#menuToggleBtn").click()
+        page.locator("#langBtn").click()
+        assert page.evaluate("() => localStorage.getItem('leantrlaw_lang')") == "tr"
+
+        # Accordion check on kilavuz.html, teknoloji.html, halk-dili.html
+        for acc_page in ["kilavuz.html", "teknoloji.html", "halk-dili.html"]:
+            page.goto(f"{portal_url}/{acc_page}", wait_until="networkidle")
+            first_det = page.locator("details.acc").first
+            if first_det.count() > 0:
+                was_open = first_det.get_attribute("open") is not None
+                first_det.locator("summary").click()
+                is_open = first_det.get_attribute("open") is not None
+                assert is_open != was_open, f"Accordion did not toggle on {acc_page}"
+
+        assert not console_errors, f"Console errors during functional test: {console_errors}"
+        assert not page_errors, f"Page errors during functional test: {page_errors}"
+        browser.close()

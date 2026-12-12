@@ -1,6 +1,6 @@
 # WERR / Dagli Lab Canonical Lean 4 Science & Law Bridge Proofs
 
-> **Schema:** `werr.lean4_science_bridge.v3` | **Generated (UTC):** `2026-12-12T01:08:36Z` | **Zero-Sorry Verified:** `True`
+> **Schema:** `werr.lean4_science_bridge.v3` | **Generated (UTC):** `2026-12-12T01:27:43Z` | **Zero-Sorry Verified:** `True`
 
 ## Summary Metrics
 

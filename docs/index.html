@@ -4,192 +4,76 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>lean-tr-law | Türk Mevzuatı İçin Makine Onaylı Doğrulama Stüdyosu</title>
-<style>
-  :root {
-    --bg: #060A14;
-    --panel: #0E172A;
-    --panel-2: #15223C;
-    --ink: #F8FAFC;
-    --muted: #94A3B8;
-    --gold: #E5B763;
-    --teal: #5EEAD4;
-    --crimson: #FB7185;
-    --border: rgba(148, 163, 184, 0.2);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: radial-gradient(circle at 85% 8%, rgba(229,183,99,0.13), transparent 42%),
-                radial-gradient(circle at 12% 85%, rgba(94,234,212,0.10), transparent 42%),
-                var(--bg);
-    color: var(--ink);
-    line-height: 1.55;
-  }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 18px 60px; }
-  header {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: 14px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 22px;
-  }
-  .brand { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
-  .brand span { color: var(--gold); }
-  .nav-actions { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
-  .btn {
-    border: 1px solid var(--border); background: var(--panel); color: var(--ink);
-    padding: 8px 13px; border-radius: 8px; cursor: pointer; font-size: 0.86rem;
-    text-decoration: none; font-weight: 600; transition: 0.15s;
-  }
-  .btn:hover { border-color: var(--gold); color: var(--gold); }
-  .btn.primary { background: rgba(229,183,99,0.16); border-color: var(--gold); color: var(--gold); }
-  .btn.teal { background: rgba(94,234,212,0.14); border-color: var(--teal); color: var(--teal); }
-
-  .hero { margin-bottom: 20px; }
-  .hero h1 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.14; margin-bottom: 8px; }
-  .hero h1 em { font-style: normal; color: var(--gold); }
-  .hero p { color: #CBD5E1; max-width: 900px; font-size: 1rem; }
-
-  .kpi-row {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: 12px; margin: 18px 0 24px;
-  }
-  .kpi {
-    background: var(--panel); border: 1px solid var(--border); border-top: 3px solid var(--gold);
-    border-radius: 11px; padding: 14px 16px;
-  }
-  .kpi.teal { border-top-color: var(--teal); }
-  .kpi .val { font-size: 1.55rem; font-weight: 800; color: var(--gold); }
-  .kpi.teal .val { color: var(--teal); }
-  .kpi .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
-
-  .tab-bar {
-    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;
-    border-bottom: 1px solid var(--border); padding-bottom: 12px;
-  }
-  .tab-btn {
-    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
-    padding: 9px 15px; border-radius: 9px; cursor: pointer; font-weight: 700; font-size: 0.88rem;
-  }
-  .tab-btn.active {
-    background: rgba(229,183,99,0.16); border-color: var(--gold); color: var(--gold);
-  }
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
-
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 18px; }
-  .card {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 13px; padding: 18px;
-    margin-bottom: 16px;
-  }
-  .card h2 { font-size: 1.08rem; margin-bottom: 6px; color: var(--gold); }
-  .card p.desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
-
-  label { display: block; font-size: 0.82rem; color: #CBD5E1; margin: 8px 0 4px; font-weight: 600; }
-  select, input[type="number"], input[type="text"], input[type="password"], input[type="range"], textarea {
-    width: 100%; background: var(--panel-2); color: var(--ink); border: 1px solid var(--border);
-    border-radius: 8px; padding: 9px 11px; font-size: 0.9rem; font-family: inherit;
-  }
-  textarea { min-height: 82px; resize: vertical; }
-  .out-box {
-    margin-top: 10px; background: #040811; border: 1px solid rgba(94,234,212,0.28);
-    border-radius: 9px; padding: 12px; font-family: 'Cascadia Code', Consolas, monospace;
-    font-size: 0.83rem; color: var(--teal); white-space: pre-wrap;
-  }
-  .out-box.warn { border-color: rgba(251,113,133,0.45); color: var(--crimson); }
-
-  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
-  .preset-btn {
-    background: var(--panel-2); border: 1px solid var(--border); color: #CBD5E1;
-    padding: 5px 10px; border-radius: 999px; font-size: 0.79rem; cursor: pointer;
-  }
-  .preset-btn:hover { border-color: var(--teal); color: var(--teal); }
-  .thm-chip {
-    display: inline-block; margin: 3px; padding: 4px 9px; border-radius: 6px;
-    background: rgba(94,234,212,0.1); border: 1px solid rgba(94,234,212,0.3);
-    color: var(--teal); font-size: 0.78rem; text-decoration: none;
-  }
-  .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
-  .badge.gold { background: rgba(229,183,99,0.18); color: var(--gold); }
-  .badge.teal { background: rgba(94,234,212,0.15); color: var(--teal); }
-
-  .ratio-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin-top: 10px; background: var(--panel-2); }
-  .ratio-sakli { background: var(--gold); transition: width 0.25s; }
-  .ratio-tasarruf { background: var(--teal); transition: width 0.25s; }
-
-  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
-  th { color: var(--gold); font-size: 0.8rem; text-transform: uppercase; }
-
-  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
-  .member { background: var(--panel-2); border: 1px solid var(--border); border-radius: 9px; padding: 10px 13px; font-size: 0.88rem; }
-
-  footer {
-    margin-top: 30px; border-top: 1px solid var(--border); padding-top: 16px;
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-    font-size: 0.85rem; color: var(--muted);
-  }
-  code { background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px; color: var(--teal); }
-</style>
+<link rel="stylesheet" href="css/portal.css">
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="brand">LEAN-<span>TR</span>-LAW <span style="font-size:0.78rem;color:var(--teal);font-weight:600;">v0.2.5 · Route A+B+C</span></div>
-    <div class="nav-actions">
-      <a class="btn primary" href="ecosystem.html">Teknoloji Külliyatı &amp; Kaynakça</a>
-      <button class="btn" id="langBtn" onclick="toggleLang()">EN</button>
-      <a class="btn" href="https://github.com/pCwOrM/lean-tr-law" target="_blank">GitHub Repo</a>
-      <a class="btn" href="https://answerr.me" target="_blank">answerr.me</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.3.0 · Route A+B+C</span></a>
+      <button class="menu-toggle" id="menuToggleBtn" aria-expanded="false" onclick="toggleMobileMenu()">Menü</button>
+      <nav class="nav-links" id="portalNavLinks">
+        <a class="btn primary active-page" href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a>
+        <a class="btn" href="kilavuz.html" data-tr="Kullanım Kılavuzu" data-en="User Guide">Kullanım Kılavuzu</a>
+        <a class="btn" href="teknoloji.html" data-tr="Teknoloji" data-en="Technology">Teknoloji</a>
+        <a class="btn" href="halk-dili.html" data-tr="Halk Diliyle" data-en="Plain Language">Halk Diliyle</a>
+        <a class="btn" href="ecosystem.html" data-tr="Külliyat" data-en="Corpus">Külliyat</a>
+        <button class="btn" id="langBtn" onclick="toggleLang()">EN</button>
+        <a class="btn" href="https://github.com/pCwOrM/lean-tr-law" target="_blank">GitHub</a>
+      </nav>
     </div>
   </header>
 
   <section class="hero">
-    <h1 id="heroTitle">Türk Mevzuatı İçin <em>Makine Onaylı</em> Doğrulama Stüdyosu</h1>
-    <p id="heroSub">
+    <h1 id="heroTitle" data-html="1" data-tr="Türk Mevzuatı İçin <em>Makine Onaylı</em> Doğrulama Stüdyosu" data-en="<em>Machine-Checked</em> Legal Verification Studio for Turkish Law">Türk Mevzuatı İçin <em>Makine Onaylı</em> Doğrulama Stüdyosu</h1>
+    <p id="heroSub" data-tr="Saf Core Lean 4 (v4.21.0, sıfır Mathlib, 0 sorry), Güneş Dili deterministik ayrıştırıcısı, Frontier Sistem-2 otomatik yedeklemeli sorgu motoru ve Rota A+B+C açık doku mantığı." data-en="Pure Core Lean 4 (v4.21.0, zero Mathlib, 0 sorry), Gunes Dili deterministic parser, Frontier System-2 auto-fallback router, and Route A+B+C open-texture logic.">
       Saf Core Lean 4 (v4.21.0, sıfır Mathlib, 0 sorry), Güneş Dili deterministik ayrıştırıcısı, Frontier Sistem-2 otomatik yedeklemeli sorgu motoru ve Rota A+B+C açık doku mantığı.
     </p>
+    <div class="slogan-pill" data-tr="Hukuk tahmin edilmez, kanıtlanır." data-en="Law is not guessed; it is proved.">Hukuk tahmin edilmez, kanıtlanır.</div>
   </section>
 
   <section class="kpi-row">
     <div class="kpi">
       <div class="val" id="kpiThms">324</div>
-      <div class="lbl" id="lblThms">249 Özgün TR + 75 CC0 (0 sorry)</div>
+      <div class="lbl" id="lblThms" data-tr="249 Özgün TR + 75 CC0 (0 sorry)" data-en="249 Original TR + 75 CC0 (0 sorry)">249 Özgün TR + 75 CC0 (0 sorry)</div>
     </div>
     <div class="kpi teal">
       <div class="val" id="kpiFiles">34</div>
-      <div class="lbl" id="lblFiles">Derlenen Lean 4 Modülü (Sıfır Mathlib)</div>
+      <div class="lbl" id="lblFiles" data-tr="Derlenen Lean 4 Modülü (Sıfır Mathlib)" data-en="Lean 4 Modules (Zero Mathlib)">Derlenen Lean 4 Modülü (Sıfır Mathlib)</div>
     </div>
     <div class="kpi">
       <div class="val" id="kpiAxioms">68 / 68</div>
-      <div class="lbl" id="lblAxioms">Standart Aksiyom Denetimi (#print axioms)</div>
+      <div class="lbl" id="lblAxioms" data-tr="Standart Aksiyom Denetimi (#print axioms)" data-en="Standard Axiom Audit (#print axioms)">Standart Aksiyom Denetimi (#print axioms)</div>
     </div>
     <div class="kpi teal">
       <div class="val" id="kpiNC">16/16 · 72/72</div>
-      <div class="lbl" id="lblNC">Negatif Kontrol &amp; Altın Vektör</div>
+      <div class="lbl" id="lblNC" data-tr="Negatif Kontrol &amp; Altın Vektör" data-en="Negative Controls &amp; Golden Parity">Negatif Kontrol &amp; Altın Vektör</div>
     </div>
     <div class="kpi">
       <div class="val" id="kpiAnchors">28 / 28</div>
-      <div class="lbl" id="lblAnchors">Resmî Kaynak SHA-256 Çıpası</div>
+      <div class="lbl" id="lblAnchors" data-tr="Resmî Kaynak SHA-256 Çıpası" data-en="Official Source SHA-256 Anchors">Resmî Kaynak SHA-256 Çıpası</div>
     </div>
     <div class="kpi teal">
       <div class="val" id="kpiSha">9dd126f7</div>
-      <div class="lbl" id="lblSha">Külliyat SHA-256 Mührü</div>
+      <div class="lbl" id="lblSha" data-tr="Külliyat SHA-256 Mührü" data-en="Corpus SHA-256 Seal">Külliyat SHA-256 Mührü</div>
     </div>
   </section>
 
   <div class="tab-bar">
-    <button class="tab-btn active" onclick="switchTab('tabSystem2', this)">1. Frontier Sistem-2 Sorgu</button>
-    <button class="tab-btn" onclick="switchTab('tabSims', this)">2. 8 Canlı Kanun Simülatörü</button>
-    <button class="tab-btn" onclick="switchTab('tabCatalog', this)">3. Lean 4 Teorem Gezgini</button>
-    <button class="tab-btn" onclick="switchTab('tabReplay', this)">4. Anayasa Replay (1982-2026)</button>
-    <button class="tab-btn" onclick="switchTab('tabAudit', this)">5. Doğrulama Kanıtları</button>
-    <button class="tab-btn" onclick="switchTab('tabPedigree', this)">6. Lean 4 Pedigrisi &amp; Ekip</button>
+    <button class="tab-btn active" onclick="switchTab('tabSystem2', this)" data-tr="1. Frontier Sistem-2 Sorgu" data-en="1. Frontier System-2 Query">1. Frontier Sistem-2 Sorgu</button>
+    <button class="tab-btn" onclick="switchTab('tabSims', this)" data-tr="2. 8 Canlı Kanun Simülatörü" data-en="2. 8 Statutory Simulators">2. 8 Canlı Kanun Simülatörü</button>
+    <button class="tab-btn" onclick="switchTab('tabCatalog', this)" data-tr="3. Lean 4 Teorem Gezgini" data-en="3. Lean 4 Theorem Explorer">3. Lean 4 Teorem Gezgini</button>
+    <button class="tab-btn" onclick="switchTab('tabReplay', this)" data-tr="4. Anayasa Replay (1982-2026)" data-en="4. Constitution Replay (1982-2026)">4. Anayasa Replay (1982-2026)</button>
+    <button class="tab-btn" onclick="switchTab('tabAudit', this)" data-tr="5. Doğrulama Kanıtları" data-en="5. Verification Evidence">5. Doğrulama Kanıtları</button>
+    <button class="tab-btn" onclick="switchTab('tabPedigree', this)" data-tr="6. Lean 4 Pedigrisi &amp; Ekip" data-en="6. Lean 4 Pedigree &amp; Team">6. Lean 4 Pedigrisi &amp; Ekip</button>
   </div>
 
   <!-- TAB 1: FRONTIER SYSTEM-2 QUERY STUDIO -->
   <section id="tabSystem2" class="tab-panel active">
     <div class="grid-2">
       <div class="card">
-        <h2>Frontier Sistem-2 Otomatik Yedeklemeli Hukuk Sorgusu</h2>
-        <p class="desc">WerrOzan çoklu-model yedekleme zinciri (429/503 otomatik geçiş + 180s bekleme) ve answerr.me ikili biliş mimarisi. Anahtar girilmezse Sistem-1 Lean 4 deterministik özeti cevapsız bırakmaz.</p>
+        <h2 data-tr="Frontier Sistem-2 Otomatik Yedeklemeli Hukuk Sorgusu" data-en="Frontier System-2 Auto-Fallback Legal Query">Frontier Sistem-2 Otomatik Yedeklemeli Hukuk Sorgusu</h2>
+        <p class="desc" data-tr="WerrOzan çoklu-model yedekleme zinciri (429/503 otomatik geçiş + 180s bekleme) ve answerr.me ikili biliş mimarisi. Anahtar girilmezse Sistem-1 Lean 4 deterministik özeti cevapsız bırakmaz." data-en="WerrOzan multi-model fallback cascade (429/503 auto-switch + 180s cooldown) paired with answerr.me dual-cognition grounding. Without keys, System-1 Lean 4 deterministic brief guarantees a verified answer.">WerrOzan çoklu-model yedekleme zinciri (429/503 otomatik geçiş + 180s bekleme) ve answerr.me ikili biliş mimarisi. Anahtar girilmezse Sistem-1 Lean 4 deterministik özeti cevapsız bırakmaz.</p>
         <div class="pill-row">
           <button class="preset-btn" onclick="setPresetQuery('Eş ve altsoy birlikte mirasçıysa saklı pay ve tasarruf nisabı oranı nedir?')">TMK Saklı Pay</button>
           <button class="preset-btn" onclick="setPresetQuery('AY m.90/5 kapsamında AİHS ile iç hukuk kanunu çatışırsa hangisi uygulanır?')">AY m.90/5 × AİHS</button>
@@ -197,33 +81,33 @@
           <button class="preset-btn" onclick="setPresetQuery('TCK m.7/2 uyarınca suç tarihindeki 24 ay ile karar tarihindeki 36 ay cezadan hangisi uygulanır?')">TCK m.7/2 Lehe Kanun</button>
           <button class="preset-btn" onclick="setPresetQuery('HMK m.102 adli tatile denk gelen süre ne zaman sona erer?')">HMK Adli Tatil</button>
         </div>
-        <label for="s2Query">Hukuki Sorgu / Mevzuat Sorusu</label>
+        <label for="s2Query" data-tr="Hukuki Sorgu / Mevzuat Sorusu" data-en="Legal Query / Statutory Question">Hukuki Sorgu / Mevzuat Sorusu</label>
         <textarea id="s2Query">Eş ve altsoy birlikte mirasçıysa TMK m.499 ve m.506 uyarınca yasal miras payı, saklı pay ve tasarruf nisabı oranları nedir?</textarea>
         <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
-          <button class="btn primary" id="s2RunBtn" onclick="runS2Query()">Sistem-1 + Sistem-2 Çalıştır</button>
+          <button class="btn primary" id="s2RunBtn" onclick="runS2Query()" data-tr="Sistem-1 + Sistem-2 Çalıştır" data-en="Run System-1 + System-2">Sistem-1 + Sistem-2 Çalıştır</button>
           <span class="badge teal" id="s2SourcePill" style="align-self:center;">Hazır (Zero-Key + Auto-Fallback)</span>
         </div>
         <div class="out-box" id="s2Output">Sorgu çalıştırıldığında Lean 4 çekirdek dayanakları ve Frontier Sistem-2 yanıtı burada görünür.</div>
-        <label>Model Geçiş İzi (Failover Trace)</label>
+        <label data-tr="Model Geçiş İzi (Failover Trace)" data-en="Model Failover Trace">Model Geçiş İzi (Failover Trace)</label>
         <div class="out-box" id="s2Trace" style="font-size:0.78rem;color:var(--muted);">-</div>
       </div>
 
       <div class="card">
-        <h2>Sistem-1 Lean 4 Dayanakları &amp; İsteğe Bağlı BYOK Ayarları</h2>
-        <p class="desc">API anahtarları yalnızca tarayıcınızın <code>localStorage</code> alanında tutulur; sunucuya veya depoya asla kaydedilmez.</p>
-        <label>Eşleşen Çekirdek Onaylı Teoremler</label>
+        <h2 data-tr="Sistem-1 Lean 4 Dayanakları &amp; İsteğe Bağlı BYOK Ayarları" data-en="System-1 Lean 4 Grounding &amp; Optional BYOK Settings">Sistem-1 Lean 4 Dayanakları &amp; İsteğe Bağlı BYOK Ayarları</h2>
+        <p class="desc" data-tr="API anahtarları yalnızca tarayıcınızın localStorage alanında tutulur; sunucuya veya depoya asla kaydedilmez." data-en="API keys stay strictly in browser localStorage and are never sent to or stored in any repository.">API anahtarları yalnızca tarayıcınızın <code>localStorage</code> alanında tutulur; sunucuya veya depoya asla kaydedilmez.</p>
+        <label data-tr="Eşleşen Çekirdek Onaylı Teoremler" data-en="Matched Kernel-Verified Theorems">Eşleşen Çekirdek Onaylı Teoremler</label>
         <div id="s2Grounding" style="min-height:68px;padding:8px;background:var(--panel-2);border-radius:8px;border:1px solid var(--border);font-size:0.84rem;color:var(--teal);">
           Henüz sorgu çalıştırılmadı.
         </div>
-        <label for="s2GeminiKey">Google Gemini API Anahtarı (8-Modelli Oto-Fallback Zinciri)</label>
-        <input type="password" id="s2GeminiKey" placeholder="İsteğe bağlı (AIza...)">
-        <label for="s2OrKey">OpenRouter API Anahtarı (:free / Frontier Oto-Fallback)</label>
-        <input type="password" id="s2OrKey" placeholder="İsteğe bağlı (sk-or-...)">
-        <label for="s2Endpoint">Özel Yerel Sunucu (tools/system2_router.py --serve)</label>
+        <label for="s2GeminiKey">Google Gemini API Key (8-Model Auto-Fallback)</label>
+        <input type="password" id="s2GeminiKey" placeholder="İsteğe bağlı (AIza...)" data-placeholder-tr="İsteğe bağlı (AIza...)" data-placeholder-en="Optional (AIza...)">
+        <label for="s2OrKey">OpenRouter API Key (:free / Frontier Auto-Fallback)</label>
+        <input type="password" id="s2OrKey" placeholder="İsteğe bağlı (sk-or-...)" data-placeholder-tr="İsteğe bağlı (sk-or-...)" data-placeholder-en="Optional (sk-or-...)">
+        <label for="s2Endpoint" data-tr="Özel Yerel Sunucu (tools/system2_router.py --serve)" data-en="Custom Local Server (tools/system2_router.py --serve)">Özel Yerel Sunucu (tools/system2_router.py --serve)</label>
         <input type="text" id="s2Endpoint" placeholder="Örn: http://127.0.0.1:8590/v1/query">
-        <div style="display:flex;gap:8px;margin-top:10px;">
-          <button class="btn teal" onclick="saveS2Keys()">Tarayıcıda Kaydet</button>
-          <button class="btn" onclick="clearS2Keys()">Temizle</button>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <button class="btn teal" onclick="saveS2Keys()" data-tr="Tarayıcıda Kaydet" data-en="Save in Browser">Tarayıcıda Kaydet</button>
+          <button class="btn" onclick="clearS2Keys()" data-tr="Temizle" data-en="Clear">Temizle</button>
         </div>
         <div id="s2KeyStatus" style="margin-top:8px;font-size:0.8rem;color:var(--muted);"></div>
       </div>
@@ -338,15 +222,15 @@
   <!-- TAB 3: LIVE THEOREM EXPLORER -->
   <section id="tabCatalog" class="tab-panel">
     <div class="card">
-      <h2>Canlı Lean 4 Teorem Gezgini (<span id="thmCountLbl">324</span>)</h2>
-      <p class="desc">Doğrudan <code>docs/theorem_catalog.json</code> üzerinden tüm çekirdek onaylı teoremler içinde arayın ve GitHub satırına gidin.</p>
+      <h2><span data-tr="Canlı Lean 4 Teorem Gezgini" data-en="Live Lean 4 Theorem Explorer">Canlı Lean 4 Teorem Gezgini</span> (<span id="thmCountLbl">324</span>)</h2>
+      <p class="desc" data-tr="Doğrudan docs/theorem_catalog.json üzerinden tüm çekirdek onaylı teoremler içinde arayın ve GitHub satırına gidin." data-en="Search across all kernel-verified theorems from docs/theorem_catalog.json and jump to exact GitHub lines.">Doğrudan <code>docs/theorem_catalog.json</code> üzerinden tüm çekirdek onaylı teoremler içinde arayın ve GitHub satırına gidin.</p>
       <div class="grid-2">
         <div>
-          <label for="thmSearch">Teorem / Modül Ara</label>
+          <label for="thmSearch" data-tr="Teorem / Modül Ara" data-en="Search Theorem / Module">Teorem / Modül Ara</label>
           <input type="text" id="thmSearch" placeholder="Örn: galois, miras, lehe, ay90, zmod9, ilkIsGunu..." oninput="renderCatalog()">
         </div>
         <div>
-          <label for="thmOrigin">Köken Filtresi</label>
+          <label for="thmOrigin" data-tr="Köken Filtresi" data-en="Origin Filter">Köken Filtresi</label>
           <select id="thmOrigin" onchange="renderCatalog()">
             <option value="all">Tümü (Özgün TR + CC0-1.0)</option>
             <option value="original_trlaw">Yalnızca Özgün TR Teoremleri</option>
@@ -354,18 +238,20 @@
           </select>
         </div>
       </div>
-      <table>
-        <thead><tr><th>Teorem</th><th>Modül</th><th>Köken</th><th>Satır</th></tr></thead>
-        <tbody id="thmTableBody"></tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Teorem</th><th>Modül</th><th>Köken</th><th>Satır</th></tr></thead>
+          <tbody id="thmTableBody"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
   <!-- TAB 4: CONSTITUTION REPLAY -->
   <section id="tabReplay" class="tab-panel">
     <div class="card">
-      <h2>1982–2026 Anayasa Replay Zaman Tüneli (AnayasaReplay.lean)</h2>
-      <p class="desc">Seçilen yılda hangi anayasal kurumların yürürlükte olduğunu Lean 4 tarih teoremleriyle canlı inceleyin.</p>
+      <h2 data-tr="1982-2026 Anayasa Replay Zaman Tüneli (AnayasaReplay.lean)" data-en="1982-2026 Constitution Replay Timeline (AnayasaReplay.lean)">1982-2026 Anayasa Replay Zaman Tüneli (AnayasaReplay.lean)</h2>
+      <p class="desc" data-tr="Seçilen yılda hangi anayasal kurumların yürürlükte olduğunu Lean 4 tarih teoremleriyle canlı inceleyin." data-en="Inspect which constitutional institutions were in force in a selected year via Lean 4 replay theorems.">Seçilen yılda hangi anayasal kurumların yürürlükte olduğunu Lean 4 tarih teoremleriyle canlı inceleyin.</p>
       <label for="replayYear">Tarih Yılı: <strong id="replayYearLbl">2026</strong></label>
       <input type="range" id="replayYear" min="1982" max="2026" value="2026" oninput="evalReplay()">
       <div class="team-grid" id="replayGrid"></div>
@@ -375,29 +261,31 @@
   <!-- TAB 5: VERIFICATION EVIDENCE -->
   <section id="tabAudit" class="tab-panel">
     <div class="card">
-      <h2>Çapraz Doğrulama &amp; Negatif Kontroller</h2>
+      <h2 data-tr="Çapraz Doğrulama &amp; Negatif Kontroller" data-en="Differential Parity &amp; Negative Controls">Çapraz Doğrulama &amp; Negatif Kontroller</h2>
       <p class="desc" id="goldenSummaryLbl">72 / 72 Altın Vektör Birebir Eşleşti</p>
-      <p class="desc">16 / 16 kasıtlı yanlış iddia (<code>NegativeControls/NC01..NC16</code>) Lean 4 çekirdeği tarafından reddedilir.</p>
+      <p class="desc" data-tr="16 / 16 kasıtlı yanlış iddia (NegativeControls/NC01..NC16) Lean 4 çekirdeği tarafından reddedilir." data-en="16 / 16 deliberately false legal claims (NegativeControls/NC01..NC16) are rejected by the Lean 4 kernel.">16 / 16 kasıtlı yanlış iddia (<code>NegativeControls/NC01..NC16</code>) Lean 4 çekirdeği tarafından reddedilir.</p>
     </div>
     <div class="card">
-      <h2>Resmî Mevzuat SHA-256 Kaynak Çıpaları (FSEK m.31)</h2>
-      <table>
-        <thead><tr><th>Kanun &amp; Madde</th><th>Lean Modülü</th><th>SHA-256 Özeti</th></tr></thead>
-        <tbody id="anchorsTableBody"></tbody>
-      </table>
+      <h2 data-tr="Resmî Mevzuat SHA-256 Kaynak Çıpaları (FSEK m.31)" data-en="Official Legislative SHA-256 Source Anchors (FSEK Art. 31)">Resmî Mevzuat SHA-256 Kaynak Çıpaları (FSEK m.31)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kanun &amp; Madde</th><th>Lean Modülü</th><th>SHA-256 Özeti</th></tr></thead>
+          <tbody id="anchorsTableBody"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
   <!-- TAB 6: PEDIGREE, TEAM & LICENSE -->
   <section id="tabPedigree" class="tab-panel">
     <div class="card">
-      <h2>WERR / Dagli Lab Lean 4 Bilim ve Hukuk Pedigrisi</h2>
-      <p class="desc">
-        <code>lean-tr-law</code>, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A₈³, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde <strong>2.950+ aranabilir 0-sorry teorem</strong> barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır.
+      <h2 data-tr="WERR / Dagli Lab Lean 4 Bilim ve Hukuk Pedigrisi" data-en="WERR / Dagli Lab Lean 4 Science &amp; Law Pedigree">WERR / Dagli Lab Lean 4 Bilim ve Hukuk Pedigrisi</h2>
+      <p class="desc" data-tr="lean-tr-law, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A8^3, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde 2.922 aranabilir 0-sorry teorem barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır." data-en="lean-tr-law is the legal verification pillar of the WERR Lean 4 ecosystem spanning 15 original packages and 4 external axiom-free libraries totaling 2,922 searchable 0-sorry theorems.">
+        <code>lean-tr-law</code>, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A₈³, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde <strong>2.922 aranabilir 0-sorry teorem</strong> barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır.
       </p>
     </div>
     <div class="card">
-      <h2>Proje Ekibi, Hak Sahibi ve 3-Katmanlı Open-Core Lisans</h2>
+      <h2 data-tr="Proje Ekibi, Hak Sahibi ve 3-Katmanlı Open-Core Lisans" data-en="Project Team, Rights Holder &amp; 3-Layer Open-Core License">Proje Ekibi, Hak Sahibi ve 3-Katmanlı Open-Core Lisans</h2>
       <p class="desc">
         Açık Çekirdek: <strong>Apache-2.0</strong> · Kurumsal Katman: <strong>ITouch Systems (BSL 1.1)</strong> · Hak Sahibi: <strong>ITouch Systems (Cukurova University Technopark)</strong> · İletişim: <code>ask@answerr.me</code>
       </p>
@@ -414,11 +302,12 @@
   </section>
 
   <footer>
-    <span id="footerSlogan">ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır.</span>
-    <span><a href="ecosystem.html" style="color:var(--teal);margin-right:14px;">Teknoloji Külliyatı &amp; Yayınlar</a><a href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" style="color:var(--gold);">NOTICE</a></span>
+    <span id="footerSlogan" data-tr="ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır." data-en="ITouch Systems (Cukurova University Technopark) · Law is not guessed; it is proved.">ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır.</span>
+    <span><a href="kilavuz.html" style="color:var(--teal);margin-right:12px;">Kılavuz</a><a href="teknoloji.html" style="color:var(--teal);margin-right:12px;">Teknoloji</a><a href="halk-dili.html" style="color:var(--teal);margin-right:12px;">Halk Diliyle</a><a href="ecosystem.html" style="color:var(--teal);margin-right:12px;">Külliyat</a><a href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" style="color:var(--gold);">NOTICE</a></span>
   </footer>
 </div>
 
+<script src="js/nav.js"></script>
 <script src="js/system2_router.js"></script>
 <script src="js/studio.js"></script>
 </body>

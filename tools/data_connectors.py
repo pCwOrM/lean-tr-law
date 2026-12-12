@@ -102,7 +102,7 @@ class MorfagenConnector:
     @classmethod
     def stream_year(cls, year: int, limit: Optional[int] = None, timeout: int = 30) -> Iterator[GazetteRecord]:
         url = cls.RG_JSONL_TEMPLATE.format(year=year)
-        req = urllib.request.Request(url, headers={"User-Agent": "lean-tr-law/0.1.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "lean-tr-law/0.3.0"})
         count = 0
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             for raw_line in resp:
@@ -136,7 +136,7 @@ class BounTabilabConnector:
             "hf_id": "boun-tabilab/TabiBERT",
             "kind": "model",
             "license": "apache-2.0",
-            "role": "Long-context Turkish ModernBERT encoder (commercial-safe optional semantic pre-filter)",
+            "role": "Long-context Turkish ModernBERT encoder (Apache-2.0 licensed optional semantic pre-filter)",
         },
         "GNACT": {
             "hf_id": "boun-tabilab/turkish_parliamentary_data",

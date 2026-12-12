@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lean-tr-law | Teknoloji ve Mimari</title>
+<link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.3.0</span></a>
+      <button class="menu-toggle" id="menuToggleBtn" aria-expanded="false" onclick="toggleMobileMenu()">Menü</button>
+      <nav class="nav-links" id="portalNavLinks">
+        <a class="btn" href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a>
+        <a class="btn" href="kilavuz.html" data-tr="Kullanım Kılavuzu" data-en="User Guide">Kullanım Kılavuzu</a>
+        <a class="btn primary active-page" href="teknoloji.html" data-tr="Teknoloji" data-en="Technology">Teknoloji</a>
+        <a class="btn" href="halk-dili.html" data-tr="Halk Diliyle" data-en="Plain Language">Halk Diliyle</a>
+        <a class="btn" href="ecosystem.html" data-tr="Külliyat" data-en="Corpus">Külliyat</a>
+        <button class="btn" id="langBtn" onclick="toggleLang()">EN</button>
+        <a class="btn" href="https://github.com/pCwOrM/lean-tr-law" target="_blank">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 data-html="1" data-tr="<em>Teknoloji</em> ve İkili Biliş Mimarisi" data-en="<em>Technology</em> &amp; Dual-Cognition Architecture"><em>Teknoloji</em> ve İkili Biliş Mimarisi</h1>
+    <p data-tr="Saf Core Lean 4 tip kuramı, Güneş Dili deterministik morfolojisi, WERR Sabit-Depolamalı (O(1) / 24-Bayt) yönlendirme ve Frontier Sistem-2 otomatik yedekleme hattı." data-en="Pure Core Lean 4 type theory, Gunes Dili deterministic morphology, WERR Constant-Storage (O(1) / 24-Byte) routing, and Frontier System-2 auto-fallback.">
+      Saf Core Lean 4 tip kuramı, Güneş Dili deterministik morfolojisi, WERR Sabit-Depolamalı (O(1) / 24-Bayt) yönlendirme ve Frontier Sistem-2 otomatik yedekleme hattı.
+    </p>
+    <div class="slogan-pill" data-tr="Hukuk tahmin edilmez, kanıtlanır." data-en="Law is not guessed; it is proved.">Hukuk tahmin edilmez, kanıtlanır.</div>
+  </section>
+
+  <div class="card">
+    <h2 data-tr="Uçtan Uca Doğrulama Boru Hattı" data-en="End-to-End Verification Pipeline">Uçtan Uca Doğrulama Boru Hattı</h2>
+    <div class="flow-row">
+      <div class="flow-step">
+        <div class="step-num">Katman 1 · Kaynak</div>
+        <h4>FSEK m.31 &amp; HF</h4>
+        <p>mevzuat.gov.tr SHA-256 çıpaları + morfagen &amp; boun-tabilab kanalları</p>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">Katman 2 · Ayrıştırma</div>
+        <h4>Güneş Dili O(L)</h4>
+        <p>LLM gerektirmeyen deterministik Madde/Fıkra/Deontik kip çıkarımı</p>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">Katman 3 · Çekirdek</div>
+        <h4>Core Lean 4 (0 sorry)</h4>
+        <p>Sıfır Mathlib, 324 teorem, 68 aksiyom denetimi, 16 negatif kontrol</p>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">Katman 4 · Sınır</div>
+        <h4>OpenTexture (L4)</h4>
+        <p>Açık doku ve eksik olguları ihlale çökertmeyen 4-değerli mantık</p>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">Katman 5 · Müzakere</div>
+        <h4>Frontier Sistem-2</h4>
+        <p>8-modelli Gemini/OpenRouter oto-yedekleme + Zero-Key Lean 4 özeti</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card gold-top">
+      <h2>1. Core Lean 4 &amp; Sıfır Mathlib Felsefesi</h2>
+      <p>Proje <code>leanprover/lean4:v4.21.0</code> üzerinde sıfır harici kütüphane bağımlılığı ile çalışır. Tüm 34 modül saniyeler içinde derlenir; <code>sorry</code>, <code>admit</code>, özel <code>axiom</code> ve <code>native_decide</code> kesinlikle yasaktır.</p>
+      <p><code>TrLaw/Logic/AlgebraicLaw.lean</code> içinde Kelsen hiyerarşisinin katı kısmi sıralaması, <code>RatTR</code> kesir cebiri, formal Galois bağlantısı ve WERR <code>Z/9Z</code> asal ideal kapalılığı makinece kanıtlanmıştır.</p>
+    </div>
+
+    <div class="card teal-top">
+      <h2>2. Kelsen + AYM m.153/3 + Anayasa Replay</h2>
+      <p>6 kademeli Kelsen normlar hiyerarşisi (<code>Anayasa > AY m.90/5 > Kanun/OHAL CBK > Olağan CBK > Yönetmelik > Tebliğ</code>) çatışan kuralları deterministik çözer. <code>AYM.lean</code> ise 1 yıllık ertelemeli iptal süresinin dolduğu gün doğan kanun boşluğunu (<code>Gap</code>) otomatik tanıklar.</p>
+      <p><code>AnayasaReplay.lean</code>, 1982'den 2026'ya tüm anayasal kurumların yürürlük tarihini noktasal olarak doğrular.</p>
+    </div>
+
+    <div class="card teal-top">
+      <h2>3. Güneş Dili + Sabit-Depolamalı (O(1) / 24-Bayt) WERR</h2>
+      <p><code>gunes_tr_law_parser.py</code>, Türkçenin eklemeli yapısını <code>1 Ek = 1 İşlev</code> ilkesiyle deterministik biçimde Madde/Fıkra/Bent grafına dönüştürür; istisna ve karine kiplerini (<code>saklı kalmak kaydıyla</code>, <code>bakılmaksızın</code>) yakalar.</p>
+      <p>WERR mimarisi ise Sabit-Depolamalı (O(1) / 24-Bayt) Prosedürel Sentez ile Karmaşık Kuadratik Sınır Dinamikleri ve <code>Z/9Z</code> Modüler Kalan Halkası üzerinden sabit-depolamalı karar yönlendirmesi sağlar.</p>
+    </div>
+
+    <div class="card gold-top">
+      <h2>4. 3-Katmanlı Open-Core &amp; Çift Veri Kanalı</h2>
+      <p><strong>Açık Çekirdek (Apache-2.0):</strong> Tüm Lean 4 modülleri, 13 kanun paketi, negatif kontroller ve doğrulama araçları herkese açıktır.</p>
+      <p><strong>Kurumsal Katman:</strong> <code>ITouch Systems (BSL 1.1)</code> altında canlı Resmî Gazete/AYM API, tam Güneş Dili motoru ve Werracle uyum katmanı yer alır.</p>
+      <p><strong>Çift Veri Kanalı:</strong> Kanal A (<code>mevzuat.gov.tr</code> / <code>resmigazete.gov.tr</code> FSEK m.31 + <code>TabiBERT</code>) ve Kanal B (<code>morfagen</code> + <code>boun-tabilab</code>).</p>
+    </div>
+  </div>
+
+  <footer>
+    <span data-tr="ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır." data-en="ITouch Systems (Cukurova University Technopark) · Law is not guessed; it is proved.">ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır.</span>
+    <span><a href="index.html" style="color:var(--teal);margin-right:12px;">Stüdyo</a><a href="kilavuz.html" style="color:var(--teal);margin-right:12px;">Kılavuz</a><a href="halk-dili.html" style="color:var(--teal);">Halk Diliyle</a></span>
+  </footer>
+</div>
+<script src="js/nav.js"></script>
+</body>
+</html>

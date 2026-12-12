@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lean-tr-law | Kullanım Kılavuzu</title>
+<link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.3.0</span></a>
+      <button class="menu-toggle" id="menuToggleBtn" aria-expanded="false" onclick="toggleMobileMenu()">Menü</button>
+      <nav class="nav-links" id="portalNavLinks">
+        <a class="btn" href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a>
+        <a class="btn primary active-page" href="kilavuz.html" data-tr="Kullanım Kılavuzu" data-en="User Guide">Kullanım Kılavuzu</a>
+        <a class="btn" href="teknoloji.html" data-tr="Teknoloji" data-en="Technology">Teknoloji</a>
+        <a class="btn" href="halk-dili.html" data-tr="Halk Diliyle" data-en="Plain Language">Halk Diliyle</a>
+        <a class="btn" href="ecosystem.html" data-tr="Külliyat" data-en="Corpus">Külliyat</a>
+        <button class="btn" id="langBtn" onclick="toggleLang()">EN</button>
+        <a class="btn" href="https://github.com/pCwOrM/lean-tr-law" target="_blank">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 data-html="1" data-tr="<em>Kullanım Kılavuzu</em> ve Hızlı Başlangıç" data-en="<em>User Guide</em> &amp; Quick Start"><em>Kullanım Kılavuzu</em> ve Hızlı Başlangıç</h1>
+    <p data-tr="Hukukçular, araştırmacılar ve yazılım geliştiriciler için Stüdyo kullanımı, Frontier Sistem-2 sorguları ve Lean 4 yerel doğrulama adımları." data-en="Step-by-step instructions for lawyers, researchers, and developers covering the Studio, Frontier System-2 queries, and local Lean 4 verification.">
+      Hukukçular, araştırmacılar ve yazılım geliştiriciler için Stüdyo kullanımı, Frontier Sistem-2 sorguları ve Lean 4 yerel doğrulama adımları.
+    </p>
+    <div class="slogan-pill" data-tr="Hukuk tahmin edilmez, kanıtlanır." data-en="Law is not guessed; it is proved.">Hukuk tahmin edilmez, kanıtlanır.</div>
+  </section>
+
+  <div class="grid-2">
+    <div class="card gold-top">
+      <h2 data-tr="1. Hukukçular İçin 4 Adımda Stüdyo" data-en="1. Four-Step Studio Guide for Lawyers">1. Hukukçular İçin 4 Adımda Stüdyo</h2>
+      <p data-tr="Adım 1 (Frontier Sorgu): Sorunuzu yazın veya hazır senaryolardan birini seçip Sistem-1 + Sistem-2 Çalıştır butonuna basın." data-en="Step 1 (Frontier Query): Type your question or pick a preset and click Run System-1 + System-2."><strong>Adım 1 (Frontier Sorgu):</strong> Sorunuzu yazın veya hazır senaryolardan birini seçip <code>Sistem-1 + Sistem-2 Çalıştır</code> butonuna basın.</p>
+      <p data-tr="Adım 2 (8 Canlı Simülatör): Kelsen hiyerarşisi, AYM m.153/3 ertelemeli iptal, TCK yaş/lehe kanun, 4857 İş Kanunu, TMK miras/saklı pay ve HMK süre hesabını anında test edin." data-en="Step 2 (8 Simulators): Test Kelsen hierarchy, AYM Art. 153/3 deferral, TCK age/lex mitior, Labor Law 4857, TMK inheritance, and HMK deadlines."><strong>Adım 2 (8 Canlı Simülatör):</strong> Kelsen hiyerarşisi, AYM m.153/3, TCK yaş/lehe kanun, 4857 İş Kanunu, TMK miras/saklı pay ve HMK süre hesabını anında test edin.</p>
+      <p data-tr="Adım 3 (Teorem Gezgini): 324 doğrulanmış teoremde arama yapıp GitHub üzerindeki gerçek Lean 4 ispat satırına tek tıkla gidin." data-en="Step 3 (Theorem Explorer): Search across 324 verified theorems and jump to exact Lean 4 proof lines on GitHub."><strong>Adım 3 (Teorem Gezgini):</strong> 324 doğrulanmış teoremde arama yapıp GitHub üzerindeki gerçek Lean 4 ispat satırına tek tıkla gidin.</p>
+      <p data-tr="Adım 4 (Açık Doku Sınırı): Çıktıda belirsiz (.acikDoku) görürseniz konu yargısal takdir alanındadır; sistem tahmin yürütmez." data-en="Step 4 (Open Texture): Whenever you see belirsiz (.acikDoku), the matter lies in judicial discretion rather than fixed arithmetic."><strong>Adım 4 (Açık Doku Sınırı):</strong> Çıktıda <code>belirsiz (.acikDoku)</code> görürseniz konu yargısal takdir alanındadır; sistem tahmin yürütmez.</p>
+    </div>
+
+    <div class="card teal-top">
+      <h2 data-tr="2. Geliştiriciler İçin Yerel Doğrulama" data-en="2. Local Verification for Developers">2. Geliştiriciler İçin Yerel Doğrulama</h2>
+      <p data-tr="Saf Core Lean 4 (v4.21.0) ve sıfır Mathlib sayesinde tüm külliyat saniyeler içinde derlenir:" data-en="Thanks to pure Core Lean 4 (v4.21.0) with zero Mathlib, the entire suite builds in seconds:">Saf Core Lean 4 (v4.21.0) ve sıfır Mathlib sayesinde tüm külliyat saniyeler içinde derlenir:</p>
+      <pre class="code-block">git clone https://github.com/pCwOrM/lean-tr-law.git
+cd lean-tr-law
+lake build
+lake build trlaw_eval
+lake env lean TrLaw/Verify.lean
+python tools/lean_audit.py
+python -m pytest tests -v</pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 data-tr="3. Frontier Sistem-2 Otomatik Yedekleme Ayarları" data-en="3. Frontier System-2 Auto-Fallback Configuration">3. Frontier Sistem-2 Otomatik Yedekleme Ayarları</h2>
+    <p data-tr="Sistem üç katmanda çalışır: (1) İsteğe bağlı yerel sunucu (tools/system2_router.py --serve), (2) Tarayıcı içi BYOK Gemini 8-model ve OpenRouter zinciri (429/503 hatalarında 180s bekleme ile sonraki modele geçer), (3) Sıfır-anahtar deterministik Lean 4 özeti." data-en="The router runs in three layers: (1) Optional local server (tools/system2_router.py --serve), (2) In-browser BYOK Gemini 8-model and OpenRouter cascade (180s cooldown on 429), (3) Guaranteed zero-key deterministic Lean 4 brief.">
+      Sistem üç katmanda çalışır: (1) İsteğe bağlı yerel sunucu, (2) Tarayıcı içi BYOK Gemini 8-model ve OpenRouter zinciri (429/503 hatalarında otomatik geçiş + 180 saniye bekleme), (3) Sıfır-anahtar deterministik Lean 4 özeti.
+    </p>
+    <pre class="code-block"># Yerel Sistem-2 API Sunucusunu Başlatma (İsteğe Bağlı)
+python tools/system2_router.py --serve --host 127.0.0.1 --port 8590
+
+# Tek Komutla Terminal Sorgusu
+python tools/system2_router.py --query "TMK saklı pay oranı nedir?"</pre>
+  </div>
+
+  <section>
+    <h2 style="color:var(--gold);margin-bottom:12px;" data-tr="4. Sıkça Sorulan Sorular" data-en="4. Frequently Asked Questions">4. Sıkça Sorulan Sorular</h2>
+    <details class="acc" open>
+      <summary data-tr="API anahtarı girmezsem Sistem-2 sorgu sekmesi çalışır mı?" data-en="Does the System-2 query tab work without an API key?">API anahtarı girmezsem Sistem-2 sorgu sekmesi çalışır mı? <span>+</span></summary>
+      <p data-tr="Evet. Hiçbir anahtar girilmediğinde veya tüm bulut kotaları dolduğunda sistem otomatik olarak deterministik Sistem-1 Lean 4 dayanak özetine düşer ve eşleşen teoremleri sunar." data-en="Yes. Without keys or when cloud quotas are exhausted, it automatically falls back to the deterministic System-1 Lean 4 grounding brief.">Evet. Hiçbir anahtar girilmediğinde veya tüm bulut kotaları dolduğunda sistem otomatik olarak deterministik Sistem-1 Lean 4 dayanak özetine düşer ve eşleşen teoremleri sunar.</p>
+    </details>
+    <details class="acc">
+      <summary data-tr="Girdiğim Gemini veya OpenRouter anahtarı nereye kaydedilir?" data-en="Where are my Gemini or OpenRouter API keys stored?">Girdiğim Gemini veya OpenRouter anahtarı nereye kaydedilir? <span>+</span></summary>
+      <p data-tr="Yalnızca kendi tarayıcınızın localStorage alanına kaydedilir. Hiçbir sunucuya veya GitHub deposuna gönderilmez; Temizle düğmesiyle anında silinir." data-en="Strictly in your own browser localStorage. Never sent to any third-party backend or repository; click Clear anytime to remove.">Yalnızca kendi tarayıcınızın <code>localStorage</code> alanına kaydedilir. Hiçbir sunucuya veya GitHub deposuna gönderilmez; Temizle düğmesiyle anında silinir.</p>
+    </details>
+    <details class="acc">
+      <summary data-tr="249 Özgün TR ve 75 CC0-1.0 ayrımı ne anlama gelir?" data-en="What does the 249 Original TR + 75 CC0-1.0 split mean?">249 Özgün TR ve 75 CC0-1.0 ayrımı ne anlama gelir? <span>+</span></summary>
+      <p data-tr="75 teorem lexifina/lean-us-law (CC0-1.0) evrensel hukuk mantığı çekirdeğinden uyarlanmıştır. 249 teorem ise ITouch Systems tarafından Türk Kıta Avrupası hukuku için özgün olarak yazılmıştır. Toplam 324 teorem her zaman ayrı raporlanır." data-en="75 theorems are adapted from the CC0-1.0 lexifina/lean-us-law kernel, while 249 theorems are original Turkish Civil-Law formalizations by ITouch Systems. Both counts are always reported transparently.">75 teorem <code>lexifina/lean-us-law</code> (CC0-1.0) evrensel hukuk mantığı çekirdeğinden uyarlanmıştır. 249 teorem ise ITouch Systems tarafından Türk Kıta Avrupası hukuku için özgün olarak yazılmıştır.</p>
+    </details>
+    <details class="acc">
+      <summary data-tr="Negatif Kontrol (16/16) neyi kanıtlar?" data-en="What do the 16/16 Negative Controls prove?">Negatif Kontrol (16/16) neyi kanıtlar? <span>+</span></summary>
+      <p data-tr="Modelimizin her şeyi doğru kabul etmediğini gösterir. Örneğin 10 yaşındaki çocuğa ceza ehliyeti verilmesi veya kira artışının TÜFE tavanını aşması gibi 16 kasıtlı yanlış iddia Lean 4 çekirdeği tarafından derlenmez ve reddedilir." data-en="They prove the model does not rubber-stamp invalid claims: 16 deliberately false statements (e.g. under-12 criminal liability or rent exceeding CPI cap) are rejected by the Lean 4 compiler.">Modelimizin her şeyi doğru kabul etmediğini gösterir. 16 kasıtlı yanlış iddia Lean 4 çekirdeği tarafından derlenmez ve reddedilir.</p>
+    </details>
+  </section>
+
+  <footer>
+    <span data-tr="ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır." data-en="ITouch Systems (Cukurova University Technopark) · Law is not guessed; it is proved.">ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır.</span>
+    <span><a href="index.html" style="color:var(--teal);margin-right:12px;">Stüdyo</a><a href="teknoloji.html" style="color:var(--teal);margin-right:12px;">Teknoloji</a><a href="halk-dili.html" style="color:var(--teal);">Halk Diliyle</a></span>
+  </footer>
+</div>
+<script src="js/nav.js"></script>
+</body>
+</html>
