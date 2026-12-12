@@ -478,3 +478,52 @@ details.acc summary {
   .table-wrap th, .table-wrap td { padding: 8px 8px; vertical-align: top; }
   .table-wrap td code { white-space: nowrap; overflow-wrap: normal; font-size: 0.78rem; }
 }
+
+/* Showcase Video & Chapter Bar (vitrin.html) */
+.video-shell {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(229,183,99,0.35);
+  background: #040811;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+}
+.video-shell video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #040811;
+}
+.chapter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.chapter-btn {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex: 1 1 175px;
+  text-align: left;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.chapter-btn:hover, .chapter-btn.active {
+  border-color: var(--gold);
+  background: rgba(229,183,99,0.14);
+  color: var(--gold);
+}
+.chapter-btn small {
+  display: block;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-top: 2px;
+}

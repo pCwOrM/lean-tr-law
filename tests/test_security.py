@@ -25,7 +25,7 @@ from playwright.sync_api import sync_playwright
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = REPO_ROOT / "docs"
-PAGES = ["index.html", "kilavuz.html", "teknoloji.html", "halk-dili.html", "ecosystem.html"]
+PAGES = ["index.html", "kilavuz.html", "teknoloji.html", "halk-dili.html", "vitrin.html", "ecosystem.html"]
 
 sys.path.insert(0, str(REPO_ROOT))
 from tools import system2_router as s2  # noqa: E402

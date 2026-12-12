@@ -379,6 +379,83 @@
         `Bağlayıcılık: ${scope} | Teorem: ${tur}_kanun_boslugunu_doldurur`;
   };
 
+  window.evalDeniz = function () {
+    const gtEl = $("denizGt");
+    if (!gtEl) return;
+    const gt = Math.max(0, parseInt(gtEl.value, 10) || 0);
+    const flag = $("denizFlag").value;
+    const rip = $("denizRiparian").value;
+    const isEn = curLang === "en";
+    let prop = 1000000;
+    if (gt <= 2000) prop = 1000000;
+    else if (gt <= 30000) prop = 1000000 + (gt - 2000) * 400;
+    else if (gt <= 70000) prop = 1000000 + 28000 * 400 + (gt - 30000) * 300;
+    else prop = 1000000 + 28000 * 400 + 40000 * 300 + (gt - 70000) * 200;
+    const life = 2 * prop;
+    const cab = flag === "foreign_domestic"
+      ? (isEn ? ".ihlal (Law 815 Art. 1 foreign-flag cabotage barred · NC28)" : ".ihlal (815 s.K. m.1 yabancı bayraklı kabotaj yasak · NC28)")
+      : (isEn ? ".saglandi (Permitted under Law 815)" : ".saglandi (815 s.K. uyarınca izinli)");
+    const montreux = rip === "riparian"
+      ? (isEn ? "Montreux Art. 13: 8-day diplomatic notice" : "Montrö m.13: En az 8 gün diplomatik bildirim")
+      : (isEn ? "Montreux Art. 13/18: 15-day notice · 21d stay / 30,000t Black Sea cap" : "Montrö m.13/18: 15 gün bildirim · 21 gün / 30.000 ton Karadeniz tavanı");
+    const box = $("outDeniz");
+    box.className = flag === "foreign_domestic" ? "out-box warn" : "out-box";
+    box.textContent = isEn
+      ? `LLMC 1996 (TTK Art. 1328 · ${gt.toLocaleString("en-US")} GT):\n` +
+        `Property Cap: ${prop.toLocaleString("en-US")} SDR | Injury/Life Cap: ${life.toLocaleString("en-US")} SDR (exact 2x)\n` +
+        `Cabotage: ${cab} | ${montreux}`
+      : `LLMC 1996 (TTK m.1328 · ${gt.toLocaleString("tr-TR")} GT):\n` +
+        `Malvarlığı Tavanı: ${prop.toLocaleString("tr-TR")} SDR | Can/Yaralanma Tavanı: ${life.toLocaleString("tr-TR")} SDR (tam 2x)\n` +
+        `Kabotaj: ${cab} | ${montreux}`;
+  };
+
+  window.evalOpenTextureBits = function () {
+    const aEl = $("otBatchA");
+    if (!aEl) return;
+    const bitsOf = (v) => {
+      if (v === "saglandi") return 0b10000;
+      if (v === "ihlal") return 0b01000;
+      if (v === "acikDoku") return 0b00100;
+      if (v === "eksikOlgu") return 0b00010;
+      if (v === "normBoslugu") return 0b00001;
+      return 0b11000;
+    };
+    const mA = bitsOf(aEl.value);
+    const mB = bitsOf($("otBatchB").value);
+    const merged = mA | mB;
+    const s = (merged & 0b10000) !== 0;
+    const i = (merged & 0b01000) !== 0;
+    const a = (merged & 0b00100) !== 0;
+    const e = (merged & 0b00010) !== 0;
+    const n = (merged & 0b00001) !== 0;
+    let verdict = ".belirsiz .normBoslugu";
+    let minState = "m_yok_normBoslugu";
+    if (s && i) {
+      verdict = ".catisma";
+      minState = "MinimalOzet.catisma (state 1/13 · absorbing)";
+    } else {
+      const pol = i ? "ihlal" : (s ? "saglandi" : "yok");
+      const unc = a ? "acikDoku" : (e ? "eksikOlgu" : (n ? "normBoslugu" : "yok"));
+      minState = `MinimalOzet.durum .${pol} .${unc} (13-state 4-bit quotient)`;
+      if (a) verdict = ".belirsiz .acikDoku";
+      else if (e) verdict = ".belirsiz .eksikOlgu";
+      else if (n) verdict = ".belirsiz .normBoslugu";
+      else if (i) verdict = ".ihlal";
+      else if (s) verdict = ".saglandi";
+    }
+    const bin5 = "0b" + merged.toString(2).padStart(5, "0");
+    const isEn = curLang === "en";
+    const box = $("outOpenTextureBits");
+    box.className = verdict === ".catisma" || verdict === ".ihlal" ? "out-box warn" : "out-box";
+    box.textContent = isEn
+      ? `YorumOzeti5 (BitVec 5 OR): 0b${mA.toString(2).padStart(5, "0")} | 0b${mB.toString(2).padStart(5, "0")} = ${bin5}\n` +
+        `Verdict: ${verdict} | ${minState}\n` +
+        `Tight Lower Bounds: n < 13 impossible (4-bit) & w < 5 impossible (5-bit OR)`
+      : `YorumOzeti5 (BitVec 5 OR): 0b${mA.toString(2).padStart(5, "0")} | 0b${mB.toString(2).padStart(5, "0")} = ${bin5}\n` +
+        `Hüküm: ${verdict} | ${minState}\n` +
+        `Sıkı Alt Sınırlar: n < 13 imkânsız (4-bit) ve w < 5 imkânsız (5-bit OR)`;
+  };
+
   // --- Theorem Explorer ---
   window.renderCatalog = function () {
     if (!catalogData || !catalogData.theorems) return;
@@ -601,7 +678,7 @@
   window.onPortalLangChange = function (lang) {
     curLang = lang;
     renderDynamicLabels();
-    evalHierarchy(); evalAYM(); evalTCK(); evalLabor(); evalMiras(); evalM90(); evalHMK(); evalParser(); evalTreatyBridge(); evalYargitayGap(); evalReplay();
+    evalHierarchy(); evalAYM(); evalTCK(); evalLabor(); evalMiras(); evalM90(); evalHMK(); evalParser(); evalTreatyBridge(); evalYargitayGap(); evalDeniz(); evalOpenTextureBits(); evalReplay();
     renderCatalog();
     renderCorpusAudits();
   };
@@ -667,7 +744,7 @@
 
     renderDynamicLabels();
     renderCorpusAudits();
-    evalHierarchy(); evalAYM(); evalTCK(); evalLabor(); evalMiras(); evalM90(); evalHMK(); evalParser(); evalTreatyBridge(); evalYargitayGap(); evalReplay();
+    evalHierarchy(); evalAYM(); evalTCK(); evalLabor(); evalMiras(); evalM90(); evalHMK(); evalParser(); evalTreatyBridge(); evalYargitayGap(); evalDeniz(); evalOpenTextureBits(); evalReplay();
 
     const hashTab = (window.location.hash || "").replace("#", "");
     if (["tabSystem2", "tabSims", "tabCatalog", "tabReplay", "tabAudit", "tabPedigree"].includes(hashTab)) {

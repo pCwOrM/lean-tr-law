@@ -207,7 +207,7 @@ def test_regression_mevzuat_atif_100pct_integrity():
 def test_regression_no_stale_versions_or_forbidden_phrasing():
     """Guard against stale version tags, forbidden 'Ticari'/'Commercial' BSL labels, and private vault leaks."""
     html_files = sorted(DOCS_DIR.glob("*.html"))
-    assert len(html_files) == 5
+    assert len(html_files) == 6
     priv_vault = "private_" + "vault"
     priv_repo = "erdos30-" + "sidon-publications"
     for hf in html_files:

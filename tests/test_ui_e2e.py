@@ -14,7 +14,7 @@ import pytest
 from playwright.sync_api import sync_playwright
 
 DOCS_DIR = Path(__file__).resolve().parent.parent / "docs"
-PAGES = ["index.html", "kilavuz.html", "teknoloji.html", "halk-dili.html", "ecosystem.html"]
+PAGES = ["index.html", "kilavuz.html", "teknoloji.html", "halk-dili.html", "vitrin.html", "ecosystem.html"]
 VIEWPORTS = [
     ("xs-mobile", {"width": 320, "height": 568}),
     ("mobile", {"width": 375, "height": 812}),
@@ -333,8 +333,8 @@ def test_all_subpages_interactive_links_copy_and_i18n(portal_url: str) -> None:
             "() => ['Kopyalandı','Hazır','Copied','Ready'].includes(document.querySelector('button.copy-btn')?.textContent?.trim())"
         )
 
-        # 3) TR/EN toggle on all 4 subpages + restore to TR
-        for sub in ["kilavuz.html", "teknoloji.html", "halk-dili.html", "ecosystem.html"]:
+        # 3) TR/EN toggle on all 5 subpages + restore to TR
+        for sub in ["kilavuz.html", "teknoloji.html", "halk-dili.html", "vitrin.html", "ecosystem.html"]:
             page.goto(f"{portal_url}/{sub}", wait_until="networkidle")
             h1_tr = page.locator("h1").inner_text()
             if not page.locator("#langBtn").is_visible():
@@ -537,15 +537,32 @@ def test_ux_cross_page_audit_guide_and_all_10_simulators(portal_url: str) -> Non
         glossary.locator("summary").click()
         assert "ref_to_repealed" in glossary.inner_text()
 
-        # Verify all 10 live simulators render non-empty deterministic outputs on index.html#tabSims
+        # Verify all 12 live simulators render non-empty deterministic outputs on index.html#tabSims
         page.goto(f"{portal_url}/index.html#tabSims", wait_until="networkidle")
         sim_outputs = [
             "#outHierarchy", "#outAYM", "#outTCK", "#outLabor", "#outMiras",
             "#outM90", "#outHMK", "#outParser", "#outTreatyBridge", "#outYargitayGap",
+            "#outDeniz", "#outOpenTextureBits",
         ]
         for sel in sim_outputs:
             txt = page.locator(sel).inner_text().strip()
             assert len(txt) >= 12, f"Simulator output {sel} was unexpectedly empty: {txt!r}"
+
+        # Verify Simulator 11 (TTK Maritime) & Simulator 12 (OpenTexture 5-bit OR) live interactions
+        page.locator("#denizFlag").select_option("foreign_domestic")
+        assert "nc28" in page.locator("#outDeniz").inner_text().lower()
+        page.locator("#otBatchA").select_option("saglandi")
+        page.locator("#otBatchB").select_option("ihlal")
+        assert ".catisma" in page.locator("#outOpenTextureBits").inner_text()
+        assert "0b11000" in page.locator("#outOpenTextureBits").inner_text()
+
+        # Verify vitrin.html 1080p 53-TET video player & interactive chapter seek buttons
+        page.goto(f"{portal_url}/vitrin.html", wait_until="networkidle")
+        assert page.locator("#v050Player source[src='assets/lean_tr_law_v050_showcase.mp4']").count() == 1
+        chap_btns = page.locator(".chapter-btn")
+        assert chap_btns.count() == 5
+        chap_btns.nth(2).click()
+        assert "active" in (chap_btns.nth(2).get_attribute("class") or "")
 
         ctx.close()
         browser.close()

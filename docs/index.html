@@ -37,6 +37,7 @@
         <a class="btn" href="kilavuz.html" data-tr="Kullanım Kılavuzu" data-en="User Guide">Kullanım Kılavuzu</a>
         <a class="btn" href="teknoloji.html" data-tr="Teknoloji" data-en="Technology">Teknoloji</a>
         <a class="btn" href="halk-dili.html" data-tr="Halk Diliyle" data-en="Plain Language">Halk Diliyle</a>
+        <a class="btn" href="vitrin.html" data-tr="Vitrin" data-en="Showcase">Vitrin</a>
         <a class="btn" href="ecosystem.html" data-tr="Külliyat" data-en="Corpus">Külliyat</a>
         <button class="btn" id="langBtn" onclick="toggleLang()">EN</button>
         <a class="btn" href="https://github.com/pCwOrM/lean-tr-law" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -55,6 +56,7 @@
       <span class="status-pill gold">Core Lean 4 · 0 sorry</span>
       <span class="status-pill teal" data-tr="BM HRC &amp; AİHS Köprüsü" data-en="UN HRC &amp; ECHR Bridge">BM HRC &amp; AİHS Köprüsü</span>
       <span class="status-pill gold" data-tr="Yargıtay YİBK / HGK / CGK (TMK m.1)" data-en="Yargıtay YİBK / HGK / CGK (TMK Art. 1)">Yargıtay YİBK / HGK / CGK (TMK m.1)</span>
+      <a class="status-pill teal" href="vitrin.html" data-tr="53-TET Kanun Vitrini (v0.5.0 Video)" data-en="53-TET Kanun Showcase (v0.5.0 Video)">53-TET Kanun Vitrini (v0.5.0 Video)</a>
     </div>
   </section>
 
@@ -87,7 +89,7 @@
 
   <div class="tab-bar">
     <button class="tab-btn active" onclick="switchTab('tabSystem2', this)" data-tr="1. Frontier Sistem-2 Sorgu" data-en="1. Frontier System-2 Query">1. Frontier Sistem-2 Sorgu</button>
-    <button class="tab-btn" onclick="switchTab('tabSims', this)" data-tr="2. 10 Canlı Kanun Simülatörü" data-en="2. 10 Statutory Simulators">2. 10 Canlı Kanun Simülatörü</button>
+    <button class="tab-btn" onclick="switchTab('tabSims', this)" data-tr="2. 12 Canlı Kanun Simülatörü" data-en="2. 12 Statutory Simulators">2. 12 Canlı Kanun Simülatörü</button>
     <button class="tab-btn" onclick="switchTab('tabCatalog', this)" data-tr="3. Lean 4 Teorem Gezgini" data-en="3. Lean 4 Theorem Explorer">3. Lean 4 Teorem Gezgini</button>
     <button class="tab-btn" onclick="switchTab('tabReplay', this)" data-tr="4. Anayasa Replay (1982-2026)" data-en="4. Constitution Replay (1982-2026)">4. Anayasa Replay (1982-2026)</button>
     <button class="tab-btn" onclick="switchTab('tabAudit', this)" data-tr="5. Doğrulama Kanıtları" data-en="5. Verification Evidence">5. Doğrulama Kanıtları</button>
@@ -108,6 +110,8 @@
           <button class="preset-btn" onclick="setPresetQuery('HMK m.102 adli tatile denk gelen süre ne zaman sona erer?')" data-tr="HMK Adli Tatil" data-en="HMK Judicial Recess">HMK Adli Tatil</button>
           <button class="preset-btn" onclick="setPresetQuery('BM İnsan Hakları Komitesi GC No. 34 kanaat özgürlüğü ve AİHS Protokol 15 süresi nedir?')" data-tr="BM HRC GC 34 × Protokol 15" data-en="UN HRC GC 34 × Prot. 15">BM HRC GC 34 × Protokol 15</button>
           <button class="preset-btn" onclick="setPresetQuery('TMK m.1 uyarınca kanun boşluğunda Yargıtay HGK ve CGK kararlarının hiyerarşideki yeri nedir?')" data-tr="Yargıtay HGK/CGK &amp; TMK m.1" data-en="Yargıtay HGK/CGK &amp; TMK Art. 1">Yargıtay HGK/CGK &amp; TMK m.1</button>
+          <button class="preset-btn" onclick="setPresetQuery('TTK m.1328 LLMC 1996 gemi tonajı SDR sorumluluk sınırı, 815 sayılı Kabotaj Kanunu ve 1936 Montrö kuralları nedir?')" data-tr="TTK Deniz &amp; Kabotaj" data-en="TTK Maritime &amp; Cabotage">TTK Deniz &amp; Kabotaj</button>
+          <button class="preset-btn" onclick="setPresetQuery('OpenTexture 4-değerli mantığında 13-durumlu Myhill-Nerode bölümü ve 5-bit bitwise-OR alt sınırları neyi kanıtlar?')" data-tr="OpenTexture n&lt;13 &amp; w&lt;5" data-en="OpenTexture n&lt;13 &amp; w&lt;5">OpenTexture n&lt;13 &amp; w&lt;5</button>
         </div>
         <label for="s2Query" data-tr="Hukuki Sorgu / Mevzuat Sorusu" data-en="Legal Query / Statutory Question">Hukuki Sorgu / Mevzuat Sorusu</label>
         <textarea id="s2Query">Eş ve altsoy birlikte mirasçıysa TMK m.499 ve m.506 uyarınca yasal miras payı, saklı pay ve tasarruf nisabı oranları nedir?</textarea>
@@ -289,13 +293,54 @@
         <label><input type="checkbox" id="ygAnalogy" onchange="evalYargitayGap()"> <span data-tr="CGK Kıyasla Yeni Suç/Ceza İhdas Ediyor (TCK m.2/3)" data-en="CGK Creates Crime/Penalty by Analogy (TCK Art. 2/3)">CGK Kıyasla Yeni Suç/Ceza İhdas Ediyor (TCK m.2/3)</span></label>
         <div class="out-box" id="outYargitayGap"></div>
       </div>
+
+      <div class="card">
+        <h2 data-tr="11. TTK 6102 Deniz Ticareti, LLMC 1996, Kabotaj 815 &amp; Montrö (TTK6102Deniz.lean)" data-en="11. TTK 6102 Maritime LLMC 1996, Cabotage 815 &amp; Montreux (TTK6102Deniz.lean)">11. TTK 6102 Deniz Ticareti, LLMC 1996, Kabotaj 815 &amp; Montrö (TTK6102Deniz.lean)</h2>
+        <label for="denizGt" data-tr="Gemi Gros Tonajı (GT · LLMC 1996 SDR)" data-en="Vessel Gross Tonnage (GT · LLMC 1996 SDR)">Gemi Gros Tonajı (GT · LLMC 1996 SDR)</label>
+        <input type="number" id="denizGt" min="100" max="250000" value="35000" oninput="evalDeniz()">
+        <label for="denizFlag" data-tr="Gemi Bayrağı &amp; Sefer (815 s. Kabotaj)" data-en="Vessel Flag &amp; Voyage (Law 815 Cabotage)">Gemi Bayrağı &amp; Sefer (815 s. Kabotaj)</label>
+        <select id="denizFlag" onchange="evalDeniz()">
+          <option value="tr_domestic" selected data-tr="Türk Bayraklı · İki Türk Limanı Arası (Kabotaj)" data-en="Turkish Flag · Domestic Port-to-Port (Cabotage)">Türk Bayraklı · İki Türk Limanı Arası (Kabotaj)</option>
+          <option value="foreign_domestic" data-tr="Yabancı Bayraklı · İki Türk Limanı Arası (NC28 İhlali)" data-en="Foreign Flag · Domestic Port-to-Port (NC28 Violation)">Yabancı Bayraklı · İki Türk Limanı Arası (NC28 İhlali)</option>
+          <option value="foreign_intl" data-tr="Yabancı Bayraklı · Uluslararası Sefer" data-en="Foreign Flag · International Voyage">Yabancı Bayraklı · Uluslararası Sefer</option>
+        </select>
+        <label for="denizRiparian" data-tr="1936 Montrö Savaş Gemisi Bildirimi (m.13)" data-en="1936 Montreux Warship Notice (Art. 13)">1936 Montrö Savaş Gemisi Bildirimi (m.13)</label>
+        <select id="denizRiparian" onchange="evalDeniz()">
+          <option value="riparian" selected data-tr="Karadeniz'e Kıyıdaş Devlet (En az 8 Gün)" data-en="Black Sea Riparian State (Min. 8 Days)">Karadeniz'e Kıyıdaş Devlet (En az 8 Gün)</option>
+          <option value="non_riparian" data-tr="Kıyıdaş Olmayan Devlet (En az 15 Gün · 21g / 30k ton)" data-en="Non-Riparian State (Min. 15 Days · 21d / 30k ton)">Kıyıdaş Olmayan Devlet (En az 15 Gün · 21g / 30k ton)</option>
+        </select>
+        <div class="out-box" id="outDeniz"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-tr="12. OpenTexture 13-Durum (4-Bit) &amp; 5-Bit Bitwise-OR Bileşimi (OpenTexture.lean)" data-en="12. OpenTexture 13-State (4-Bit) &amp; 5-Bit Bitwise-OR Composition (OpenTexture.lean)">12. OpenTexture 13-Durum (4-Bit) &amp; 5-Bit Bitwise-OR Bileşimi (OpenTexture.lean)</h2>
+        <label for="otBatchA" data-tr="Okuma Kümesi A" data-en="Reading Batch A">Okuma Kümesi A</label>
+        <select id="otBatchA" onchange="evalOpenTextureBits()">
+          <option value="saglandi" selected data-tr=".saglandi (0b10000 · Uygun)" data-en=".saglandi (0b10000 · Compliant)">.saglandi (0b10000 · Uygun)</option>
+          <option value="ihlal" data-tr=".ihlal (0b01000 · İhlal)" data-en=".ihlal (0b01000 · Violation)">.ihlal (0b01000 · İhlal)</option>
+          <option value="acikDoku" data-tr=".belirsiz .acikDoku (0b00100 · Yargısal Takdir)" data-en=".belirsiz .acikDoku (0b00100 · Open Texture)">.belirsiz .acikDoku (0b00100 · Yargısal Takdir)</option>
+          <option value="eksikOlgu" data-tr=".belirsiz .eksikOlgu (0b00010 · Eksik Olgu)" data-en=".belirsiz .eksikOlgu (0b00010 · Missing Fact)">.belirsiz .eksikOlgu (0b00010 · Eksik Olgu)</option>
+          <option value="normBoslugu" data-tr=".belirsiz .normBoslugu (0b00001 · Norm Boşluğu)" data-en=".belirsiz .normBoslugu (0b00001 · Norm Gap)">.belirsiz .normBoslugu (0b00001 · Norm Boşluğu)</option>
+          <option value="catisma" data-tr=".catisma (0b11000 · Yutan Çatışma)" data-en=".catisma (0b11000 · Absorbing Conflict)">.catisma (0b11000 · Yutan Çatışma)</option>
+        </select>
+        <label for="otBatchB" data-tr="Okuma Kümesi B" data-en="Reading Batch B">Okuma Kümesi B</label>
+        <select id="otBatchB" onchange="evalOpenTextureBits()">
+          <option value="saglandi" data-tr=".saglandi (0b10000 · Uygun)" data-en=".saglandi (0b10000 · Compliant)">.saglandi (0b10000 · Uygun)</option>
+          <option value="ihlal" selected data-tr=".ihlal (0b01000 · İhlal)" data-en=".ihlal (0b01000 · Violation)">.ihlal (0b01000 · İhlal)</option>
+          <option value="acikDoku" data-tr=".belirsiz .acikDoku (0b00100 · Yargısal Takdir)" data-en=".belirsiz .acikDoku (0b00100 · Open Texture)">.belirsiz .acikDoku (0b00100 · Yargısal Takdir)</option>
+          <option value="eksikOlgu" data-tr=".belirsiz .eksikOlgu (0b00010 · Eksik Olgu)" data-en=".belirsiz .eksikOlgu (0b00010 · Missing Fact)">.belirsiz .eksikOlgu (0b00010 · Eksik Olgu)</option>
+          <option value="normBoslugu" data-tr=".belirsiz .normBoslugu (0b00001 · Norm Boşluğu)" data-en=".belirsiz .normBoslugu (0b00001 · Norm Gap)">.belirsiz .normBoslugu (0b00001 · Norm Boşluğu)</option>
+          <option value="catisma" data-tr=".catisma (0b11000 · Yutan Çatışma)" data-en=".catisma (0b11000 · Absorbing Conflict)">.catisma (0b11000 · Yutan Çatışma)</option>
+        </select>
+        <div class="out-box" id="outOpenTextureBits"></div>
+      </div>
     </div>
   </section>
 
   <!-- TAB 3: LIVE THEOREM EXPLORER -->
   <section id="tabCatalog" class="tab-panel">
     <div class="card">
-      <h2><span data-tr="Canlı Lean 4 Teorem Gezgini" data-en="Live Lean 4 Theorem Explorer">Canlı Lean 4 Teorem Gezgini</span> (<span id="thmCountLbl">404</span>)</h2>
+      <h2><span data-tr="Canlı Lean 4 Teorem Gezgini" data-en="Live Lean 4 Theorem Explorer">Canlı Lean 4 Teorem Gezgini</span> (<span id="thmCountLbl">516</span>)</h2>
       <p class="desc" data-tr="Doğrudan docs/theorem_catalog.json üzerinden tüm çekirdek onaylı teoremler içinde arayın ve GitHub satırına gidin." data-en="Search across all kernel-verified theorems from docs/theorem_catalog.json and jump to exact GitHub lines.">Doğrudan <code>docs/theorem_catalog.json</code> üzerinden tüm çekirdek onaylı teoremler içinde arayın ve GitHub satırına gidin.</p>
       <div class="grid-2">
         <div>
@@ -467,7 +512,7 @@
 
   <footer>
     <span id="footerSlogan" data-tr="ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır." data-en="ITouch Systems (Cukurova University Technopark) · Law is not guessed; it is proved.">ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır.</span>
-    <span class="footer-links"><a href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a><a href="kilavuz.html" data-tr="Kılavuz" data-en="Guide">Kılavuz</a><a href="teknoloji.html" data-tr="Teknoloji" data-en="Technology">Teknoloji</a><a href="halk-dili.html" data-tr="Halk Diliyle" data-en="Plain Words">Halk Diliyle</a><a href="ecosystem.html" data-tr="Külliyat" data-en="Corpus">Külliyat</a><a class="notice-link" href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a></span>
+    <span class="footer-links"><a href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a><a href="kilavuz.html" data-tr="Kılavuz" data-en="Guide">Kılavuz</a><a href="teknoloji.html" data-tr="Teknoloji" data-en="Technology">Teknoloji</a><a href="halk-dili.html" data-tr="Halk Diliyle" data-en="Plain Words">Halk Diliyle</a><a href="vitrin.html" data-tr="Vitrin" data-en="Showcase">Vitrin</a><a href="ecosystem.html" data-tr="Külliyat" data-en="Corpus">Külliyat</a><a class="notice-link" href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a></span>
   </footer>
 </div>
 
