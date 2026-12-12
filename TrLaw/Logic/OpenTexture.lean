@@ -25,6 +25,14 @@ inductive BelirsizlikSebebi where
   | normBoslugu -- Normative / statutory gap (empty reading space)
   deriving DecidableEq, Repr, Inhabited
 
+/-- Commutative lattice join on `BelirsizlikSebebi`: `.acikDoku > .eksikOlgu > .normBoslugu`. -/
+def BelirsizlikSebebi.birlestir : BelirsizlikSebebi → BelirsizlikSebebi → BelirsizlikSebebi
+  | .acikDoku, _ => .acikDoku
+  | _, .acikDoku => .acikDoku
+  | .eksikOlgu, _ => .eksikOlgu
+  | _, .eksikOlgu => .eksikOlgu
+  | .normBoslugu, .normBoslugu => .normBoslugu
+
 /-- Four-valued proof-carrying legal verdict with preserved rationale strings. -/
 inductive Hukum where
   | saglandi (gerekce : List String)
@@ -55,6 +63,10 @@ def gerekceler : Hukum → List String
   | .belirsiz _ gs => gs
   | .catisma gs => gs
 
+def sebep : Hukum → Option BelirsizlikSebebi
+  | .belirsiz s _ => some s
+  | _ => none
+
 /-- Conjunction (`ve`):
 - `catisma` dominates all other verdicts.
 - `ihlal` dominates `saglandi` and `belirsiz` (a definite violation fails the conjunctive requirement).
@@ -66,7 +78,7 @@ def ve (a b : Hukum) : Hukum :=
   | .ihlal g1, .ihlal g2 => .ihlal (g1 ++ g2)
   | .ihlal g1, b => .ihlal (g1 ++ b.gerekceler)
   | a, .ihlal g2 => .ihlal (a.gerekceler ++ g2)
-  | .belirsiz s1 g1, .belirsiz _ g2 => .belirsiz s1 (g1 ++ g2)
+  | .belirsiz s1 g1, .belirsiz s2 g2 => .belirsiz (s1.birlestir s2) (g1 ++ g2)
   | .belirsiz s1 g1, .saglandi g2 => .belirsiz s1 (g1 ++ g2)
   | .saglandi g1, .belirsiz s2 g2 => .belirsiz s2 (g1 ++ g2)
   | .saglandi g1, .saglandi g2 => .saglandi (g1 ++ g2)
@@ -81,7 +93,7 @@ def veya (a b : Hukum) : Hukum :=
   | a, .catisma g2 => .catisma (a.gerekceler ++ g2)
   | .saglandi g1, b => .saglandi (g1 ++ b.gerekceler)
   | a, .saglandi g2 => .saglandi (a.gerekceler ++ g2)
-  | .belirsiz s1 g1, .belirsiz _ g2 => .belirsiz s1 (g1 ++ g2)
+  | .belirsiz s1 g1, .belirsiz s2 g2 => .belirsiz (s1.birlestir s2) (g1 ++ g2)
   | .belirsiz s1 g1, .ihlal g2 => .belirsiz s1 (g1 ++ g2)
   | .ihlal g1, .belirsiz s2 g2 => .belirsiz s2 (g1 ++ g2)
   | .ihlal g1, .ihlal g2 => .ihlal (g1 ++ g2)
@@ -227,6 +239,24 @@ theorem yorumUzayi_coklu_eksikOlgu_acikDoku_olmaz {R : Type} (r1 r2 : R) (eval :
     (h1 : eval r1 = .belirsiz .eksikOlgu g1) (h2 : eval r2 = .belirsiz .eksikOlgu g2) :
     yorumUzayiDegerlendir [r1, r2] eval = .belirsiz .eksikOlgu ["En az bir kabul edilebilir yorumda eksik olgu var"] := by
   simp [yorumUzayiDegerlendir, h1, h2, sinif]
+
+theorem birlestir_comm (a b : BelirsizlikSebebi) :
+    a.birlestir b = b.birlestir a := by
+  cases a <;> cases b <;> rfl
+
+theorem birlestir_idem (a : BelirsizlikSebebi) :
+    a.birlestir a = a := by
+  cases a <;> rfl
+
+theorem ve_belirsiz_sebep_comm (s1 s2 : BelirsizlikSebebi) (g1 g2 g3 g4 : List String) :
+    (Hukum.ve (.belirsiz s1 g1) (.belirsiz s2 g2)).sebep =
+    (Hukum.ve (.belirsiz s2 g3) (.belirsiz s1 g4)).sebep := by
+  cases s1 <;> cases s2 <;> rfl
+
+theorem veya_belirsiz_sebep_comm (s1 s2 : BelirsizlikSebebi) (g1 g2 g3 g4 : List String) :
+    (Hukum.veya (.belirsiz s1 g1) (.belirsiz s2 g2)).sebep =
+    (Hukum.veya (.belirsiz s2 g3) (.belirsiz s1 g4)).sebep := by
+  cases s1 <;> cases s2 <;> rfl
 
 end Hukum
 

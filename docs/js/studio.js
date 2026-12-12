@@ -358,13 +358,13 @@
       return;
     }
 
-    if (tur === "cgk" && analogy) {
+    if (analogy) {
       box.className = "out-box warn";
       box.textContent = isEn
-        ? `REJECTED (.ihlal): Under TCK Art. 2/3, Criminal Assembly (CGK) cannot create new crimes or penalties by analogy!\n` +
-          `Theorem: cgk_kiyasla_yeni_suc_ihdas_edemez`
-        : `REDDEDİLDİ (.ihlal): TCK m.2/3 uyarınca Ceza Genel Kurulu kıyas yoluyla yeni suç veya ceza ihdas edemez!\n` +
-          `Teorem: cgk_kiyasla_yeni_suc_ihdas_edemez`;
+        ? `REJECTED (.ihlal): Under Anayasa Art. 38 & TCK Art. 2/3, no Yargitay assembly (${tur.toUpperCase()}) can create new crimes or penalties by analogy!\n` +
+          `Theorem: tum_ictihat_turleri_tck_m2_kiyas_yasagina_tabi`
+        : `REDDEDİLDİ (.ihlal): Anayasa m.38 ve TCK m.2/3 uyarınca hiçbir Yargıtay genel kurulu (${tur.toUpperCase()}) kıyas yoluyla yeni suç veya ceza ihdas edemez!\n` +
+          `Teorem: tum_ictihat_turleri_tck_m2_kiyas_yasagina_tabi`;
       return;
     }
 

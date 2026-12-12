@@ -244,6 +244,7 @@ on standard Lean 4 foundations (`propext`, `Classical.choice`, `Quot.sound`) or 
 #print axioms TrLaw.Acts.YargitayIctihatTMK1.cgk_kanun_boslugunu_doldurur
 #print axioms TrLaw.Acts.YargitayIctihatTMK1.yibk_kanun_boslugunu_doldurur
 #print axioms TrLaw.Acts.YargitayIctihatTMK1.cgk_kiyasla_yeni_suc_ihdas_edemez
+#print axioms TrLaw.Acts.YargitayIctihatTMK1.tum_ictihat_turleri_tck_m2_kiyas_yasagina_tabi
 #print axioms TrLaw.Acts.YargitayIctihatTMK1.yibk_her_zaman_genel_baglayici
 #print axioms TrLaw.Acts.YargitayIctihatTMK1.hgk_direnmede_kesin_baglayici
 #print axioms TrLaw.Acts.YargitayIctihatTMK1.cgk_direnmede_kesin_baglayici
@@ -364,6 +365,10 @@ on standard Lean 4 foundations (`propext`, `Classical.choice`, `Quot.sound`) or 
 #print axioms TrLaw.Logic.Hukum.yorumUzayi_tek_aynen_korur
 #print axioms TrLaw.Logic.Hukum.yorumUzayi_tek_eksikOlgu_korunur
 #print axioms TrLaw.Logic.Hukum.yorumUzayi_coklu_eksikOlgu_acikDoku_olmaz
+#print axioms TrLaw.Logic.Hukum.birlestir_comm
+#print axioms TrLaw.Logic.Hukum.birlestir_idem
+#print axioms TrLaw.Logic.Hukum.ve_belirsiz_sebep_comm
+#print axioms TrLaw.Logic.Hukum.veya_belirsiz_sebep_comm
 #print axioms TrLaw.Logic.Readings.grade_trichotomy
 #print axioms TrLaw.Logic.Readings.genuine_not_drafting
 #print axioms TrLaw.Logic.Readings.sound_not_genuine

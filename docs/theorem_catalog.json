@@ -1,7 +1,7 @@
 {
   "repo": "pCwOrM/lean-tr-law",
-  "total_theorems": 399,
-  "original_trlaw_theorems": 324,
+  "total_theorems": 404,
+  "original_trlaw_theorems": 329,
   "adapted_kernel_theorems": 75,
   "theorems": [
     {
@@ -1657,45 +1657,52 @@
       "origin": "original_trlaw"
     },
     {
-      "name": "yibk_her_zaman_genel_baglayici",
+      "name": "tum_ictihat_turleri_tck_m2_kiyas_yasagina_tabi",
       "module": "TrLaw.Acts.YargitayIctihatTMK1",
       "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
       "line": 142,
       "origin": "original_trlaw"
     },
     {
+      "name": "yibk_her_zaman_genel_baglayici",
+      "module": "TrLaw.Acts.YargitayIctihatTMK1",
+      "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "line": 147,
+      "origin": "original_trlaw"
+    },
+    {
       "name": "hgk_direnmede_kesin_baglayici",
       "module": "TrLaw.Acts.YargitayIctihatTMK1",
       "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
-      "line": 146,
+      "line": 151,
       "origin": "original_trlaw"
     },
     {
       "name": "cgk_direnmede_kesin_baglayici",
       "module": "TrLaw.Acts.YargitayIctihatTMK1",
       "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
-      "line": 150,
+      "line": 155,
       "origin": "original_trlaw"
     },
     {
       "name": "hgk_genel_dosyada_yol_gosterici",
       "module": "TrLaw.Acts.YargitayIctihatTMK1",
       "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
-      "line": 154,
+      "line": 159,
       "origin": "original_trlaw"
     },
     {
       "name": "direnme_uyma_zorunlu_uymama_ihlal",
       "module": "TrLaw.Acts.YargitayIctihatTMK1",
       "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
-      "line": 158,
+      "line": 163,
       "origin": "original_trlaw"
     },
     {
       "name": "direnme_uyma_saglandi",
       "module": "TrLaw.Acts.YargitayIctihatTMK1",
       "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
-      "line": 162,
+      "line": 167,
       "origin": "original_trlaw"
     },
     {
@@ -2332,175 +2339,203 @@
       "name": "belirsiz_asla_ihlal_degil",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 102,
+      "line": 114,
       "origin": "original_trlaw"
     },
     {
       "name": "belirsiz_asla_saglandi_degil",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 108,
+      "line": 120,
       "origin": "original_trlaw"
     },
     {
       "name": "catisma_asla_saglandi_degil",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 112,
+      "line": 124,
       "origin": "original_trlaw"
     },
     {
       "name": "catisma_asla_ihlal_degil",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 116,
+      "line": 128,
       "origin": "original_trlaw"
     },
     {
       "name": "acikDoku_eksikOlgu_ayri",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 120,
+      "line": 132,
       "origin": "original_trlaw"
     },
     {
       "name": "degil_belirsiz_sinif_korur",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 124,
+      "line": 136,
       "origin": "original_trlaw"
     },
     {
       "name": "degil_catisma_sinif_korur",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 128,
+      "line": 140,
       "origin": "original_trlaw"
     },
     {
       "name": "degil_saglandi_ihlal",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 132,
+      "line": 144,
       "origin": "original_trlaw"
     },
     {
       "name": "degil_ihlal_saglandi",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 136,
+      "line": 148,
       "origin": "original_trlaw"
     },
     {
       "name": "degil_degil_sinif",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 140,
+      "line": 152,
       "origin": "original_trlaw"
     },
     {
       "name": "ve_catisma_sol",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 144,
+      "line": 156,
       "origin": "original_trlaw"
     },
     {
       "name": "ve_catisma_sag",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 148,
+      "line": 160,
       "origin": "original_trlaw"
     },
     {
       "name": "ve_saglandi_belirsiz_korur",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 152,
+      "line": 164,
       "origin": "original_trlaw"
     },
     {
       "name": "ve_belirsiz_saglandi_korur",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 156,
+      "line": 168,
       "origin": "original_trlaw"
     },
     {
       "name": "ve_ihlal_saglandi_ihlal",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 160,
+      "line": 172,
       "origin": "original_trlaw"
     },
     {
       "name": "ve_saglandi_saglandi",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 164,
+      "line": 176,
       "origin": "original_trlaw"
     },
     {
       "name": "veya_catisma_sol",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 168,
+      "line": 180,
       "origin": "original_trlaw"
     },
     {
       "name": "veya_saglandi_belirsiz_saglandi",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 172,
+      "line": 184,
       "origin": "original_trlaw"
     },
     {
       "name": "veya_belirsiz_ihlal_belirsiz",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 176,
+      "line": 188,
       "origin": "original_trlaw"
     },
     {
       "name": "veya_ihlal_ihlal",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 180,
+      "line": 192,
       "origin": "original_trlaw"
     },
     {
       "name": "yorumUzayi_bos_normBoslugu",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 184,
+      "line": 196,
       "origin": "original_trlaw"
     },
     {
       "name": "yorumUzayi_tek_korur",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 188,
+      "line": 200,
       "origin": "original_trlaw"
     },
     {
       "name": "yorumUzayi_tek_aynen_korur",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 192,
+      "line": 204,
       "origin": "original_trlaw"
     },
     {
       "name": "yorumUzayi_tek_eksikOlgu_korunur",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 195,
+      "line": 207,
       "origin": "original_trlaw"
     },
     {
       "name": "yorumUzayi_coklu_eksikOlgu_acikDoku_olmaz",
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
-      "line": 200,
+      "line": 212,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birlestir_comm",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 217,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birlestir_idem",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 221,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ve_belirsiz_sebep_comm",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 225,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "veya_belirsiz_sebep_comm",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 230,
       "origin": "original_trlaw"
     },
     {

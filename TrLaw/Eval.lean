@@ -1,12 +1,12 @@
 import TrLaw
 
 /-!
-# TrLaw.Eval: Deterministic Executable Differential Evaluator (367 Golden Vectors)
+# TrLaw.Eval: Deterministic Executable Differential Evaluator (373 Golden Vectors)
 
 Copyright 2026 ITouch Systems (Cukurova University Technopark).
 Licensed under the Apache License, Version 2.0.
 
-Outputs a deterministic JSON array of 367 golden test vectors across all statutory
+Outputs a deterministic JSON array of 373 golden test vectors across all statutory
 and logic modules so `tools/verify_golden.py` can verify exact Lean-vs-Python parity.
 -/
 
@@ -56,6 +56,10 @@ def allVectors : List String :=
   , vec "ot_06" "OpenTexture" (sinifStr (Hukum.degil (.belirsiz .acikDoku ["a"])).sinif)
   , vec "ot_07" "OpenTexture" (sebepStr (Hukum.yorumUzayiDegerlendir [()] (fun _ => m148BireyselBasvuru none 10 false)))
   , vec "ot_08" "OpenTexture" (sebepStr (Hukum.yorumUzayiDegerlendir [()] (fun _ => m148BireyselBasvuru (some true) 30 true)))
+  , vec "ot_09" "OpenTexture" (sebepStr (Hukum.ve (.belirsiz .eksikOlgu ["a"]) (.belirsiz .acikDoku ["b"])))
+  , vec "ot_10" "OpenTexture" (sebepStr (Hukum.ve (.belirsiz .acikDoku ["b"]) (.belirsiz .eksikOlgu ["a"])))
+  , vec "ot_11" "OpenTexture" (sebepStr (Hukum.veya (.belirsiz .normBoslugu ["a"]) (.belirsiz .eksikOlgu ["b"])))
+  , vec "ot_12" "OpenTexture" (sebepStr (Hukum.veya (.belirsiz .eksikOlgu ["b"]) (.belirsiz .normBoslugu ["a"])))
     -- Hierarchy & AYM (4)
   , vec "hi_01" "Hierarchy" (toString (decide (NormRank.anayasa.level > NormRank.ay90InsanHaklari.level)))
   , vec "hi_02" "Hierarchy" (toString (decide (NormRank.ay90InsanHaklari.level > NormRank.kanunVeOhalCBK.level)))
@@ -156,6 +160,8 @@ def allVectors : List String :=
   , vec "yg_06" "YargitayIctihatTMK1" (sinifStr (kanunBosluguDoldur (.ihlal ["Kanun"]) (some ⟨.hgk, .saglandi ["HGK"], false, false⟩)).sinif)
   , vec "yg_07" "YargitayIctihatTMK1" (toString (decide (ictihatBaglayiciligi .yibk false = .genelBaglayiciErgaOmnes)))
   , vec "yg_08" "YargitayIctihatTMK1" (sinifStr (direnmeKarariDenetimi .hgk false).sinif)
+  , vec "yg_09" "YargitayIctihatTMK1" (sinifStr (kanunBosluguDoldur (.belirsiz .normBoslugu ["g"]) (some ⟨.yibk, .saglandi ["x"], true, false⟩)).sinif)
+  , vec "yg_10" "YargitayIctihatTMK1" (sinifStr (kanunBosluguDoldur (.belirsiz .normBoslugu ["g"]) (some ⟨.hgk, .saglandi ["x"], true, false⟩)).sinif)
   ]
 
 def pad2 (n : Nat) : String :=

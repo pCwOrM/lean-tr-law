@@ -57,6 +57,10 @@ def expected_vectors() -> Dict[str, str]:
         "ot_06": "belirsiz",
         "ot_07": "eksikOlgu",
         "ot_08": "acikDoku",
+        "ot_09": "acikDoku",
+        "ot_10": "acikDoku",
+        "ot_11": "eksikOlgu",
+        "ot_12": "eksikOlgu",
         "hi_01": "true",
         "hi_02": "true",
         "aym_01": "true",
@@ -143,6 +147,8 @@ def expected_vectors() -> Dict[str, str]:
         "yg_06": "ihlal",
         "yg_07": "true",
         "yg_08": "ihlal",
+        "yg_09": "ihlal",
+        "yg_10": "ihlal",
     }
     # age_00..age_25 (26)
     for age in range(26):

@@ -85,17 +85,17 @@ inductive BaglayicilikKapsami where
   | yolGostericiIctihat
   deriving DecidableEq, Repr, Inhabited
 
-/-- Statutory gap-filling rule (TMK m.1 + TCK m.2/3):
+/-- Statutory gap-filling rule (TMK m.1 + Anayasa m.38 + TCK m.2/3):
     only `.belirsiz .normBoslugu` may be filled by YİBK/HGK/CGK;
     explicit statutory outcomes and `.acikDoku` / `.eksikOlgu` remain untouched;
-    CGK may never create a new crime or penalty by analogy. -/
+    no Yargıtay assembly (CGK, YİBK, or HGK) may create a new crime or penalty by analogy. -/
 def kanunBosluguDoldur (kanunSonucu : Hukum) (ictihat : Option IctihatKarari) : Hukum :=
   match kanunSonucu with
   | .belirsiz .normBoslugu _ =>
     match ictihat with
     | none => kanunSonucu
     | some k =>
-      if k.tur == .cgk && k.yeniSucVeyaCezaIhdas then
+      if k.yeniSucVeyaCezaIhdas then
         .ihlal ["TCK m.2/3: Ceza hukukunda kıyas yoluyla yeni suç veya ceza ihdas edilemez"]
       else
         k.sonuc
@@ -137,21 +137,26 @@ theorem ictihat_yoksa_bosluk_kalir (gs : List String) :
     kanunBosluguDoldur (.belirsiz .normBoslugu gs) none = .belirsiz .normBoslugu gs := by
   rfl
 
-theorem hgk_kanun_boslugunu_doldurur (gs : List String) (h : Hukum) (a d : Bool) :
-    kanunBosluguDoldur (.belirsiz .normBoslugu gs) (some ⟨.hgk, h, a, d⟩) = h := by
+theorem hgk_kanun_boslugunu_doldurur (gs : List String) (h : Hukum) (d : Bool) :
+    kanunBosluguDoldur (.belirsiz .normBoslugu gs) (some ⟨.hgk, h, false, d⟩) = h := by
   rfl
 
 theorem cgk_kanun_boslugunu_doldurur (gs : List String) (h : Hukum) (d : Bool) :
     kanunBosluguDoldur (.belirsiz .normBoslugu gs) (some ⟨.cgk, h, false, d⟩) = h := by
   rfl
 
-theorem yibk_kanun_boslugunu_doldurur (gs : List String) (h : Hukum) (a d : Bool) :
-    kanunBosluguDoldur (.belirsiz .normBoslugu gs) (some ⟨.yibk, h, a, d⟩) = h := by
+theorem yibk_kanun_boslugunu_doldurur (gs : List String) (h : Hukum) (d : Bool) :
+    kanunBosluguDoldur (.belirsiz .normBoslugu gs) (some ⟨.yibk, h, false, d⟩) = h := by
   rfl
 
 theorem cgk_kiyasla_yeni_suc_ihdas_edemez (gs : List String) (h : Hukum) (d : Bool) :
     (kanunBosluguDoldur (.belirsiz .normBoslugu gs) (some ⟨.cgk, h, true, d⟩)).sinif = .ihlal := by
   rfl
+
+theorem tum_ictihat_turleri_tck_m2_kiyas_yasagina_tabi (gs : List String) (k : IctihatKarari)
+    (hk : k.yeniSucVeyaCezaIhdas = true) :
+    (kanunBosluguDoldur (.belirsiz .normBoslugu gs) (some k)).sinif = .ihlal := by
+  simp [kanunBosluguDoldur, hk, Hukum.sinif]
 
 theorem yibk_her_zaman_genel_baglayici (d : Bool) :
     ictihatBaglayiciligi .yibk d = .genelBaglayiciErgaOmnes := by
