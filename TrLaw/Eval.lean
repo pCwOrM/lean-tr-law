@@ -1,16 +1,17 @@
 import TrLaw
 
 /-!
-# TrLaw.Eval: Deterministic Executable Differential Evaluator (84 Golden Vectors)
+# TrLaw.Eval: Deterministic Executable Differential Evaluator (365 Golden Vectors)
 
 Copyright 2026 ITouch Systems (Cukurova University Technopark).
 Licensed under the Apache License, Version 2.0.
 
-Outputs a deterministic JSON array of 84 golden test vectors across all statutory
+Outputs a deterministic JSON array of 365 golden test vectors across all statutory
 and logic modules so `tools/verify_golden.py` can verify exact Lean-vs-Python parity.
 -/
 
 open TrLaw.Logic
+open TrLaw.Struct
 open TrLaw.Acts.AnayasaM90AIHS
 open TrLaw.Acts.HumanRightsTreatyBody
 open TrLaw.Acts.YargitayIctihatTMK1
@@ -149,6 +150,108 @@ def allVectors : List String :=
   , vec "yg_08" "YargitayIctihatTMK1" (sinifStr (direnmeKarariDenetimi .hgk false).sinif)
   ]
 
+def pad2 (n : Nat) : String :=
+  if n < 10 then "0" ++ toString n else toString n
+
+def ageVectors : List String :=
+  (List.range 26).map fun age =>
+    let afterAge :=
+      if age < 12 then 0
+      else if age < 15 then (36 * 1) / 2
+      else if age < 18 then (36 * 2) / 3
+      else 36
+    let afterM62 := (afterAge * 5) / 6
+    vec ("age_" ++ pad2 age) "TCK5237" (toString afterM62)
+
+def ihbarVectors : List String :=
+  (List.range 48).map fun m =>
+    vec ("ihbar_" ++ pad2 m) "IsKanunu4857" (toString (ihbarSuresiGun m))
+
+def izinVectors : List String :=
+  let sens := [0, 1, 5, 6, 14, 15]
+  let ages := [17, 30, 50]
+  let ugs := [false, true]
+  let combos := sens.flatMap fun s => ages.flatMap fun a => ugs.map fun u => (s, a, u)
+  (List.range combos.length).map fun idx =>
+    let (s, a, u) := combos.getD idx (0, 17, false)
+    vec ("izin_" ++ pad2 idx) "IsKanunu4857" (toString (yillikIzinGun s a u))
+
+def replayVectors : List String :=
+  (List.range 45).map fun i =>
+    let yr := 1982 + i
+    vec ("rep_" ++ toString yr) "AnayasaReplay"
+      (toString (anayasaKurumAktifMi .ay90_5AndlasmaUstunlugu (yr * 10000 + 1212)))
+
+def m90GridVectors : List String :=
+  (List.range tumM90Okumalari.length).map fun i =>
+    let p := tumM90Okumalari.getD i ⟨false, false, false, false⟩
+    vec ("m90grid_" ++ pad2 i) "AnayasaM90AIHS" (sinifStr (m90OkumaDegerlendir p).sinif)
+
+def mirasVectors : List String :=
+  let classes := [MirasZumresi.birinciAltsoy, .ikinciAnneBaba, .ucuncuBuyuk, .yalnizEs]
+  let disps := [100000, 300000, 450000, 600000, 800000]
+  let combos := classes.flatMap fun z => disps.map fun d => (z, d)
+  (List.range combos.length).map fun i =>
+    let (z, d) := combos.getD i (.birinciAltsoy, 100000)
+    vec ("miras_" ++ pad2 i) "TMK4721Miras" (toString (tenkisHesapla 800000 d z))
+
+def hmkVectors : List String :=
+  (List.range 30).map fun i =>
+    vec ("hmkb_" ++ pad2 i) "SurelerHMK6100" (toString (hmkSureSonu (210 + i) 10 true))
+
+def tbkVectors : List String :=
+  (List.range 20).map fun i =>
+    let soz : TrLaw.Logic.RatTR := ⟨30 + i, 100, by decide⟩
+    let tufe : TrLaw.Logic.RatTR := ⟨40, 100, by decide⟩
+    vec ("tbk_" ++ pad2 i) "TBK6098" (toString (kiraArtisUygula 10000 soz tufe))
+
+def hrExtraVectors : List String :=
+  [ vec "hr_00" "HumanRightsTreatyBody" (toString (gc29MutlakCekirdek .yasamHakki))
+  , vec "hr_01" "HumanRightsTreatyBody" (toString (gc29MutlakCekirdek .iskenceYasagi))
+  , vec "hr_02" "HumanRightsTreatyBody" (toString (gc29MutlakCekirdek .kolelikYasagi))
+  , vec "hr_03" "HumanRightsTreatyBody" (toString (gc29MutlakCekirdek .ifadeOzgurlugu))
+  , vec "hr_04" "HumanRightsTreatyBody" (sinifStr (gc29OhalDenetimi .ifadeOzgurlugu true true false false).sinif)
+  , vec "hr_05" "HumanRightsTreatyBody" (sinifStr (gc29OhalDenetimi .ifadeOzgurlugu true true true false).sinif)
+  , vec "hr_06" "HumanRightsTreatyBody" (sinifStr (gc29OhalDenetimi .adilYargilanma true true false false).sinif)
+  , vec "hr_07" "HumanRightsTreatyBody" (sinifStr (gc32AdilYargilanma false false false).sinif)
+  , vec "hr_08" "HumanRightsTreatyBody" (sinifStr (gc32AdilYargilanma true true false).sinif)
+  , vec "hr_09" "HumanRightsTreatyBody" (sinifStr (gc32AdilYargilanma true false false).sinif)
+  , vec "hr_10" "HumanRightsTreatyBody" (sinifStr (gc34FikirOzgurlugu false true).sinif)
+  , vec "hr_11" "HumanRightsTreatyBody" (sinifStr (gc34IfadeUcluTest false true false).sinif)
+  , vec "hr_12" "HumanRightsTreatyBody" (sinifStr (gc34IfadeUcluTest true false false).sinif)
+  , vec "hr_13" "HumanRightsTreatyBody" (sinifStr (gc34IfadeUcluTest true true false).sinif)
+  , vec "hr_14" "HumanRightsTreatyBody" (sinifStr (opBireyselBasvuruKabul true false false none false).sinif)
+  , vec "hr_15" "HumanRightsTreatyBody" (sinifStr (opBireyselBasvuruKabul true true false (some true) false).sinif)
+  , vec "hr_16" "HumanRightsTreatyBody" (sinifStr (hrcTakipSuresi180Gun 180).sinif)
+  , vec "hr_17" "HumanRightsTreatyBody" (sinifStr (sonucGozlemiDegerlendir .C).sinif)
+  , vec "hr_18" "HumanRightsTreatyBody" (sinifStr (sonucGozlemiDegerlendir .D).sinif)
+  , vec "hr_19" "HumanRightsTreatyBody" (sinifStr (sonucGozlemiDegerlendir .E).sinif)
+  , vec "hr_20" "HumanRightsTreatyBody" (toString (aihsM35SureSiniriGun 20211231))
+  , vec "hr_21" "HumanRightsTreatyBody" (sinifStr (aihsM35KabulEdilebilirlik (some true) 119 20220201 false).sinif)
+  , vec "hr_22" "HumanRightsTreatyBody" (sinifStr (aihsM46IcHukukKoprusu (some true) 366).sinif)
+  , vec "hr_23" "HumanRightsTreatyBody" (toString trEnAnayasaAntlasmaUyum.length)
+  ]
+
+def ygExtraVectors : List String :=
+  [ vec "yg_09" "YargitayIctihatTMK1" (toString NormRank.yargitayIBK.level)
+  , vec "yg_10" "YargitayIctihatTMK1" (toString (decide (NormRank.overrides .anayasa .yargitayHGK)))
+  , vec "yg_11" "YargitayIctihatTMK1" (toString (decide (NormRank.overrides .yargitayCGK .olaganCBK)))
+  , vec "yg_12" "YargitayIctihatTMK1" (sinifStr (kanunBosluguDoldur (.saglandi ["k"]) (some ⟨.hgk, .ihlal ["h"], false, false⟩)).sinif)
+  , vec "yg_13" "YargitayIctihatTMK1" (sinifStr (kanunBosluguDoldur (.belirsiz .acikDoku ["a"]) (some ⟨.hgk, .saglandi ["h"], false, false⟩)).sinif)
+  , vec "yg_14" "YargitayIctihatTMK1" (sinifStr (kanunBosluguDoldur (.belirsiz .normBoslugu ["b"]) none).sinif)
+  , vec "yg_15" "YargitayIctihatTMK1" (sinifStr (kanunBosluguDoldur (.belirsiz .normBoslugu ["b"]) (some ⟨.cgk, .saglandi ["c"], false, false⟩)).sinif)
+  , vec "yg_16" "YargitayIctihatTMK1" (sinifStr (kanunBosluguDoldur (.belirsiz .normBoslugu ["b"]) (some ⟨.yibk, .saglandi ["y"], false, false⟩)).sinif)
+  , vec "yg_17" "YargitayIctihatTMK1" (toString (decide (ictihatBaglayiciligi .hgk true = .somutDirenmeBaglayici)))
+  , vec "yg_18" "YargitayIctihatTMK1" (toString (decide (ictihatBaglayiciligi .hgk false = .yolGostericiIctihat)))
+  , vec "yg_19" "YargitayIctihatTMK1" (sinifStr (direnmeKarariDenetimi .cgk true).sinif)
+  , vec "yg_20" "YargitayIctihatTMK1" (sinifStr (direnmeKarariDenetimi .cgk false).sinif)
+  , vec "yg_21" "Struct.Basic" (toString (siraliMaddeNoDuzenli [1, 2, 2, 3]))
+  , vec "yg_22" "Struct.Basic" (toString (maddeArdisikMi (List.range' 1 36)))
+  ]
+
 def main : IO Unit := do
-  let body := String.intercalate "," allVectors
+  let combined :=
+    allVectors ++ ageVectors ++ ihbarVectors ++ izinVectors ++ replayVectors ++
+    m90GridVectors ++ mirasVectors ++ hmkVectors ++ tbkVectors ++ hrExtraVectors ++ ygExtraVectors
+  let body := String.intercalate "," combined
   IO.println ("{\"vectors\":[" ++ body ++ "]}")

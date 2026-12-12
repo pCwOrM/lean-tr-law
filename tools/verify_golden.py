@@ -48,7 +48,7 @@ def py_kira_artis(eski: int, soz_num: int, tufe_num: int) -> int:
 
 
 def expected_vectors() -> Dict[str, str]:
-    return {
+    expected: Dict[str, str] = {
         "ot_01": "belirsiz",
         "ot_02": "ihlal",
         "ot_03": "catisma",
@@ -142,6 +142,89 @@ def expected_vectors() -> Dict[str, str]:
         "yg_07": "true",
         "yg_08": "ihlal",
     }
+    # age_00..age_25 (26)
+    for age in range(26):
+        after_age = 0 if age < 12 else ((36 * 1) // 2 if age < 15 else ((36 * 2) // 3 if age < 18 else 36))
+        expected[f"age_{age:02d}"] = str((after_age * 5) // 6)
+    # ihbar_00..ihbar_47 (48)
+    for m in range(48):
+        expected[f"ihbar_{m:02d}"] = str(py_ihbar(m))
+    # izin_00..izin_35 (36)
+    idx = 0
+    for s in [0, 1, 5, 6, 14, 15]:
+        for a in [17, 30, 50]:
+            for u in [False, True]:
+                expected[f"izin_{idx:02d}"] = str(py_yillik_izin(s, a, u))
+                idx += 1
+    # rep_1982..rep_2026 (45)
+    for yr in range(1982, 2027):
+        expected[f"rep_{yr}"] = "true" if yr >= 2004 else "false"
+    # m90grid_00..m90grid_15 (16)
+    idx = 0
+    for a in [True, False]:
+        for b in [True, False]:
+            for c in [True, False]:
+                for d in [True, False]:
+                    if not a:
+                        out = "ihlal"
+                    elif not b:
+                        out = "belirsiz"
+                    elif c:
+                        out = "saglandi" if d else "ihlal"
+                    else:
+                        out = "saglandi"
+                    expected[f"m90grid_{idx:02d}"] = out
+                    idx += 1
+    # miras_00..miras_19 (20)
+    sakli_vals = {"birinci": (5, 8), "ikinci": (5, 8), "ucuncu": (9, 16), "yalniz": (3, 4)}
+    idx = 0
+    for z in ["birinci", "ikinci", "ucuncu", "yalniz"]:
+        num, den = sakli_vals[z]
+        for disp in [100000, 300000, 450000, 600000, 800000]:
+            max_disp = 800000 - (800000 * num) // den
+            expected[f"miras_{idx:02d}"] = str(max(0, disp - max_disp))
+            idx += 1
+    # hmkb_00..hmkb_29 (30)
+    def py_hmk(start_day: int, term: int, recess: bool) -> int:
+        raw = start_day + term
+        def is_holiday(d: int) -> bool:
+            return (d in (1, 113, 121, 139, 196, 242, 302)) or (d % 7 in (0, 6))
+        def next_biz(d: int) -> int:
+            for k in range(15):
+                if not is_holiday(d + k):
+                    return d + k
+            return d
+        def in_recess(d: int) -> bool:
+            return 201 <= d <= 243
+        if recess and in_recess(raw):
+            return next_biz(250)
+        return next_biz(raw)
+    for i in range(30):
+        expected[f"hmkb_{i:02d}"] = str(py_hmk(210 + i, 10, True))
+    # tbk_00..tbk_19 (20)
+    for i in range(20):
+        expected[f"tbk_{i:02d}"] = str(py_kira_artis(10000, 30 + i, 40))
+    # hr_00..hr_23 (24)
+    hr_map = {
+        "hr_00": "true", "hr_01": "true", "hr_02": "true", "hr_03": "false",
+        "hr_04": "saglandi", "hr_05": "ihlal", "hr_06": "ihlal",
+        "hr_07": "ihlal", "hr_08": "ihlal", "hr_09": "saglandi",
+        "hr_10": "saglandi", "hr_11": "ihlal", "hr_12": "ihlal", "hr_13": "saglandi",
+        "hr_14": "belirsiz", "hr_15": "ihlal", "hr_16": "saglandi",
+        "hr_17": "ihlal", "hr_18": "ihlal", "hr_19": "ihlal",
+        "hr_20": "180", "hr_21": "saglandi", "hr_22": "ihlal", "hr_23": "4",
+    }
+    expected.update(hr_map)
+    # yg_09..yg_22 (14)
+    yg_map = {
+        "yg_09": "3", "yg_10": "true", "yg_11": "true",
+        "yg_12": "saglandi", "yg_13": "belirsiz", "yg_14": "belirsiz",
+        "yg_15": "saglandi", "yg_16": "saglandi", "yg_17": "true",
+        "yg_18": "true", "yg_19": "saglandi", "yg_20": "ihlal",
+        "yg_21": "false", "yg_22": "true",
+    }
+    expected.update(yg_map)
+    return expected
 
 
 def verify_golden_vectors() -> Dict[str, Any]:

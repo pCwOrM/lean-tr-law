@@ -1,7 +1,7 @@
 {
   "repo": "pCwOrM/lean-tr-law",
-  "total_theorems": 390,
-  "original_trlaw_theorems": 315,
+  "total_theorems": 396,
+  "original_trlaw_theorems": 321,
   "adapted_kernel_theorems": 75,
   "theorems": [
     {
@@ -674,6 +674,20 @@
       "module": "TrLaw.Acts.HumanRightsTreatyBody",
       "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
       "line": 352,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tr_en_cift_dilli_eslesme_bos_degil",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 372,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tr_en_cift_dilli_uyum_tam",
+      "module": "TrLaw.Acts.HumanRightsTreatyBody",
+      "file": "TrLaw/Acts/HumanRightsTreatyBody.lean",
+      "line": 375,
       "origin": "original_trlaw"
     },
     {
@@ -2732,6 +2746,34 @@
       "module": "TrLaw.Struct.Basic",
       "file": "TrLaw/Struct/Basic.lean",
       "line": 156,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "sirali_madde_duzenli_gecer",
+      "module": "TrLaw.Struct.Basic",
+      "file": "TrLaw/Struct/Basic.lean",
+      "line": 173,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "tekrarli_madde_yakalanir",
+      "module": "TrLaw.Struct.Basic",
+      "file": "TrLaw/Struct/Basic.lean",
+      "line": 176,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "atlamali_madde_ardisik_degil",
+      "module": "TrLaw.Struct.Basic",
+      "file": "TrLaw/Struct/Basic.lean",
+      "line": 180,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kvkk_36_madde_ardisik",
+      "module": "TrLaw.Struct.Basic",
+      "file": "TrLaw/Struct/Basic.lean",
+      "line": 183,
       "origin": "original_trlaw"
     }
   ]

@@ -169,4 +169,29 @@ theorem Atif.tum_saglam {xs : List Atif} (h : xs.all Atif.gecerli = true) :
   intro a ha
   exact Atif.gecerli_saglam (List.all_eq_true.1 h a ha)
 
+/-- Strictly increasing statutory article numbering check (detects duplicates and out-of-order articles). -/
+def siraliMaddeNoDuzenli : List Nat → Bool
+  | [] => true
+  | [_] => true
+  | a :: b :: rest => (a < b) && siraliMaddeNoDuzenli (b :: rest)
+
+/-- Consecutive article numbering check (detects skipped/missing article numbers). -/
+def maddeArdisikMi : List Nat → Bool
+  | [] => true
+  | [_] => true
+  | a :: b :: rest => (a + 1 == b) && maddeArdisikMi (b :: rest)
+
+theorem sirali_madde_duzenli_gecer :
+    siraliMaddeNoDuzenli [1, 2, 3, 4, 5] = true := by decide
+
+theorem tekrarli_madde_yakalanir (n : Nat) :
+    siraliMaddeNoDuzenli [n, n] = false := by
+  simp [siraliMaddeNoDuzenli]
+
+theorem atlamali_madde_ardisik_degil :
+    maddeArdisikMi [1, 3] = false := by decide
+
+theorem kvkk_36_madde_ardisik :
+    maddeArdisikMi (List.range' 1 36) = true := by decide
+
 end TrLaw.Struct

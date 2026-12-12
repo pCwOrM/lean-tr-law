@@ -248,6 +248,8 @@ def audit_lean_files(run_expensive_checks: bool = True) -> Dict[str, Any]:
             "defeasibility",
             "conflicts",
             "proved-vs-read",
+            "numbering",
+            "multilingual",
         ],
         "per_file_theorems": per_file,
         "corpus_sha256": hasher.hexdigest(),

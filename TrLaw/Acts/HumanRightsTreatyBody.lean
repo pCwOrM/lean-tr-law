@@ -371,4 +371,25 @@ theorem aihs_m46_365_gun_asimi_ihlal (g : Nat) (hg : 365 < g) :
   have hnot : ¬ (g ≤ 365) := Nat.not_le.2 hg
   simp [aihsM46IcHukukKoprusu, hnot, Hukum.sinif]
 
+/-! ## 6. Bilingual TR <-> EN Constitutional & Treaty Concordance (`multilingual`) -/
+
+structure CiftDilliNormEslesmesi where
+  trMadde : String
+  enTreaty : String
+  ortakDokunulmaz : Bool
+  deriving DecidableEq, Repr, Inhabited
+
+def trEnAnayasaAntlasmaUyum : List CiftDilliNormEslesmesi :=
+  [ ⟨"1982 Anayasası m.15/2", "ECHR Art. 15(2) / ICCPR Art. 4(2)", true⟩
+  , ⟨"1982 Anayasası m.90/5", "ECHR Art. 46(1)", true⟩
+  , ⟨"1982 Anayasası m.148/3", "ECHR Art. 35(1)", false⟩
+  , ⟨"1982 Anayasası m.26", "ECHR Art. 10 / ICCPR GC No. 34", false⟩
+  ]
+
+theorem tr_en_cift_dilli_eslesme_bos_degil :
+    trEnAnayasaAntlasmaUyum.length = 4 := by decide
+
+theorem tr_en_cift_dilli_uyum_tam :
+    trEnAnayasaAntlasmaUyum.all (fun x => !x.trMadde.isEmpty && !x.enTreaty.isEmpty) = true := by decide
+
 end TrLaw.Acts.HumanRightsTreatyBody

@@ -10,7 +10,7 @@
 <div class="wrap">
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.3.2 · Route A+B+C</span></a>
+      <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.3.3 · Route A+B+C</span></a>
       <button class="menu-toggle" id="menuToggleBtn" aria-expanded="false" onclick="toggleMobileMenu()">Menü</button>
       <nav class="nav-links" id="portalNavLinks">
         <a class="btn primary active-page" href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a>
@@ -40,19 +40,19 @@
 
   <section class="kpi-row">
     <div class="kpi">
-      <div class="val" id="kpiThms">390</div>
-      <div class="lbl" id="lblThms" data-tr="315 Özgün TR + 75 CC0 (0 sorry)" data-en="315 Original TR + 75 CC0 (0 sorry)">315 Özgün TR + 75 CC0 (0 sorry)</div>
+      <div class="val" id="kpiThms">396</div>
+      <div class="lbl" id="lblThms" data-tr="321 Özgün TR + 75 CC0 (0 sorry)" data-en="321 Original TR + 75 CC0 (0 sorry)">321 Özgün TR + 75 CC0 (0 sorry)</div>
     </div>
     <div class="kpi teal">
       <div class="val" id="kpiFiles">36</div>
       <div class="lbl" id="lblFiles" data-tr="Derlenen Lean 4 Modülü (Sıfır Mathlib)" data-en="Lean 4 Modules (Zero Mathlib)">Derlenen Lean 4 Modülü (Sıfır Mathlib)</div>
     </div>
     <div class="kpi">
-      <div class="val" id="kpiAxioms">86 / 86</div>
+      <div class="val" id="kpiAxioms">393 / 393</div>
       <div class="lbl" id="lblAxioms" data-tr="Standart Aksiyom Denetimi (#print axioms)" data-en="Standard Axiom Audit (#print axioms)">Standart Aksiyom Denetimi (#print axioms)</div>
     </div>
     <div class="kpi teal">
-      <div class="val" id="kpiNC">24/24 · 92/92</div>
+      <div class="val" id="kpiNC">25/25 · 365/365</div>
       <div class="lbl" id="lblNC" data-tr="Negatif Kontrol &amp; Altın Vektör" data-en="Negative Controls &amp; Golden Parity">Negatif Kontrol &amp; Altın Vektör</div>
     </div>
     <div class="kpi">
@@ -60,7 +60,7 @@
       <div class="lbl" id="lblAnchors" data-tr="Resmî Kaynak SHA-256 Çıpası" data-en="Official Source SHA-256 Anchors">Resmî Kaynak SHA-256 Çıpası</div>
     </div>
     <div class="kpi teal">
-      <div class="val" id="kpiSha">2cfcd1fc</div>
+      <div class="val" id="kpiSha">495788ca</div>
       <div class="lbl" id="lblSha" data-tr="Külliyat SHA-256 Mührü" data-en="Corpus SHA-256 Seal">Külliyat SHA-256 Mührü</div>
     </div>
   </section>
@@ -275,7 +275,7 @@
   <!-- TAB 3: LIVE THEOREM EXPLORER -->
   <section id="tabCatalog" class="tab-panel">
     <div class="card">
-      <h2><span data-tr="Canlı Lean 4 Teorem Gezgini" data-en="Live Lean 4 Theorem Explorer">Canlı Lean 4 Teorem Gezgini</span> (<span id="thmCountLbl">390</span>)</h2>
+      <h2><span data-tr="Canlı Lean 4 Teorem Gezgini" data-en="Live Lean 4 Theorem Explorer">Canlı Lean 4 Teorem Gezgini</span> (<span id="thmCountLbl">396</span>)</h2>
       <p class="desc" data-tr="Doğrudan docs/theorem_catalog.json üzerinden tüm çekirdek onaylı teoremler içinde arayın ve GitHub satırına gidin." data-en="Search across all kernel-verified theorems from docs/theorem_catalog.json and jump to exact GitHub lines.">Doğrudan <code>docs/theorem_catalog.json</code> üzerinden tüm çekirdek onaylı teoremler içinde arayın ve GitHub satırına gidin.</p>
       <div class="grid-2">
         <div>
@@ -315,8 +315,8 @@
   <section id="tabAudit" class="tab-panel">
     <div class="card">
       <h2 data-tr="Çapraz Doğrulama &amp; Negatif Kontroller" data-en="Differential Parity &amp; Negative Controls">Çapraz Doğrulama &amp; Negatif Kontroller</h2>
-      <p class="desc" id="goldenSummaryLbl">92 / 92 Altın Vektör Birebir Eşleşti</p>
-      <p class="desc" data-tr="24 / 24 kasıtlı yanlış iddia (NegativeControls/NC01..NC24) Lean 4 çekirdeği tarafından reddedilir." data-en="24 / 24 deliberately false legal claims (NegativeControls/NC01..NC24) are rejected by the Lean 4 kernel.">24 / 24 kasıtlı yanlış iddia (<code>NegativeControls/NC01..NC24</code>) Lean 4 çekirdeği tarafından reddedilir.</p>
+      <p class="desc" id="goldenSummaryLbl">365 / 365 Altın Vektör Birebir Eşleşti</p>
+      <p class="desc" data-tr="25 / 25 kasıtlı yanlış iddia (NegativeControls/NC01..NC25) Lean 4 çekirdeği tarafından reddedilir." data-en="25 / 25 deliberately false legal claims (NegativeControls/NC01..NC25) are rejected by the Lean 4 kernel.">25 / 25 kasıtlı yanlış iddia (<code>NegativeControls/NC01..NC25</code>) Lean 4 çekirdeği tarafından reddedilir.</p>
     </div>
     <div class="card">
       <h2 data-tr="Resmî Mevzuat SHA-256 Kaynak Çıpaları (FSEK m.31)" data-en="Official Legislative SHA-256 Source Anchors (FSEK Art. 31)">Resmî Mevzuat SHA-256 Kaynak Çıpaları (FSEK m.31)</h2>
@@ -333,8 +333,8 @@
   <section id="tabPedigree" class="tab-panel">
     <div class="card">
       <h2 data-tr="WERR / Dagli Lab Lean 4 Bilim ve Hukuk Pedigrisi" data-en="WERR / Dagli Lab Lean 4 Science &amp; Law Pedigree">WERR / Dagli Lab Lean 4 Bilim ve Hukuk Pedigrisi</h2>
-      <p class="desc" data-tr="lean-tr-law, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A8^3, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde 2.988 aranabilir 0-sorry teorem barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır." data-en="lean-tr-law is the legal verification pillar of the WERR Lean 4 ecosystem spanning 15 original packages and 4 external axiom-free libraries totaling 2,988 searchable 0-sorry theorems.">
-        <code>lean-tr-law</code>, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A₈³, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde <strong>2.988 aranabilir 0-sorry teorem</strong> barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır.
+      <p class="desc" data-tr="lean-tr-law, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A8^3, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde 2.994 aranabilir 0-sorry teorem barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır." data-en="lean-tr-law is the legal verification pillar of the WERR Lean 4 ecosystem spanning 15 original packages and 4 external axiom-free libraries totaling 2,994 searchable 0-sorry theorems.">
+        <code>lean-tr-law</code>, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A₈³, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde <strong>2.994 aranabilir 0-sorry teorem</strong> barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır.
       </p>
     </div>
     <div class="card">
