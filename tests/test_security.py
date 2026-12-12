@@ -55,8 +55,14 @@ def test_no_secrets_committed() -> None:
         ("google_api_key", re.compile("AIza" + r"[0-9A-Za-z_-]{35}")),
         ("openrouter_key", re.compile("sk-or-v1-" + r"[0-9a-fA-F]{16,}")),
         ("github_token", re.compile("(ghp_|github_pat_)" + r"[0-9A-Za-z_]{16,}")),
+        ("hf_token", re.compile("hf_" + r"[0-9A-Za-z]{20,}")),
+        ("aws_key", re.compile("AKIA" + r"[0-9A-Z]{16}")),
         ("private_key", re.compile("-----BEGIN " + r"[A-Z ]*PRIVATE KEY-----")),
-        ("recaptcha_key_literal", re.compile("6LdP-" + r"[0-9A-Za-z_-]{10,}")),
+        ("recaptcha_key", re.compile(r"\b6L" + r"[0-9A-Za-z_-]{38}\b")),
+        ("jwt_token", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\." + r"[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b")),
+        ("edu_email", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]*\.edu" + r"(?:\.[a-z]{2})?", re.IGNORECASE)),
+        ("local_user_path", re.compile(r"[A-Za-z]:[/\\]Users" + r"[/\\][^/\\\s\"'<>]+", re.IGNORECASE)),
+        ("private_repo_or_vault", re.compile("erdos30-" + "sidon-publications|private_" + "vault", re.IGNORECASE)),
     ]
     skip_dirs = {".git", ".lake", "__pycache__", ".pytest_cache", "node_modules"}
     text_exts = {".py", ".js", ".html", ".css", ".json", ".md", ".lean", ".toml", ".yml", ".yaml", ".txt", ".cff"}
