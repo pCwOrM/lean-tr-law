@@ -307,7 +307,9 @@ def test_all_subpages_interactive_links_copy_and_i18n(portal_url: str) -> None:
         copy_btns = page.locator("button.copy-btn")
         assert copy_btns.count() >= 2
         copy_btns.first.click()
-        assert copy_btns.first.inner_text().strip() in ("Kopyalandı", "Hazır", "Copied", "Ready")
+        page.wait_for_function(
+            "() => ['Kopyalandı','Hazır','Copied','Ready'].includes(document.querySelector('button.copy-btn')?.textContent?.trim())"
+        )
 
         # 3) TR/EN toggle on all 4 subpages + restore to TR
         for sub in ["kilavuz.html", "teknoloji.html", "halk-dili.html", "ecosystem.html"]:

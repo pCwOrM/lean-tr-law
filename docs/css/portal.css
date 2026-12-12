@@ -56,14 +56,16 @@ body {
 }
 
 .brand {
-  font-size: 1.32rem;
+  font-size: clamp(1.05rem, 4vw, 1.32rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   text-decoration: none;
   color: var(--ink);
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  max-width: calc(100% - 88px);
 }
 .brand span.accent { color: var(--gold); }
 .brand span.ver { font-size: 0.75rem; color: var(--teal); font-weight: 600; }
@@ -397,8 +399,9 @@ code { background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px;
 .status-pill.gold { border-color: rgba(229,183,99,0.45); background: rgba(229,183,99,0.12); color: var(--gold); }
 .status-pill.teal { border-color: rgba(94,234,212,0.45); background: rgba(94,234,212,0.10); color: var(--teal); }
 
-.card { transition: border-color 0.18s ease, transform 0.18s ease; }
+.card { transition: border-color 0.18s ease, transform 0.18s ease; overflow-wrap: anywhere; }
 .card:hover { border-color: rgba(229,183,99,0.38); }
+.tab-btn { min-height: 40px; }
 
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
   outline: 2px solid var(--gold);
