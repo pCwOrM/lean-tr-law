@@ -369,6 +369,17 @@ on standard Lean 4 foundations (`propext`, `Classical.choice`, `Quot.sound`) or 
 #print axioms TrLaw.Logic.Hukum.birlestir_idem
 #print axioms TrLaw.Logic.Hukum.ve_belirsiz_sebep_comm
 #print axioms TrLaw.Logic.Hukum.veya_belirsiz_sebep_comm
+#print axioms TrLaw.Logic.Hukum.yorumUzayi_yalniz_hukumle_birlesmez
+#print axioms TrLaw.Logic.YorumOzeti.birlestir_bos_sol
+#print axioms TrLaw.Logic.YorumOzeti.birlestir_bos_sag
+#print axioms TrLaw.Logic.YorumOzeti.birlestir_assoc
+#print axioms TrLaw.Logic.YorumOzeti.birlestir_comm
+#print axioms TrLaw.Logic.YorumOzeti.birlestir_idem
+#print axioms TrLaw.Logic.YorumOzeti.ozetle_append
+#print axioms TrLaw.Logic.YorumOzeti.ozetle_hukmeDonustur_coklu_esit
+#print axioms TrLaw.Logic.YorumOzeti.ozetle_hukmeDonustur_sinif_denk
+#print axioms TrLaw.Logic.YorumOzeti.ozetle_hukmeDonustur_sebep_denk
+#print axioms TrLaw.Logic.YorumOzeti.shasta_batch_ornek_cozumu
 #print axioms TrLaw.Logic.Readings.grade_trichotomy
 #print axioms TrLaw.Logic.Readings.genuine_not_drafting
 #print axioms TrLaw.Logic.Readings.sound_not_genuine

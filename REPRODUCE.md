@@ -11,7 +11,7 @@
 lake build
 lake build trlaw_eval
 
-# 2. Verify all public theorems with #print axioms (422/422 unique public checks)
+# 2. Verify all public theorems with #print axioms (433/433 unique public checks)
 lake env lean TrLaw/Verify.lean
 
 # 3. Run the deterministic audit gate:

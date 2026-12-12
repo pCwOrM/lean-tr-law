@@ -4,7 +4,7 @@
 
 [![Lisans: Apache-2.0](https://img.shields.io/badge/Lisans-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Sıfır_Mathlib)-purple.svg)](lean-toolchain)
-[![Doğrulanmış Teorem: 424](https://img.shields.io/badge/Doğrulanmış_Teorem-424_(349_Özgün_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
+[![Doğrulanmış Teorem: 443](https://img.shields.io/badge/Doğrulanmış_Teorem-443_(368_Özgün_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
 [![Kapsam: Lean Neyi Kanıtlar](https://img.shields.io/badge/Kapsam-Lean_Neyi_Kanıtlar-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
 [![Negatif Kontrol: 27/27](https://img.shields.io/badge/Negatif_Kontrol-27%2F27_Reddedildi-10b981.svg)](NegativeControls)
 [![Canlı Portal](https://img.shields.io/badge/GitHub_Pages-Etkileşimli_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
@@ -36,7 +36,7 @@ python -m pytest tests -v
 
 **Gözlemlenen Çıktı (`tools/lean_audit.py`):**
 ```text
-Files: 38 | Total: 424 (349 original TR + 75 adapted CC0) | Axiom checks: 422 | NegControls: 27/27 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
+Files: 38 | Total: 443 (368 original TR + 75 adapted CC0) | Axiom checks: 433 | NegControls: 27/27 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
 ```
 
 ---
@@ -48,10 +48,10 @@ Files: 38 | Total: 424 (349 original TR + 75 adapted CC0) | Axiom checks: 422 | 
    - `Hierarchy.lean`: 6 kademeli Kelsen Türk Normlar Hiyerarşisi (`Anayasa > AY m.90/5 > Kanun / OHAL CBK > Olağan CBK > Yönetmelik > Tebliğ`).
    - `AYM.lean`: Anayasa Mahkemesi m.153/3 ertelemeli iptal zaman motoru (`<= 366` gün); açık kanun boşluğu (`Gap`) tanığı ve onarım ispatları.
    - `DeonticTR.lean`: 5 Türkçe kanuni istisna/karine operatörü (`saklı kalmak kaydıyla`, `bakılmaksızın`, `aksine hüküm bulunmadıkça`, `istisna`, `sayılır`) ve sıfır-float kesin rasyonel kesirler (`RatTR`).
-   - `OpenTexture.lean`: 4-değerli kanıt-taşıyan hüküm tipi (`saglandi`, `ihlal`, `belirsiz (.acikDoku | .eksikOlgu | .normBoslugu)`, `catisma`) ve sonlu yorum uzayı değerlendiricisi (`yorumUzayiDegerlendir`).
+   - `OpenTexture.lean`: 4-değerli kanıt-taşıyan hüküm tipi (`saglandi`, `ihlal`, `belirsiz`, `catisma`), sonlu yorum uzayı değerlendiricisi (`yorumUzayiDegerlendir`), Shasta'nın Myhill-Nerode bileşimsizlik teoremi (`yorumUzayi_yalniz_hukumle_birlesmez`) ve parça-parça akış/paralel birleştirme için sabit-depolamalı O(1) 6-bit `YorumOzeti` kafes-monoid homomorfizması.
    - `AlgebraicLaw.lean`: 6-katmanlı Kelsen hiyerarşisinin katı kısmi sıralaması, kesin `RatTR` denklik/sıralama cebiri, formal Galois bağlantısı (`galois_baglantisi`), WERR `Z/9Z` asal ideal kapalılığı ve genel 4-basamaklı kademeli monotonluk.
    - `Struct/Basic.lean`: `idx : Option Nat` pozisyon tanığıyla O(1) atıf doğrulama (`Atif.tum_saglam`).
-3. El Yazması Kanun, Antlaşma Organı ve Külliyat Denetimi Modülleri (`TrLaw/Acts/` ve `TrLaw/Corpus/`, Çekirdek Uzantılarla Birlikte `349` Özgün TR Teoremi):
+3. El Yazması Kanun, Antlaşma Organı ve Külliyat Denetimi Modülleri (`TrLaw/Acts/` ve `TrLaw/Corpus/`, Çekirdek Uzantılarla Birlikte `368` Özgün TR Teoremi):
    - `HumanRightsTreatyBody.lean`: BM İnsan Hakları Komitesi Genel Yorumları (`GC No. 29`, `GC No. 32`, `GC No. 34` mutlak m.19/1 kanaat hakkı), Bireysel Başvuru Görüşleri (`OP-ICCPR m.5` + 180 günlük takip + bağlayıcılık ayrımı), Sonuç Gözlemleri (`ICCPR m.40` takip notları `A`–`E`) ve AİHS çok-maddeli köprüleri (`m.35` Protokol 15 ile 180->120 gün daralması, `m.8–11` ile `GC No. 34` izomorfizmi, rejimler arası derdestlik dışlaması ve `m.46` -> `CMK m.311/1-f` / `HMK m.375/1-i` 365 günlük yargılamanın yenilenmesi köprüsü) için seçilmiş kuralların el yazması Lean 4 modelleri.
    - `Anayasa1982.lean`: m.11, m.90/5, m.104/17, m.153/3 hiyerarşi ve 270 günlük AYM erteleme boşluğu/onarım ispatları.
    - `AnayasaM90AIHS.lean`: AY m.90/5 temel hak antlaşmalarının kanunlara üstünlüğü, AY m.15/2 × AİHS m.15/2 × ICCPR m.4/2 dokunulmaz çekirdek haklar örtüşmesi, AY m.148/3 30 günlük bireysel başvuru değerlendiricisi ve 16 hücreli parametrik yorum uzayı.
@@ -109,5 +109,5 @@ Bu çalışmanın veri, dil modeli, kıyaslama ve biçimsel hukuk mantığı tem
 - **[lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) (`CC0-1.0`):** `TrLaw/Logic/` altındaki 13 dosyalık evrensel soyut hukuk mantığı çekirdeği (`75` uyarlanmış `0 sorry` teorem) için.
 - **[richardsondx/lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (`MIT`):** Kayan noktasız kesin rasyonel kesir (`num/den`) ve birebir resmi metin alıntısı doğrulama desenleri için.
 - **[mfurkanakinci/lean-turkish-law](https://github.com/mfurkanakinci/lean-turkish-law) (`MIT`):** Negatif kontroller, kaynak SHA-256 çıpaları ve sınırlı dört değerli açık doku sınırları alanındaki açık bilim kıyaslama pratikleri için.
-- **Shasta ([`@promptitative`](https://x.com/promptitative/status/2131593408133112274)):** `TrLaw/Logic/OpenTexture.lean` içindeki `yorumUzayiDegerlendir` fonksiyonunda tekil okuma `BelirsizlikSebebi` silinmesini tespit edip `| [r] => eval r` düzeltmesini önerdiği topluluk kod incelemesi için.
+- **Shasta ([`@promptitative`](https://x.com/promptitative/status/2131593408133112274) ve [parça birleştirme kanıtı](https://x.com/promptitative/status/2131744352619855907)):** (a) `yorumUzayiDegerlendir` tekil okuma `BelirsizlikSebebi` silinmesini (`| [r] => eval r`) ve (b) 4-değerli son hükümlerin tek başına parça-parça birleştirilemeyeceğini kanıtlayarak `yorumUzayi_yalniz_hukumle_birlesmez` + O(1) 6-bit `YorumOzeti` monoid homomorfizmasına ilham verdiği topluluk kod incelemeleri için.
 - **Łukasz Szoszkiewicz ([`@lszoszk`](https://github.com/pCwOrM/lean-tr-law/issues/1), Adam Mickiewicz Üniversitesi):** Issue #1 kapsamında `TrLaw/Corpus/TreatyAudit.lean` içindeki UNTS Vol. 999 çekince sızması ile m.4(2) parantez kesintisini tespit ettiği ve kaynak-madde metin topraklamasını önerdiği (v0.4.1'de çift yönlü çekirdek doğrulaması ve `NC26`–`NC27` ile uygulanan) hakem incelemesi için.

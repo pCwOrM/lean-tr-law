@@ -1,7 +1,7 @@
 {
   "repo": "pCwOrM/lean-tr-law",
-  "total_theorems": 424,
-  "original_trlaw_theorems": 349,
+  "total_theorems": 443,
+  "original_trlaw_theorems": 368,
   "adapted_kernel_theorems": 75,
   "theorems": [
     {
@@ -2676,6 +2676,139 @@
       "module": "TrLaw.Logic.OpenTexture",
       "file": "TrLaw/Logic/OpenTexture.lean",
       "line": 230,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yorumUzayi_yalniz_hukumle_birlesmez",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 235,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birlestir_bos_sol",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 308,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birlestir_bos_sag",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 311,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birlestir_assoc",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 314,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birlestir_comm",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 319,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "birlestir_idem",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 324,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_append",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 329,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_varSaglandi",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 338,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_varIhlal",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 349,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_varCatisma",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 360,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_varAcikDoku",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 371,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_varEksikOlgu",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 383,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_varBelirsiz_iff",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 395,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_nonempty_flag",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 409,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hukmeDonustur_eq_multi_branch",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 418,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_hukmeDonustur_coklu_esit",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 436,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_hukmeDonustur_sinif_denk",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 451,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ozetle_hukmeDonustur_sebep_denk",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 466,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "shasta_batch_ornek_cozumu",
+      "module": "TrLaw.Logic.OpenTexture",
+      "file": "TrLaw/Logic/OpenTexture.lean",
+      "line": 481,
       "origin": "original_trlaw"
     },
     {

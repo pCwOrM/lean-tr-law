@@ -258,6 +258,275 @@ theorem veya_belirsiz_sebep_comm (s1 s2 : BelirsizlikSebebi) (g1 g2 g3 g4 : List
     (Hukum.veya (.belirsiz s2 g3) (.belirsiz s1 g4)).sebep := by
   cases s1 <;> cases s2 <;> rfl
 
+/-! ## Compositional Batch Evaluation: Shasta's Non-Compositionality Theorem & 6-Bit `YorumOzeti` Monoid
+
+Peer-review credit: Shasta (`@promptitative`,
+https://x.com/promptitative/status/2131744352619855907) proved that projected 4-valued
+verdicts alone cannot compose batches because `[saglandi, eksikOlgu]` and
+`[ihlal, eksikOlgu]` collapse to the same verdict while appending `[ihlal]` turns only
+the first into `catisma`. Below we formalize that universal impossibility (`¬ ∃ merge`)
+and resolve it via a minimal constant-storage O(1) 6-bit commutative idempotent monoid
+(`YorumOzeti`) that is an exact monoid homomorphism over list concatenation (`++`) and
+agrees with `yorumUzayiDegerlendir` on both `.sinif` and `.sebep` for every reading list. -/
+
+/-- Shasta's Myhill-Nerode non-compositionality theorem (`@promptitative`):
+no binary merge over projected 4-valued `Hukum` verdicts can compose arbitrary batches. -/
+theorem yorumUzayi_yalniz_hukumle_birlesmez :
+    ¬ ∃ (merge : Hukum → Hukum → Hukum),
+      ∀ (xs ys : List Hukum),
+        (yorumUzayiDegerlendir (xs ++ ys) id).sinif =
+        (merge (yorumUzayiDegerlendir xs id) (yorumUzayiDegerlendir ys id)).sinif := by
+  intro ⟨merge, hmerge⟩
+  let b1 : List Hukum := [.saglandi ["ok"], .belirsiz .eksikOlgu ["m"]]
+  let b2 : List Hukum := [.ihlal ["no"], .belirsiz .eksikOlgu ["m"]]
+  let tail : List Hukum := [.ihlal ["no2"]]
+  have h_eq : yorumUzayiDegerlendir b1 id = yorumUzayiDegerlendir b2 id := by decide
+  have h1 := hmerge b1 tail
+  have h2 := hmerge b2 tail
+  rw [h_eq] at h1
+  have h_same : (yorumUzayiDegerlendir (b1 ++ tail) id).sinif =
+                (yorumUzayiDegerlendir (b2 ++ tail) id).sinif := h1.trans h2.symm
+  have h_diff : (yorumUzayiDegerlendir (b1 ++ tail) id).sinif ≠
+                (yorumUzayiDegerlendir (b2 ++ tail) id).sinif := by decide
+  exact h_diff h_same
+
 end Hukum
+
+/-- Minimal constant-storage O(1) (6-bit) sufficient-statistic monoid for linear-time
+streaming and parallel batch composition of legal reading spaces without information loss. -/
+structure YorumOzeti where
+  varSaglandi    : Bool := false
+  varIhlal       : Bool := false
+  varCatisma     : Bool := false
+  varAcikDoku    : Bool := false
+  varEksikOlgu   : Bool := false
+  varNormBoslugu : Bool := false
+  deriving DecidableEq, Repr, Inhabited
+
+namespace YorumOzeti
+
+def bos : YorumOzeti := {}
+
+def tek : Hukum → YorumOzeti
+  | .saglandi _               => { varSaglandi := true }
+  | .ihlal _                  => { varIhlal := true }
+  | .catisma _                => { varCatisma := true }
+  | .belirsiz .acikDoku _     => { varAcikDoku := true }
+  | .belirsiz .eksikOlgu _    => { varEksikOlgu := true }
+  | .belirsiz .normBoslugu _  => { varNormBoslugu := true }
+
+def birlestir (a b : YorumOzeti) : YorumOzeti :=
+  { varSaglandi    := a.varSaglandi    || b.varSaglandi
+  , varIhlal       := a.varIhlal       || b.varIhlal
+  , varCatisma     := a.varCatisma     || b.varCatisma
+  , varAcikDoku    := a.varAcikDoku    || b.varAcikDoku
+  , varEksikOlgu   := a.varEksikOlgu   || b.varEksikOlgu
+  , varNormBoslugu := a.varNormBoslugu || b.varNormBoslugu }
+
+def ozetle {R : Type} (yorumlar : List R) (eval : R → Hukum) : YorumOzeti :=
+  yorumlar.foldr (fun r acc => (tek (eval r)).birlestir acc) bos
+
+def hukmeDonustur (o : YorumOzeti) : Hukum :=
+  if o.varCatisma || (o.varSaglandi && o.varIhlal) then
+    .catisma ["Yorumlar arasında doğrudan hüküm çatışması"]
+  else if o.varAcikDoku then
+    .belirsiz .acikDoku ["En az bir kabul edilebilir yorum açık dokuya bağlı"]
+  else if o.varEksikOlgu then
+    .belirsiz .eksikOlgu ["En az bir kabul edilebilir yorumda eksik olgu var"]
+  else if o.varNormBoslugu then
+    .belirsiz .normBoslugu ["En az bir kabul edilebilir yorumda norm boşluğu var"]
+  else if o.varIhlal then
+    .ihlal ["Tüm kabul edilebilir yorumlarda ihlal"]
+  else if o.varSaglandi then
+    .saglandi ["Tüm kabul edilebilir yorumlarda sağlandı"]
+  else
+    .belirsiz .normBoslugu ["Yorum uzayı boş"]
+
+theorem birlestir_bos_sol (a : YorumOzeti) : bos.birlestir a = a := by
+  cases a; simp [bos, birlestir]
+
+theorem birlestir_bos_sag (a : YorumOzeti) : a.birlestir bos = a := by
+  cases a; simp [bos, birlestir]
+
+theorem birlestir_assoc (a b c : YorumOzeti) :
+    (a.birlestir b).birlestir c = a.birlestir (b.birlestir c) := by
+  cases a; cases b; cases c
+  simp [birlestir, Bool.or_assoc]
+
+theorem birlestir_comm (a b : YorumOzeti) :
+    a.birlestir b = b.birlestir a := by
+  cases a; cases b
+  simp [birlestir, Bool.or_comm]
+
+theorem birlestir_idem (a : YorumOzeti) :
+    a.birlestir a = a := by
+  cases a
+  simp [birlestir]
+
+/-- Exact monoid homomorphism: streaming/parallel batch merging preserves the full summary. -/
+theorem ozetle_append {R : Type} (xs ys : List R) (eval : R → Hukum) :
+    ozetle (xs ++ ys) eval = (ozetle xs eval).birlestir (ozetle ys eval) := by
+  induction xs with
+  | nil => simp [ozetle, birlestir_bos_sol]
+  | cons x xs ih =>
+    simp only [List.cons_append, ozetle, List.foldr_cons] at ih ⊢
+    rw [ih, birlestir_assoc]
+
+private theorem ozetle_varSaglandi {R : Type} (xs : List R) (eval : R → Hukum) :
+    (ozetle xs eval).varSaglandi = (xs.map eval).any (fun v => v.sinif == .saglandi) := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [ozetle, List.foldr_cons, birlestir, List.map_cons, List.any_cons] at ih ⊢
+    rw [ih]
+    cases eval x with
+    | belirsiz s _ => cases s <;> simp [tek, Hukum.sinif]
+    | _ => simp [tek, Hukum.sinif]
+
+private theorem ozetle_varIhlal {R : Type} (xs : List R) (eval : R → Hukum) :
+    (ozetle xs eval).varIhlal = (xs.map eval).any (fun v => v.sinif == .ihlal) := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [ozetle, List.foldr_cons, birlestir, List.map_cons, List.any_cons] at ih ⊢
+    rw [ih]
+    cases eval x with
+    | belirsiz s _ => cases s <;> simp [tek, Hukum.sinif]
+    | _ => simp [tek, Hukum.sinif]
+
+private theorem ozetle_varCatisma {R : Type} (xs : List R) (eval : R → Hukum) :
+    (ozetle xs eval).varCatisma = (xs.map eval).any (fun v => v.sinif == .catisma) := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [ozetle, List.foldr_cons, birlestir, List.map_cons, List.any_cons] at ih ⊢
+    rw [ih]
+    cases eval x with
+    | belirsiz s _ => cases s <;> simp [tek, Hukum.sinif]
+    | _ => simp [tek, Hukum.sinif]
+
+private theorem ozetle_varAcikDoku {R : Type} (xs : List R) (eval : R → Hukum) :
+    (ozetle xs eval).varAcikDoku =
+      (xs.map eval).any (fun v => match v with | .belirsiz .acikDoku _ => true | _ => false) := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [ozetle, List.foldr_cons, birlestir, List.map_cons, List.any_cons] at ih ⊢
+    rw [ih]
+    cases eval x with
+    | belirsiz s _ => cases s <;> simp [tek]
+    | _ => simp [tek]
+
+private theorem ozetle_varEksikOlgu {R : Type} (xs : List R) (eval : R → Hukum) :
+    (ozetle xs eval).varEksikOlgu =
+      (xs.map eval).any (fun v => match v with | .belirsiz .eksikOlgu _ => true | _ => false) := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [ozetle, List.foldr_cons, birlestir, List.map_cons, List.any_cons] at ih ⊢
+    rw [ih]
+    cases eval x with
+    | belirsiz s _ => cases s <;> simp [tek]
+    | _ => simp [tek]
+
+private theorem ozetle_varBelirsiz_iff {R : Type} (xs : List R) (eval : R → Hukum) :
+    ((ozetle xs eval).varAcikDoku || (ozetle xs eval).varEksikOlgu || (ozetle xs eval).varNormBoslugu) =
+      (xs.map eval).any (fun v => v.sinif == .belirsiz) := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [ozetle, List.foldr_cons, birlestir, List.map_cons, List.any_cons] at ih ⊢
+    rw [← ih]
+    cases eval x with
+    | belirsiz s _ =>
+      cases s <;> simp [tek, Hukum.sinif, Bool.or_assoc, Bool.or_left_comm]
+    | _ =>
+      simp [tek, Hukum.sinif]
+
+private theorem ozetle_nonempty_flag {R : Type} (r : R) (rs : List R) (eval : R → Hukum) :
+    ((ozetle (r :: rs) eval).varSaglandi || (ozetle (r :: rs) eval).varIhlal ||
+     (ozetle (r :: rs) eval).varCatisma || (ozetle (r :: rs) eval).varAcikDoku ||
+     (ozetle (r :: rs) eval).varEksikOlgu || (ozetle (r :: rs) eval).varNormBoslugu) = true := by
+  simp only [ozetle, List.foldr_cons, birlestir]
+  cases eval r with
+  | belirsiz s _ => cases s <;> simp [tek]
+  | _ => simp [tek]
+
+private theorem hukmeDonustur_eq_multi_branch (s i c a e n : Bool)
+    (hne : (s || i || c || a || e || n) = true) :
+    hukmeDonustur ⟨s, i, c, a, e, n⟩ =
+    (if c || (s && i) then
+       Hukum.catisma ["Yorumlar arasında doğrudan hüküm çatışması"]
+     else if (a || e || n) then
+       if a then
+         .belirsiz .acikDoku ["En az bir kabul edilebilir yorum açık dokuya bağlı"]
+       else if e then
+         .belirsiz .eksikOlgu ["En az bir kabul edilebilir yorumda eksik olgu var"]
+       else
+         .belirsiz .normBoslugu ["En az bir kabul edilebilir yorumda norm boşluğu var"]
+     else if i then
+       .ihlal ["Tüm kabul edilebilir yorumlarda ihlal"]
+     else
+       .saglandi ["Tüm kabul edilebilir yorumlarda sağlandı"]) := by
+  cases s <;> cases i <;> cases c <;> cases a <;> cases e <;> cases n <;> first | rfl | contradiction
+
+/-- Exact equality between 6-bit `YorumOzeti` and `yorumUzayiDegerlendir` for all multi-reading lists. -/
+theorem ozetle_hukmeDonustur_coklu_esit {R : Type} (r1 r2 : R) (rest : List R) (eval : R → Hukum) :
+    (ozetle (r1 :: r2 :: rest) eval).hukmeDonustur =
+    Hukum.yorumUzayiDegerlendir (r1 :: r2 :: rest) eval := by
+  have hne := ozetle_nonempty_flag r1 (r2 :: rest) eval
+  have hs := ozetle_varSaglandi (r1 :: r2 :: rest) eval
+  have hi := ozetle_varIhlal (r1 :: r2 :: rest) eval
+  have hc := ozetle_varCatisma (r1 :: r2 :: rest) eval
+  have ha := ozetle_varAcikDoku (r1 :: r2 :: rest) eval
+  have he := ozetle_varEksikOlgu (r1 :: r2 :: rest) eval
+  have hb := ozetle_varBelirsiz_iff (r1 :: r2 :: rest) eval
+  change hukmeDonustur (ozetle (r1 :: r2 :: rest) eval) = _
+  rw [Hukum.yorumUzayiDegerlendir, ← hs, ← hi, ← hc, ← ha, ← he, ← hb]
+  exact hukmeDonustur_eq_multi_branch _ _ _ _ _ _ hne
+
+/-- Exact 4-valued `.sinif` equivalence between 6-bit `YorumOzeti` and `yorumUzayiDegerlendir`
+for EVERY reading list `yorumlar : List R`. -/
+theorem ozetle_hukmeDonustur_sinif_denk {R : Type} (yorumlar : List R) (eval : R → Hukum) :
+    (ozetle yorumlar eval).hukmeDonustur.sinif = (Hukum.yorumUzayiDegerlendir yorumlar eval).sinif := by
+  cases yorumlar with
+  | nil => rfl
+  | cons r rs =>
+    cases rs with
+    | nil =>
+      simp only [ozetle, List.foldr_cons, List.foldr_nil, birlestir_bos_sag, Hukum.yorumUzayiDegerlendir]
+      cases eval r with
+      | belirsiz s _ => cases s <;> rfl
+      | _ => rfl
+    | cons r2 rest =>
+      rw [ozetle_hukmeDonustur_coklu_esit]
+
+/-- Exact `BelirsizlikSebebi` equivalence between 6-bit `YorumOzeti` and `yorumUzayiDegerlendir`
+for EVERY reading list `yorumlar : List R`. -/
+theorem ozetle_hukmeDonustur_sebep_denk {R : Type} (yorumlar : List R) (eval : R → Hukum) :
+    (ozetle yorumlar eval).hukmeDonustur.sebep = (Hukum.yorumUzayiDegerlendir yorumlar eval).sebep := by
+  cases yorumlar with
+  | nil => rfl
+  | cons r rs =>
+    cases rs with
+    | nil =>
+      simp only [ozetle, List.foldr_cons, List.foldr_nil, birlestir_bos_sag, Hukum.yorumUzayiDegerlendir]
+      cases eval r with
+      | belirsiz s _ => cases s <;> rfl
+      | _ => rfl
+    | cons r2 rest =>
+      rw [ozetle_hukmeDonustur_coklu_esit]
+
+/-- Direct constructive resolution of Shasta's two-batch example using `YorumOzeti.birlestir`. -/
+theorem shasta_batch_ornek_cozumu :
+    let b1 : List Hukum := [.saglandi ["ok"], .belirsiz .eksikOlgu ["m"]]
+    let b2 : List Hukum := [.ihlal ["no"], .belirsiz .eksikOlgu ["m"]]
+    let tail : List Hukum := [.ihlal ["no2"]]
+    ((ozetle b1 id).birlestir (ozetle tail id)).hukmeDonustur.sinif = .catisma ∧
+    ((ozetle b2 id).birlestir (ozetle tail id)).hukmeDonustur.sinif = .belirsiz ∧
+    ((ozetle b2 id).birlestir (ozetle tail id)).hukmeDonustur.sebep = some .eksikOlgu := by
+  decide
+
+end YorumOzeti
 
 end TrLaw.Logic
