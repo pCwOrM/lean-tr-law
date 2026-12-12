@@ -89,3 +89,11 @@ standard Lean 4 foundations (`propext`, `Classical.choice`, `Quot.sound`) or zer
 #print axioms TrLaw.Acts.HumanRightsTreatyBody.inter_regime_lis_pendens_mutex
 #print axioms TrLaw.Acts.HumanRightsTreatyBody.aihs_m8_11_ve_gc34_izomorf
 #print axioms TrLaw.Acts.HumanRightsTreatyBody.aihs_m46_365_gun_icinde_yenileme_saglandi
+#print axioms TrLaw.Logic.NormRank.yibk_hgk_cgk_kanun_ile_es_basamakta
+#print axioms TrLaw.Logic.NormRank.hgk_overrides_cbk
+#print axioms TrLaw.Logic.NormRank.acik_kanun_ictihat_catismasinda_ustun
+#print axioms TrLaw.Acts.YargitayIctihatTMK1.yargitay_ictihat_refs_sound
+#print axioms TrLaw.Acts.YargitayIctihatTMK1.acik_kanun_ihlal_ictihatla_bozulamaz
+#print axioms TrLaw.Acts.YargitayIctihatTMK1.hgk_kanun_boslugunu_doldurur
+#print axioms TrLaw.Acts.YargitayIctihatTMK1.cgk_kiyasla_yeni_suc_ihdas_edemez
+#print axioms TrLaw.Acts.YargitayIctihatTMK1.direnme_uyma_zorunlu_uymama_ihlal

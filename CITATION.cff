@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use lean-tr-law, please cite it using the metadata below."
 title: "lean-tr-law: Machine-Checked Formal Verification of Turkish Legislation in Lean 4"
-version: "0.3.1"
+version: "0.3.2"
 date-released: "2026-12-12"
 license: Apache-2.0
 repository-code: "https://github.com/pCwOrM/lean-tr-law"

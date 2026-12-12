@@ -2,7 +2,7 @@
   "schema": "lean-tr-law.source_anchors.v1",
   "official_domain": "mevzuat.gov.tr / resmigazete.gov.tr",
   "legal_basis": "Law No. 5846 (FSEK) Art. 31 public legislative texts",
-  "total_anchors": 34,
+  "total_anchors": 39,
   "anchors": [
     {
       "kanun_no": "2709",
@@ -309,6 +309,51 @@
       "legal_basis": "ECHR Art. 46(1) / CMK 311",
       "verbatim_quote": "The High Contracting Parties undertake to abide by the final judgment of the Court in any case to which they are parties.",
       "sha256": "cb5030499a06527c6860ac5ebdd47fac60a375066790f6a3cd563edce7e18ed9"
+    },
+    {
+      "kanun_no": "4721",
+      "madde": "1",
+      "lean_module": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "TMK m.1: Kanun boşluğunda örf-adet, hakim hukuku ve bilimsel görüşlerle içtihatlardan yararlanma.",
+      "sha256": "e7abb2ff41d9cfcdb806f3b160880adc4f348bdd8d615fb4d842ae2aec595134"
+    },
+    {
+      "kanun_no": "2797",
+      "madde": "45/5",
+      "lean_module": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2797&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "2797 s.K. m.45/5: İçtihadı birleştirme kararları Yargıtay ve diğer adli yargı mercilerini bağlar.",
+      "sha256": "69021eae6a64cbed9032c59bcbb11b8fb265f7ecfea4a83e3f891d8140f16bd3"
+    },
+    {
+      "kanun_no": "6100",
+      "madde": "373/5",
+      "lean_module": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "HMK m.373/5: Hukuk Genel Kurulu kararına uyulması zorunludur.",
+      "sha256": "a2423967e1682e9a7744bf551298860e17773451b7e12f71d91a77face90bcd6"
+    },
+    {
+      "kanun_no": "5271",
+      "madde": "307/5",
+      "lean_module": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "CMK m.307/5: Yargıtay Ceza Genel Kurulu kararına karşı direnilemez.",
+      "sha256": "f284abf0dccc0ee60752c826d927e116e1bc119031fec501b592f25faa2f1a04"
+    },
+    {
+      "kanun_no": "5237",
+      "madde": "2/3",
+      "lean_module": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "official_url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
+      "legal_basis": "5846 s.K. (FSEK) m.31",
+      "verbatim_quote": "TCK m.2/3: Suç ve ceza içeren hükümlerin uygulanmasında kıyas yapılamaz.",
+      "sha256": "7c11c23e4045f26fdc9b07e6957d5d20489b17ca671bd3f5d587f44e45a65f8a"
     }
   ]
 }

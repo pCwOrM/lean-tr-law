@@ -10,8 +10,12 @@ Licensed under the Apache License, Version 2.0.
 Encodes the Kelsen-style Turkish constitutional norm hierarchy directly onto
 `TrLaw.Logic.Resolution`:
 
-  `Anayasa (5) > AY m.90/5 İnsan Hakları Andlaşmaları (4) > Kanun / OHAL CBK (3) >`
-  `Olağan CBK (2) > Yönetmelik (1) > Tebliğ (0)`
+  `Anayasa (5) > AY m.90/5 İnsan Hakları Andlaşmaları (4) >`
+  `Kanun / OHAL CBK = YİBK / HGK / CGK (3) > Olağan CBK (2) > Yönetmelik (1) > Tebliğ (0)`
+
+At tier `3`, statutory text (`kanunVeOhalCBK`) outranks `yargitayIBK`, which outranks
+`yargitayHGK` / `yargitayCGK` via `subPriority` (`effectivePriority`), while all four
+share Kelsen level `3` and outrank `olaganCBK` (`2`).
 
 Proves that any conflict resolved by `NormRank.level` (and `lex posterior` via
 `enactedDay` on equal rank) restores statutory consistency (`hierarchy_prevailing_consistent`),
@@ -21,11 +25,14 @@ plus concrete pairwise dominance theorems (`anayasa_overrides_kanun`,
 
 namespace TrLaw.Logic
 
-/-- Six-tier Turkish constitutional norm hierarchy. -/
+/-- Turkish constitutional norm hierarchy with equal-tier Yargıtay General Assembly precedents. -/
 inductive NormRank where
   | teblig
   | yonetmelik
   | olaganCBK
+  | yargitayCGK
+  | yargitayHGK
+  | yargitayIBK
   | kanunVeOhalCBK
   | ay90InsanHaklari
   | anayasa
@@ -33,14 +40,29 @@ inductive NormRank where
 
 namespace NormRank
 
-/-- Numeric Kelsen priority level (`0` lowest .. `5` highest). -/
+/-- Numeric Kelsen priority level (`0` lowest .. `5` highest; `3` = Statute / YİBK / HGK / CGK). -/
 def level : NormRank → Nat
   | .teblig => 0
   | .yonetmelik => 1
   | .olaganCBK => 2
+  | .yargitayCGK => 3
+  | .yargitayHGK => 3
+  | .yargitayIBK => 3
   | .kanunVeOhalCBK => 3
   | .ay90InsanHaklari => 4
   | .anayasa => 5
+
+/-- Intra-tier precedence (`kanunVeOhalCBK = 3 > yargitayIBK = 2 > yargitayHGK/CGK = 1`). -/
+def subPriority : NormRank → Nat
+  | .kanunVeOhalCBK => 3
+  | .yargitayIBK => 2
+  | .yargitayHGK => 1
+  | .yargitayCGK => 1
+  | _ => 0
+
+/-- Combined rank key preserving strict statutory priority inside equal Kelsen tier 3. -/
+def effectivePriority (r : NormRank) : Nat :=
+  r.level * 10 + r.subPriority
 
 /-- `a` strictly outranks `b` in the Turkish norm hierarchy. -/
 def overrides (a b : NormRank) : Prop := b.level < a.level
@@ -53,6 +75,25 @@ theorem ay90_overrides_kanun : overrides .ay90InsanHaklari .kanunVeOhalCBK := by
 theorem kanun_overrides_cbk : overrides .kanunVeOhalCBK .olaganCBK := by decide
 theorem cbk_overrides_yonetmelik : overrides .olaganCBK .yonetmelik := by decide
 theorem yonetmelik_overrides_teblig : overrides .yonetmelik .teblig := by decide
+
+theorem yibk_hgk_cgk_kanun_ile_es_basamakta :
+    yargitayIBK.level = kanunVeOhalCBK.level ∧
+    yargitayHGK.level = kanunVeOhalCBK.level ∧
+    yargitayCGK.level = kanunVeOhalCBK.level := by decide
+
+theorem yibk_overrides_cbk : overrides .yargitayIBK .olaganCBK := by decide
+theorem hgk_overrides_cbk : overrides .yargitayHGK .olaganCBK := by decide
+theorem cgk_overrides_cbk : overrides .yargitayCGK .olaganCBK := by decide
+
+theorem anayasa_overrides_yibk : overrides .anayasa .yargitayIBK := by decide
+theorem anayasa_overrides_hgk : overrides .anayasa .yargitayHGK := by decide
+theorem anayasa_overrides_cgk : overrides .anayasa .yargitayCGK := by decide
+theorem ay90_overrides_hgk : overrides .ay90InsanHaklari .yargitayHGK := by decide
+theorem ay90_overrides_cgk : overrides .ay90InsanHaklari .yargitayCGK := by decide
+
+theorem acik_kanun_ictihat_catismasinda_ustun :
+    yargitayIBK.effectivePriority < kanunVeOhalCBK.effectivePriority ∧
+    yargitayHGK.effectivePriority < yargitayIBK.effectivePriority := by decide
 
 end NormRank
 

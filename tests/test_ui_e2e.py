@@ -99,7 +99,7 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
         page.on("pageerror", lambda err: page_errors.append(str(err)))
 
         page.goto(f"{portal_url}/index.html", wait_until="networkidle")
-        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '364'")
+        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '390'")
 
         # Tab 1: System-2 Query & Key management
         page.locator("button:has-text('TMK Saklı Pay')").click()
@@ -119,9 +119,12 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
         metrics = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
         assert metrics["sw"] <= metrics["iw"] + 1
 
+        page.locator("#normA").select_option("3:hgk")
+        page.locator("#normB").select_option("3:kanun")
+        assert "eş basamak" in page.locator("#outHierarchy").inner_text().lower()
         page.locator("#normA").select_option("1")
-        page.locator("#normB").select_option("3")
-        assert len(page.locator("#outHierarchy").inner_text().strip()) > 5
+        page.locator("#normB").select_option("3:hgk")
+        assert "norm b" in page.locator("#outHierarchy").inner_text().lower()
 
         page.locator("#aymDay").fill("366")
         page.locator("#aymDay").dispatch_event("input")
@@ -168,13 +171,13 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
         page.locator("button.tab-btn[onclick*='tabCatalog']").click()
         metrics = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
         assert metrics["sw"] <= metrics["iw"] + 1
-        assert "364 / 364" in page.locator("#thmCountLbl").inner_text()
+        assert "390 / 390" in page.locator("#thmCountLbl").inner_text()
 
         page.locator("#thmOrigin").select_option("original_trlaw")
-        assert "289 / 364" in page.locator("#thmCountLbl").inner_text()
+        assert "315 / 390" in page.locator("#thmCountLbl").inner_text()
 
         page.locator("#thmOrigin").select_option("adapted_cc0")
-        assert "75 / 364" in page.locator("#thmCountLbl").inner_text()
+        assert "75 / 390" in page.locator("#thmCountLbl").inner_text()
 
         page.locator("#thmOrigin").select_option("all")
         page.locator("#thmSearch").fill("Hierarchy")
@@ -199,8 +202,8 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
         page.locator("button.tab-btn[onclick*='tabAudit']").click()
         metrics = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
         assert metrics["sw"] <= metrics["iw"] + 1
-        assert "84 / 84" in page.locator("#goldenSummaryLbl").inner_text()
-        assert page.locator("#anchorsTableBody tr").count() == 34
+        assert "92 / 92" in page.locator("#goldenSummaryLbl").inner_text()
+        assert page.locator("#anchorsTableBody tr").count() == 39
 
         # Tab 6: Team & BSL 1.1 Pedigree
         page.locator("button.tab-btn[onclick*='tabPedigree']").click()

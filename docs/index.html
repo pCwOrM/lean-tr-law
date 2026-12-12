@@ -10,7 +10,7 @@
 <div class="wrap">
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.3.1 · Route A+B+C</span></a>
+      <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.3.2 · Route A+B+C</span></a>
       <button class="menu-toggle" id="menuToggleBtn" aria-expanded="false" onclick="toggleMobileMenu()">Menü</button>
       <nav class="nav-links" id="portalNavLinks">
         <a class="btn primary active-page" href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a>
@@ -34,27 +34,27 @@
 
   <section class="kpi-row">
     <div class="kpi">
-      <div class="val" id="kpiThms">364</div>
-      <div class="lbl" id="lblThms" data-tr="289 Özgün TR + 75 CC0 (0 sorry)" data-en="289 Original TR + 75 CC0 (0 sorry)">289 Özgün TR + 75 CC0 (0 sorry)</div>
+      <div class="val" id="kpiThms">390</div>
+      <div class="lbl" id="lblThms" data-tr="315 Özgün TR + 75 CC0 (0 sorry)" data-en="315 Original TR + 75 CC0 (0 sorry)">315 Özgün TR + 75 CC0 (0 sorry)</div>
     </div>
     <div class="kpi teal">
-      <div class="val" id="kpiFiles">35</div>
+      <div class="val" id="kpiFiles">36</div>
       <div class="lbl" id="lblFiles" data-tr="Derlenen Lean 4 Modülü (Sıfır Mathlib)" data-en="Lean 4 Modules (Zero Mathlib)">Derlenen Lean 4 Modülü (Sıfır Mathlib)</div>
     </div>
     <div class="kpi">
-      <div class="val" id="kpiAxioms">78 / 78</div>
+      <div class="val" id="kpiAxioms">86 / 86</div>
       <div class="lbl" id="lblAxioms" data-tr="Standart Aksiyom Denetimi (#print axioms)" data-en="Standard Axiom Audit (#print axioms)">Standart Aksiyom Denetimi (#print axioms)</div>
     </div>
     <div class="kpi teal">
-      <div class="val" id="kpiNC">20/20 · 84/84</div>
+      <div class="val" id="kpiNC">24/24 · 92/92</div>
       <div class="lbl" id="lblNC" data-tr="Negatif Kontrol &amp; Altın Vektör" data-en="Negative Controls &amp; Golden Parity">Negatif Kontrol &amp; Altın Vektör</div>
     </div>
     <div class="kpi">
-      <div class="val" id="kpiAnchors">34 / 34</div>
+      <div class="val" id="kpiAnchors">39 / 39</div>
       <div class="lbl" id="lblAnchors" data-tr="Resmî Kaynak SHA-256 Çıpası" data-en="Official Source SHA-256 Anchors">Resmî Kaynak SHA-256 Çıpası</div>
     </div>
     <div class="kpi teal">
-      <div class="val" id="kpiSha">71112aa3</div>
+      <div class="val" id="kpiSha">2cfcd1fc</div>
       <div class="lbl" id="lblSha" data-tr="Külliyat SHA-256 Mührü" data-en="Corpus SHA-256 Seal">Külliyat SHA-256 Mührü</div>
     </div>
   </section>
@@ -81,6 +81,7 @@
           <button class="preset-btn" onclick="setPresetQuery('TCK m.7/2 uyarınca suç tarihindeki 24 ay ile karar tarihindeki 36 ay cezadan hangisi uygulanır?')">TCK m.7/2 Lehe Kanun</button>
           <button class="preset-btn" onclick="setPresetQuery('HMK m.102 adli tatile denk gelen süre ne zaman sona erer?')">HMK Adli Tatil</button>
           <button class="preset-btn" onclick="setPresetQuery('BM İnsan Hakları Komitesi GC No. 34 kanaat özgürlüğü ve AİHS Protokol 15 süresi nedir?')">BM HRC GC 34 × Protokol 15</button>
+          <button class="preset-btn" onclick="setPresetQuery('TMK m.1 uyarınca kanun boşluğunda Yargıtay HGK ve CGK kararlarının hiyerarşideki yeri nedir?')">Yargıtay HGK/CGK &amp; TMK m.1</button>
         </div>
         <label for="s2Query" data-tr="Hukuki Sorgu / Mevzuat Sorusu" data-en="Legal Query / Statutory Question">Hukuki Sorgu / Mevzuat Sorusu</label>
         <textarea id="s2Query">Eş ve altsoy birlikte mirasçıysa TMK m.499 ve m.506 uyarınca yasal miras payı, saklı pay ve tasarruf nisabı oranları nedir?</textarea>
@@ -124,7 +125,10 @@
         <select id="normA" onchange="evalHierarchy()">
           <option value="5">Anayasa (5)</option>
           <option value="4">AY m.90/5 İnsan Hakları Andlaşması (4)</option>
-          <option value="3" selected>Kanun / OHAL CBK (3)</option>
+          <option value="3:kanun" selected>Kanun / OHAL CBK (3)</option>
+          <option value="3:yibk">Yargıtay YİBK (3 · 2797 m.45 Eş Basamak)</option>
+          <option value="3:hgk">Yargıtay HGK (3 · TMK m.1 / HMK m.373)</option>
+          <option value="3:cgk">Yargıtay CGK (3 · CMK m.307 / TCK m.2)</option>
           <option value="2">Olağan CBK (2)</option>
           <option value="1">Yönetmelik (1)</option>
           <option value="0">Tebliğ (0)</option>
@@ -133,7 +137,10 @@
         <select id="normB" onchange="evalHierarchy()">
           <option value="5">Anayasa (5)</option>
           <option value="4">AY m.90/5 İnsan Hakları Andlaşması (4)</option>
-          <option value="3">Kanun / OHAL CBK (3)</option>
+          <option value="3:kanun">Kanun / OHAL CBK (3)</option>
+          <option value="3:yibk">Yargıtay YİBK (3 · 2797 m.45 Eş Basamak)</option>
+          <option value="3:hgk">Yargıtay HGK (3 · TMK m.1 / HMK m.373)</option>
+          <option value="3:cgk">Yargıtay CGK (3 · CMK m.307 / TCK m.2)</option>
           <option value="2" selected>Olağan CBK (2)</option>
           <option value="1">Yönetmelik (1)</option>
           <option value="0">Tebliğ (0)</option>
@@ -242,7 +249,7 @@
   <!-- TAB 3: LIVE THEOREM EXPLORER -->
   <section id="tabCatalog" class="tab-panel">
     <div class="card">
-      <h2><span data-tr="Canlı Lean 4 Teorem Gezgini" data-en="Live Lean 4 Theorem Explorer">Canlı Lean 4 Teorem Gezgini</span> (<span id="thmCountLbl">364</span>)</h2>
+      <h2><span data-tr="Canlı Lean 4 Teorem Gezgini" data-en="Live Lean 4 Theorem Explorer">Canlı Lean 4 Teorem Gezgini</span> (<span id="thmCountLbl">390</span>)</h2>
       <p class="desc" data-tr="Doğrudan docs/theorem_catalog.json üzerinden tüm çekirdek onaylı teoremler içinde arayın ve GitHub satırına gidin." data-en="Search across all kernel-verified theorems from docs/theorem_catalog.json and jump to exact GitHub lines.">Doğrudan <code>docs/theorem_catalog.json</code> üzerinden tüm çekirdek onaylı teoremler içinde arayın ve GitHub satırına gidin.</p>
       <div class="grid-2">
         <div>
@@ -282,8 +289,8 @@
   <section id="tabAudit" class="tab-panel">
     <div class="card">
       <h2 data-tr="Çapraz Doğrulama &amp; Negatif Kontroller" data-en="Differential Parity &amp; Negative Controls">Çapraz Doğrulama &amp; Negatif Kontroller</h2>
-      <p class="desc" id="goldenSummaryLbl">84 / 84 Altın Vektör Birebir Eşleşti</p>
-      <p class="desc" data-tr="20 / 20 kasıtlı yanlış iddia (NegativeControls/NC01..NC20) Lean 4 çekirdeği tarafından reddedilir." data-en="20 / 20 deliberately false legal claims (NegativeControls/NC01..NC20) are rejected by the Lean 4 kernel.">20 / 20 kasıtlı yanlış iddia (<code>NegativeControls/NC01..NC20</code>) Lean 4 çekirdeği tarafından reddedilir.</p>
+      <p class="desc" id="goldenSummaryLbl">92 / 92 Altın Vektör Birebir Eşleşti</p>
+      <p class="desc" data-tr="24 / 24 kasıtlı yanlış iddia (NegativeControls/NC01..NC24) Lean 4 çekirdeği tarafından reddedilir." data-en="24 / 24 deliberately false legal claims (NegativeControls/NC01..NC24) are rejected by the Lean 4 kernel.">24 / 24 kasıtlı yanlış iddia (<code>NegativeControls/NC01..NC24</code>) Lean 4 çekirdeği tarafından reddedilir.</p>
     </div>
     <div class="card">
       <h2 data-tr="Resmî Mevzuat SHA-256 Kaynak Çıpaları (FSEK m.31)" data-en="Official Legislative SHA-256 Source Anchors (FSEK Art. 31)">Resmî Mevzuat SHA-256 Kaynak Çıpaları (FSEK m.31)</h2>

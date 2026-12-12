@@ -1,7 +1,7 @@
 {
   "repo": "pCwOrM/lean-tr-law",
-  "total_theorems": 364,
-  "original_trlaw_theorems": 289,
+  "total_theorems": 390,
+  "original_trlaw_theorems": 315,
   "adapted_kernel_theorems": 75,
   "theorems": [
     {
@@ -1573,6 +1573,118 @@
       "origin": "original_trlaw"
     },
     {
+      "name": "yargitay_ictihat_refs_sound",
+      "module": "TrLaw.Acts.YargitayIctihatTMK1",
+      "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "line": 50,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yargitay_ictihat_refs_expanded",
+      "module": "TrLaw.Acts.YargitayIctihatTMK1",
+      "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "line": 52,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "acik_kanun_ihlal_ictihatla_bozulamaz",
+      "module": "TrLaw.Acts.YargitayIctihatTMK1",
+      "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "line": 108,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "acik_kanun_saglandi_ictihatla_bozulamaz",
+      "module": "TrLaw.Acts.YargitayIctihatTMK1",
+      "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "line": 114,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "acik_doku_takdiri_ictihatla_kapatilmaz",
+      "module": "TrLaw.Acts.YargitayIctihatTMK1",
+      "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "line": 118,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ictihat_yoksa_bosluk_kalir",
+      "module": "TrLaw.Acts.YargitayIctihatTMK1",
+      "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "line": 122,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hgk_kanun_boslugunu_doldurur",
+      "module": "TrLaw.Acts.YargitayIctihatTMK1",
+      "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "line": 126,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "cgk_kanun_boslugunu_doldurur",
+      "module": "TrLaw.Acts.YargitayIctihatTMK1",
+      "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "line": 130,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yibk_kanun_boslugunu_doldurur",
+      "module": "TrLaw.Acts.YargitayIctihatTMK1",
+      "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "line": 134,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "cgk_kiyasla_yeni_suc_ihdas_edemez",
+      "module": "TrLaw.Acts.YargitayIctihatTMK1",
+      "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "line": 138,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yibk_her_zaman_genel_baglayici",
+      "module": "TrLaw.Acts.YargitayIctihatTMK1",
+      "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "line": 142,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hgk_direnmede_kesin_baglayici",
+      "module": "TrLaw.Acts.YargitayIctihatTMK1",
+      "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "line": 146,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "cgk_direnmede_kesin_baglayici",
+      "module": "TrLaw.Acts.YargitayIctihatTMK1",
+      "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "line": 150,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hgk_genel_dosyada_yol_gosterici",
+      "module": "TrLaw.Acts.YargitayIctihatTMK1",
+      "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "line": 154,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "direnme_uyma_zorunlu_uymama_ihlal",
+      "module": "TrLaw.Acts.YargitayIctihatTMK1",
+      "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "line": 158,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "direnme_uyma_saglandi",
+      "module": "TrLaw.Acts.YargitayIctihatTMK1",
+      "file": "TrLaw/Acts/YargitayIctihatTMK1.lean",
+      "line": 162,
+      "origin": "original_trlaw"
+    },
+    {
       "name": "norm_overrides_irrefl",
       "module": "TrLaw.Logic.AlgebraicLaw",
       "file": "TrLaw/Logic/AlgebraicLaw.lean",
@@ -1975,42 +2087,112 @@
       "name": "anayasa_overrides_kanun",
       "module": "TrLaw.Logic.Hierarchy",
       "file": "TrLaw/Logic/Hierarchy.lean",
-      "line": 34,
+      "line": 52,
       "origin": "original_trlaw"
     },
     {
       "name": "ay90_overrides_kanun",
       "module": "TrLaw.Logic.Hierarchy",
       "file": "TrLaw/Logic/Hierarchy.lean",
-      "line": 36,
+      "line": 54,
       "origin": "original_trlaw"
     },
     {
       "name": "kanun_overrides_cbk",
       "module": "TrLaw.Logic.Hierarchy",
       "file": "TrLaw/Logic/Hierarchy.lean",
-      "line": 37,
+      "line": 55,
       "origin": "original_trlaw"
     },
     {
       "name": "cbk_overrides_yonetmelik",
       "module": "TrLaw.Logic.Hierarchy",
       "file": "TrLaw/Logic/Hierarchy.lean",
-      "line": 38,
+      "line": 56,
       "origin": "original_trlaw"
     },
     {
       "name": "yonetmelik_overrides_teblig",
       "module": "TrLaw.Logic.Hierarchy",
       "file": "TrLaw/Logic/Hierarchy.lean",
-      "line": 39,
+      "line": 57,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yibk_hgk_cgk_kanun_ile_es_basamakta",
+      "module": "TrLaw.Logic.Hierarchy",
+      "file": "TrLaw/Logic/Hierarchy.lean",
+      "line": 58,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yibk_overrides_cbk",
+      "module": "TrLaw.Logic.Hierarchy",
+      "file": "TrLaw/Logic/Hierarchy.lean",
+      "line": 63,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "hgk_overrides_cbk",
+      "module": "TrLaw.Logic.Hierarchy",
+      "file": "TrLaw/Logic/Hierarchy.lean",
+      "line": 65,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "cgk_overrides_cbk",
+      "module": "TrLaw.Logic.Hierarchy",
+      "file": "TrLaw/Logic/Hierarchy.lean",
+      "line": 66,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "anayasa_overrides_yibk",
+      "module": "TrLaw.Logic.Hierarchy",
+      "file": "TrLaw/Logic/Hierarchy.lean",
+      "line": 67,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "anayasa_overrides_hgk",
+      "module": "TrLaw.Logic.Hierarchy",
+      "file": "TrLaw/Logic/Hierarchy.lean",
+      "line": 69,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "anayasa_overrides_cgk",
+      "module": "TrLaw.Logic.Hierarchy",
+      "file": "TrLaw/Logic/Hierarchy.lean",
+      "line": 70,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ay90_overrides_hgk",
+      "module": "TrLaw.Logic.Hierarchy",
+      "file": "TrLaw/Logic/Hierarchy.lean",
+      "line": 71,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ay90_overrides_cgk",
+      "module": "TrLaw.Logic.Hierarchy",
+      "file": "TrLaw/Logic/Hierarchy.lean",
+      "line": 72,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "acik_kanun_ictihat_catismasinda_ustun",
+      "module": "TrLaw.Logic.Hierarchy",
+      "file": "TrLaw/Logic/Hierarchy.lean",
+      "line": 73,
       "origin": "original_trlaw"
     },
     {
       "name": "hierarchy_prevailing_consistent",
       "module": "TrLaw.Logic.Hierarchy",
       "file": "TrLaw/Logic/Hierarchy.lean",
-      "line": 56,
+      "line": 93,
       "origin": "original_trlaw"
     },
     {

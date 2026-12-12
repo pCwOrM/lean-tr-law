@@ -13,6 +13,7 @@ and logic modules so `tools/verify_golden.py` can verify exact Lean-vs-Python pa
 open TrLaw.Logic
 open TrLaw.Acts.AnayasaM90AIHS
 open TrLaw.Acts.HumanRightsTreatyBody
+open TrLaw.Acts.YargitayIctihatTMK1
 open TrLaw.Acts.IsKanunu4857
 open TrLaw.Acts.TBK6098
 open TrLaw.Acts.TTK6102
@@ -137,6 +138,15 @@ def allVectors : List String :=
   , vec "tb_10" "HumanRightsTreatyBody" (toString (aihsM35SureSiniriGun 20220201))
   , vec "tb_11" "HumanRightsTreatyBody" (sinifStr (aihsM35KabulEdilebilirlik (some true) 150 20220201 false).sinif)
   , vec "tb_12" "HumanRightsTreatyBody" (sinifStr (aihsM46IcHukukKoprusu (some true) 365).sinif)
+    -- YargitayIctihatTMK1 (8)
+  , vec "yg_01" "YargitayIctihatTMK1" (toString NormRank.yargitayHGK.level)
+  , vec "yg_02" "YargitayIctihatTMK1" (toString NormRank.yargitayCGK.level)
+  , vec "yg_03" "YargitayIctihatTMK1" (toString (decide (NormRank.overrides .yargitayIBK .olaganCBK)))
+  , vec "yg_04" "YargitayIctihatTMK1" (sinifStr (kanunBosluguDoldur (.belirsiz .normBoslugu ["bosluk"]) (some ⟨.hgk, .saglandi ["HGK"], false, false⟩)).sinif)
+  , vec "yg_05" "YargitayIctihatTMK1" (sinifStr (kanunBosluguDoldur (.belirsiz .normBoslugu ["bosluk"]) (some ⟨.cgk, .saglandi ["ceza"], true, false⟩)).sinif)
+  , vec "yg_06" "YargitayIctihatTMK1" (sinifStr (kanunBosluguDoldur (.ihlal ["Kanun"]) (some ⟨.hgk, .saglandi ["HGK"], false, false⟩)).sinif)
+  , vec "yg_07" "YargitayIctihatTMK1" (toString (decide (ictihatBaglayiciligi .yibk false = .genelBaglayiciErgaOmnes)))
+  , vec "yg_08" "YargitayIctihatTMK1" (sinifStr (direnmeKarariDenetimi .hgk false).sinif)
   ]
 
 def main : IO Unit := do

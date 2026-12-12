@@ -84,17 +84,34 @@
     }
   };
 
-  // --- 8 Live Statutory Simulators ---
+  // --- 9 Live Statutory Simulators ---
+  function parseNormChoice(val) {
+    const [lvlStr, tag] = String(val).split(":");
+    const level = parseInt(lvlStr, 10);
+    if (level === 3) {
+      if (tag === "yibk") return { level: 3, sub: 2, label: "Yargıtay YİBK (3 · 2797 m.45)" };
+      if (tag === "hgk") return { level: 3, sub: 1, label: "Yargıtay HGK (3 · TMK m.1 / HMK m.373)" };
+      if (tag === "cgk") return { level: 3, sub: 1, label: "Yargıtay CGK (3 · CMK m.307 / TCK m.2)" };
+      return { level: 3, sub: 3, label: "Kanun / OHAL CBK (3)" };
+    }
+    return { level, sub: 0, label: NORM_NAMES[level] || String(val) };
+  }
+
   window.evalHierarchy = function () {
-    const a = parseInt($("normA").value, 10);
-    const b = parseInt($("normB").value, 10);
+    const a = parseNormChoice($("normA").value);
+    const b = parseNormChoice($("normB").value);
     const box = $("outHierarchy");
-    if (a > b) {
-      box.textContent = `SONUÇ: Norm A üstündür (${NORM_NAMES[a]} > ${NORM_NAMES[b]}).\nTeorem: norm_overrides_trans & hierarchy_prevailing_consistent (0 sorry)`;
-    } else if (b > a) {
-      box.textContent = `SONUÇ: Norm B üstündür (${NORM_NAMES[b]} > ${NORM_NAMES[a]}).\nTeorem: norm_overrides_trans & hierarchy_prevailing_consistent (0 sorry)`;
+    if (a.level > b.level) {
+      box.textContent = `SONUÇ: Norm A üstündür (${a.label} > ${b.label}).\nTeorem: norm_overrides_trans & yibk_hgk_cgk_kanun_ile_es_basamakta (0 sorry)`;
+    } else if (b.level > a.level) {
+      box.textContent = `SONUÇ: Norm B üstündür (${b.label} > ${a.label}).\nTeorem: norm_overrides_trans & yibk_hgk_cgk_kanun_ile_es_basamakta (0 sorry)`;
+    } else if (a.level === 3 && a.sub !== b.sub) {
+      const winner = a.sub > b.sub ? a.label : b.label;
+      box.textContent =
+        `EŞ BASAMAK (Kademe 3): Açık kanun çatışmasında ${winner} üstündür (acik_kanun_ictihat_catismasinda_ustun).\n` +
+        `Kanun boşluğunda (.normBoslugu) ise YİBK/HGK/CGK boşluğu doldurur (hgk_kanun_boslugunu_doldurur).`;
     } else {
-      box.textContent = `SONUÇ: Eşit kademe (${NORM_NAMES[a]}). lex posterior / lex specialis uygulanır.`;
+      box.textContent = `SONUÇ: Eşit kademe (${a.label}). lex posterior / lex specialis uygulanır.`;
     }
   };
 

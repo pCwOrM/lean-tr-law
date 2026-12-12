@@ -133,6 +133,14 @@ def expected_vectors() -> Dict[str, str]:
         "tb_10": "120",
         "tb_11": "ihlal",
         "tb_12": "saglandi",
+        "yg_01": "3",
+        "yg_02": "3",
+        "yg_03": "true",
+        "yg_04": "saglandi",
+        "yg_05": "ihlal",
+        "yg_06": "ihlal",
+        "yg_07": "true",
+        "yg_08": "ihlal",
     }
 
 
