@@ -50,10 +50,16 @@ Third-Party & Upstream Attributions:
      PosUD-BOUN, PosUD-IMST, MultiNLI-TR, SNLI-TR, and Scifact-TR.
 
 4. Turkish Formal-Law Peer Ecosystem (Acknowledgments)
-   We gratefully acknowledge mfurkanakinci/lean-turkish-law (MIT License,
-   https://github.com/mfurkanakinci/lean-turkish-law) for open-science
-   benchmarks and best practices in negative-control fixtures, source-anchor
-   pinning, and bounded four-valued open-texture boundaries.
+   - mfurkanakinci/lean-turkish-law (MIT License,
+     https://github.com/mfurkanakinci/lean-turkish-law): open-science
+     benchmarks and best practices in negative-control fixtures, source-anchor
+     pinning, and bounded four-valued open-texture boundaries.
+   - eonurk/TR-law (MIT License, Copyright (c) 2026 E O Karakaslar,
+     https://github.com/eonurk/TR-law, commit 8c3f98f): upstream consolidated
+     mevzuat.gov.tr citation-graph dataset (5,144 instruments, 59,783 citations,
+     1,174 broken findings, 70 AYM-annulled references, and 92 bill checks;
+     graph.json SHA-256 396cfc57294973fabc803bee3dda48b95e59006893a40f948aa3b97964aafc74)
+     verified inside `TrLaw/Corpus/MevzuatAtifAudit.lean`.
 
 5. Community Code Review & Bug Reports (Acknowledgments)
    - Shasta (@promptitative):

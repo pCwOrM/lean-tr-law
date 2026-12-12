@@ -218,6 +218,14 @@ def audit_lean_files(run_expensive_checks: bool = True) -> Dict[str, Any]:
     if rg_json.exists():
         rd = json.loads(rg_json.read_text(encoding="utf-8"))
         corpus_audit["resmi_gazete_corpus"] = rd.get("summary", {})
+    mev_json = REPO_ROOT / "data" / "mevzuat_atif_audit.json"
+    if mev_json.exists():
+        md = json.loads(mev_json.read_text(encoding="utf-8"))
+        corpus_audit["mevzuat_atif_corpus"] = {
+            "upstream": md.get("upstream", {}),
+            "summary": md.get("summary", {}),
+            "bills_audit": md.get("bills_audit", {}),
+        }
 
     if ANCHORS_JSON.exists():
         (REPO_ROOT / "docs" / "source_anchors.json").write_text(

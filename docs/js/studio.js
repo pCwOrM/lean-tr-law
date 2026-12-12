@@ -21,6 +21,7 @@
   let goldenData = null;
   let rgAuditData = null;
   let treatyAuditData = null;
+  let mevAtifData = null;
 
   function $(id) { return document.getElementById(id); }
 
@@ -453,6 +454,14 @@
         ? `${(treatyAuditData.sources || []).length} official PDFs: ${ins.iccpr_articles}/53 ICCPR, ${ins.op_iccpr_articles}/14 OP-ICCPR, ${ins.echr_en_articles}/${ins.echr_tr_articles} ECHR EN↔TR parity, GC 29/32/34 (${ins.gc29_paragraphs}/${ins.gc32_paragraphs}/${ins.gc34_paragraphs} paras), ${cr.total_resolved}/${cr.total_checked} cross-references proved (target + verbatim source-text grounded).`
         : `${(treatyAuditData.sources || []).length} resmî PDF: ${ins.iccpr_articles}/53 ICCPR, ${ins.op_iccpr_articles}/14 OP-ICCPR, ${ins.echr_en_articles}/${ins.echr_tr_articles} AİHS EN↔TR eşliği, GC 29/32/34 (${ins.gc29_paragraphs}/${ins.gc32_paragraphs}/${ins.gc34_paragraphs} paragraf), ${cr.total_resolved}/${cr.total_checked} atıf hedef + kaynak madde metniyle çift yönlü kanıtlandı.`;
     }
+    if (mevAtifData && mevAtifData.summary && $("mevAtifSummary")) {
+      const ms = mevAtifData.summary;
+      const ai = ms.ai_review || {};
+      const bs = mevAtifData.bills_audit || {};
+      $("mevAtifSummary").textContent = isEn
+        ? `${ms.total_instruments.toLocaleString("en-US")} instruments (${ms.active_acts.toLocaleString("en-US")} active + ${ms.ghost_acts} ghosts), ${ms.total_refs_checked.toLocaleString("en-US")} citations, ${ms.broken_findings_total.toLocaleString("en-US")} broken findings across ${ms.acts_with_findings} acts (${ms.aym_annulled_total} AYM-annulled, ${ai.dogru} operative / ${ai.tarihsel} historical / ${ai.yanlis} false positives <0.5%), Kelsen split 490 upward / 353 primary / 85 secondary / 246 ghost, plus ${bs.laws_checked || 92} enacted-law bill checks. Upstream: eonurk/TR-law (MIT).`
+        : `${ms.total_instruments.toLocaleString("tr-TR")} mevzuat (${ms.active_acts.toLocaleString("tr-TR")} yürürlükte + ${ms.ghost_acts} mülga hedef), ${ms.total_refs_checked.toLocaleString("tr-TR")} atıf, ${ms.acts_with_findings} mevzuatta ${ms.broken_findings_total.toLocaleString("tr-TR")} bozuk atıf (${ms.aym_annulled_total} AYM iptali, ${ai.dogru} operatif / ${ai.tarihsel} tarihsel / ${ai.yanlis} yanlış pozitif <%0,5), Kelsen dağılımı 490 yönetmelik→kanun / 353 kanun→kanun / 85 yönetmelik→yönetmelik / 246 mülga hedef ve ${bs.laws_checked || 92} kanun teklifi taraması. Kaynak: eonurk/TR-law (MIT).`;
+    }
   }
 
   window.renderCorpusAudits = function () {
@@ -506,6 +515,51 @@
         </tr>`
       ).join("");
     }
+
+    window.renderMevAtifAudit();
+  };
+
+  window.renderMevAtifAudit = function () {
+    const body = $("mevAtifTableBody");
+    if (!body || !mevAtifData) return;
+    const isEn = curLang === "en";
+    const scope = $("mevAtifScope") ? $("mevAtifScope").value : "aym";
+    const statusFilter = $("mevAtifStatus") ? $("mevAtifStatus").value : "all";
+    const q = ($("mevAtifSearch") ? $("mevAtifSearch").value : "").toLowerCase().trim();
+    const list = scope === "core_origin"
+      ? (mevAtifData.core_modeled_origin_findings || [])
+      : scope === "core_target"
+        ? (mevAtifData.core_modeled_target_findings || [])
+        : (mevAtifData.aym_annulled_findings || []);
+    const filtered = list.filter(r => {
+      if (statusFilter !== "all" && r.ai_status !== statusFilter) return false;
+      if (!q) return true;
+      const hay = `${r.src_id} ${r.src_no} ${r.src_title} ${r.src_loc} ${r.tgt_id} ${r.tgt_no} ${r.tgt_loc} ${r.kind} ${r.repealed_by} ${r.ai_note}`.toLowerCase();
+      return hay.includes(q);
+    });
+    if ($("mevAtifCountLbl")) {
+      $("mevAtifCountLbl").textContent = `${filtered.length} / ${list.length}`;
+    }
+    const rows = filtered.slice(0, 75).map(r => {
+      const badgeCls = r.ai_status === "dogru" ? "gold" : "teal";
+      const statusLbl = r.ai_status === "dogru"
+        ? (isEn ? ".ihlal (Operative)" : ".ihlal (Operatif)")
+        : r.ai_status === "tarihsel"
+          ? (isEn ? ".acikDoku (Historical)" : ".acikDoku (Tarihsel)")
+          : (isEn ? ".saglandi (False Pos.)" : ".saglandi (Yanlış Poz.)");
+      const tgtLabel = `${r.tgt_type}-${r.tgt_no || "?"}${r.tgt_loc ? " " + r.tgt_loc : ""}`;
+      const detail = r.repealed_by
+        ? `${r.kind} · ${r.repealed_by}${r.repealed_date ? " (" + r.repealed_date + ")" : ""}`
+        : r.kind;
+      return `<tr>
+        <td><span class="badge ${badgeCls}">${escapeHtml(statusLbl)}</span></td>
+        <td><code>${escapeHtml(r.src_type)}-${escapeHtml(r.src_no)} ${escapeHtml(r.src_loc)}</code></td>
+        <td><code>${escapeHtml(tgtLabel)}</code></td>
+        <td style="font-size:0.82rem;color:var(--muted);">${escapeHtml(detail)}</td>
+      </tr>`;
+    }).join("");
+    const emptyMsg = isEn ? "No matching citation findings." : "Eşleşen mevzuat atıf bulgusu bulunamadı.";
+    body.innerHTML = rows || `<tr><td colspan="4" style="color:var(--muted);">${escapeHtml(emptyMsg)}</td></tr>`;
   };
 
   // --- Sync with nav.js global language switcher ---
@@ -566,6 +620,13 @@
       const trRes = await fetch("treaty_corpus_audit.json");
       if (trRes.ok) {
         treatyAuditData = await trRes.json();
+      }
+    } catch (_) {}
+
+    try {
+      const mevRes = await fetch("mevzuat_atif_audit.json");
+      if (mevRes.ok) {
+        mevAtifData = await mevRes.json();
       }
     } catch (_) {}
 

@@ -34,3 +34,4 @@ import TrLaw.Acts.SurelerHMK6100
 import TrLaw.Acts.YargitayIctihatTMK1
 import TrLaw.Corpus.TreatyAudit
 import TrLaw.Corpus.ResmiGazeteAudit
+import TrLaw.Corpus.MevzuatAtifAudit

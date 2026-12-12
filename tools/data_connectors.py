@@ -309,6 +309,16 @@ def get_full_dataset_catalog() -> Dict[str, Dict[str, Dict[str, str]]]:
         "channel_a2_official_treaties": TreatySourceCatalog.get_catalog(),
         "channel_b1_morfagen": MorfagenConnector.get_catalog(),
         "channel_b2_boun_tabilab": BounTabilabConnector.get_catalog(),
+        "channel_b3_eonurk_tr_law": {
+            "mevzuat_citation_graph": {
+                "url": "https://github.com/eonurk/TR-law",
+                "channel": "channel_b3_eonurk_tr_law",
+                "kind": "citation-graph-json",
+                "license": "MIT",
+                "author": "E O Karakaslar (@eonurkara)",
+                "role": "Consolidated mevzuat.gov.tr citation graph (5,144 instruments, 59,783 refs, 1,174 broken refs, 70 AYM-annulled refs, 92 bill-lint checks; commit 8c3f98f)",
+            },
+        },
     }
 
 

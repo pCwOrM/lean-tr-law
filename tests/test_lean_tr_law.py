@@ -86,11 +86,11 @@ def test_lean_audit_zero_sorry_zero_violations():
     res = audit_lean_files(run_expensive_checks=True)
     assert res["violations"] == []
     assert res["sorry_count"] == 0
-    assert res["files_checked"] == 38
-    assert res["total_theorems"] == 485
-    assert res["original_trlaw_theorems"] == 410
+    assert res["files_checked"] == 39
+    assert res["total_theorems"] == 497
+    assert res["original_trlaw_theorems"] == 422
     assert res["adapted_kernel_theorems"] == 75
-    assert res["verified_axiom_checks"] == 464
+    assert res["verified_axiom_checks"] == 476
     assert res["negative_controls_total"] == 27
     assert res["negative_controls_passed"] == 27
     assert res["golden_vectors_total"] == 371
@@ -119,6 +119,15 @@ def test_lean_audit_zero_sorry_zero_violations():
     assert res["corpus_audit"]["resmi_gazete_corpus"]["intra_law_refs_checked"] == 14
     assert res["corpus_audit"]["resmi_gazete_corpus"]["intra_law_refs_dangling_candidates"] == 0
     assert res["corpus_audit"]["resmi_gazete_corpus"]["aym_annulment_pairs"] >= 100
+    mev = res["corpus_audit"]["mevzuat_atif_corpus"]
+    assert mev["upstream"]["license"] == "MIT"
+    assert mev["summary"]["total_instruments"] == 5144
+    assert mev["summary"]["total_refs_checked"] == 59783
+    assert mev["summary"]["broken_findings_total"] == 1174
+    assert mev["summary"]["aym_annulled_total"] == 70
+    assert mev["summary"]["core_modeled_origin_total"] == 30
+    assert mev["summary"]["core_modeled_target_total"] == 44
+    assert mev["bills_audit"]["laws_checked"] == 92
 
 
 def test_data_connectors_aym_turkish_casing_and_full_catalog():
@@ -144,7 +153,9 @@ def test_data_connectors_aym_turkish_casing_and_full_catalog():
         "channel_a2_official_treaties",
         "channel_b1_morfagen",
         "channel_b2_boun_tabilab",
+        "channel_b3_eonurk_tr_law",
     }
+    assert catalog["channel_b3_eonurk_tr_law"]["mevzuat_citation_graph"]["license"] == "MIT"
     assert len(catalog["channel_a2_official_treaties"]) == 6
     assert "ResmiGazete_Jsonl" in catalog["channel_b1_morfagen"]
     assert "TabiBERT" in catalog["channel_b2_boun_tabilab"]

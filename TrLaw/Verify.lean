@@ -474,3 +474,15 @@ on standard Lean 4 foundations (`propext`, `Classical.choice`, `Quot.sound`) or 
 #print axioms TrLaw.Corpus.ResmiGazeteAudit.rg_intra_refs_audit_exact
 #print axioms TrLaw.Corpus.ResmiGazeteAudit.rg_aym_collisions_verified_in_ledger
 #print axioms TrLaw.Corpus.ResmiGazeteAudit.rg_consecutive_laws_count
+#print axioms TrLaw.Corpus.MevzuatAtifAudit.corpus_5144_instruments_exact
+#print axioms TrLaw.Corpus.MevzuatAtifAudit.corpus_59783_citations_exact
+#print axioms TrLaw.Corpus.MevzuatAtifAudit.broken_findings_1174_exact
+#print axioms TrLaw.Corpus.MevzuatAtifAudit.false_positive_rate_under_half_percent
+#print axioms TrLaw.Corpus.MevzuatAtifAudit.kelsen_ghost_targets_match_repealed_acts
+#print axioms TrLaw.Corpus.MevzuatAtifAudit.kelsen_hierarchy_directionality_exact
+#print axioms TrLaw.Corpus.MevzuatAtifAudit.kelsen_statute_outranks_regulation
+#print axioms TrLaw.Corpus.MevzuatAtifAudit.aym_70_annulled_refs_exact
+#print axioms TrLaw.Corpus.MevzuatAtifAudit.aym_open_texture_separation
+#print axioms TrLaw.Corpus.MevzuatAtifAudit.aym_70_yorumOzeti5_no_false_conflict
+#print axioms TrLaw.Corpus.MevzuatAtifAudit.core_modeled_codes_overlap_exact
+#print axioms TrLaw.Corpus.MevzuatAtifAudit.enacted_bills_92_audit_exact

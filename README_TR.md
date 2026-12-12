@@ -4,7 +4,7 @@
 
 [![Lisans: Apache-2.0](https://img.shields.io/badge/Lisans-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Sıfır_Mathlib)-purple.svg)](lean-toolchain)
-[![Doğrulanmış Teorem: 485](https://img.shields.io/badge/Doğrulanmış_Teorem-485_(410_Özgün_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
+[![Doğrulanmış Teorem: 497](https://img.shields.io/badge/Doğrulanmış_Teorem-497_(422_Özgün_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
 [![Kapsam: Lean Neyi Kanıtlar](https://img.shields.io/badge/Kapsam-Lean_Neyi_Kanıtlar-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
 [![Negatif Kontrol: 27/27](https://img.shields.io/badge/Negatif_Kontrol-27%2F27_Reddedildi-10b981.svg)](NegativeControls)
 [![Canlı Portal](https://img.shields.io/badge/GitHub_Pages-Etkileşimli_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
@@ -36,7 +36,7 @@ python -m pytest tests -v
 
 **Gözlemlenen Çıktı (`tools/lean_audit.py`):**
 ```text
-Files: 38 | Total: 485 (410 original TR + 75 adapted CC0) | Axiom checks: 464 | NegControls: 27/27 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
+Files: 39 | Total: 497 (422 original TR + 75 adapted CC0) | Axiom checks: 476 | NegControls: 27/27 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
 ```
 
 ---
@@ -109,5 +109,6 @@ Bu çalışmanın veri, dil modeli, kıyaslama ve biçimsel hukuk mantığı tem
 - **[lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) (`CC0-1.0`):** `TrLaw/Logic/` altındaki 13 dosyalık evrensel soyut hukuk mantığı çekirdeği (`75` uyarlanmış `0 sorry` teorem) için.
 - **[richardsondx/lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (`MIT`):** Kayan noktasız kesin rasyonel kesir (`num/den`) ve birebir resmi metin alıntısı doğrulama desenleri için.
 - **[mfurkanakinci/lean-turkish-law](https://github.com/mfurkanakinci/lean-turkish-law) (`MIT`):** Negatif kontroller, kaynak SHA-256 çıpaları ve sınırlı dört değerli açık doku sınırları alanındaki açık bilim kıyaslama pratikleri için.
+- **[eonurk/TR-law](https://github.com/eonurk/TR-law) (`MIT`, Copyright (c) 2026 E O Karakaslar, `@eonurkara`):** Konsolide `mevzuat.gov.tr` atıf grafı veri seti (`5.144` mevzuat, `59.783` atıf, `1.174` bozuk atıf, `70` AYM iptali, `92` kanun teklifi taraması; commit `8c3f98f`), `TrLaw/Corpus/MevzuatAtifAudit.lean` modülümüzün kaynak külliyatı.
 - **Shasta ([`@promptitative`](https://x.com/promptitative/status/2131593408133112274), [parça birleştirme kanıtı](https://x.com/promptitative/status/2131744352619855907), [PDF metin-katmanı denetimi](https://x.com/promptitative/status/2131759765797920789) ve [13-durumlu / 5-bit OR sıkıştırması](https://x.com/promptitative/status/2131774565479002223)):** (a) tekil okuma `BelirsizlikSebebi` düzeltmesi (`| [r] => eval r`), (b) parça birleştirme bileşimsizlik kanıtı (`YorumOzeti`), (c) `TreatyAudit.lean` UNTS/AİHS sayfa altbilgisi ve 1966 tarama OCR kusuru tespiti (çekirdek hijyen teoremleri ve `known_scanned_pdf_ocr_errata`), ve (d) 13-durumlu Myhill-Nerode bölümü (4-bit özel birleştirme) ile 5-bit bitwise-OR sıkıştırması (`YorumOzeti5`, `MinimalOzet`, `minimal_state_count_lower_bound` ve `bitwise_or_width_lower_bound` alt sınır kanıtları) için.
 - **Łukasz Szoszkiewicz ([`@lszoszk`](https://github.com/pCwOrM/lean-tr-law/issues/1), Adam Mickiewicz Üniversitesi):** Issue #1 kapsamında `TrLaw/Corpus/TreatyAudit.lean` içindeki UNTS Vol. 999 çekince sızması ile m.4(2) parantez kesintisini tespit ettiği ve kaynak-madde metin topraklamasını önerdiği (v0.4.1'de çift yönlü çekirdek doğrulaması ve `NC26`–`NC27` ile uygulanan) hakem incelemesi için.

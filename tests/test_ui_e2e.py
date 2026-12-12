@@ -128,7 +128,7 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
         page.on("pageerror", lambda err: page_errors.append(str(err)))
 
         page.goto(f"{portal_url}/index.html", wait_until="networkidle")
-        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '485'")
+        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '497'")
 
         # Tab 1: System-2 Query & Key management
         page.locator("button:has-text('TMK Saklı Pay')").click()
@@ -207,13 +207,13 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
         page.locator("button.tab-btn[onclick*='tabCatalog']").click()
         metrics = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
         assert metrics["sw"] <= metrics["iw"] + 1
-        assert "485 / 485" in page.locator("#thmCountLbl").inner_text()
+        assert "497 / 497" in page.locator("#thmCountLbl").inner_text()
 
         page.locator("#thmOrigin").select_option("original_trlaw")
-        assert "410 / 485" in page.locator("#thmCountLbl").inner_text()
+        assert "422 / 497" in page.locator("#thmCountLbl").inner_text()
 
         page.locator("#thmOrigin").select_option("adapted_cc0")
-        assert "75 / 485" in page.locator("#thmCountLbl").inner_text()
+        assert "75 / 497" in page.locator("#thmCountLbl").inner_text()
 
         page.locator("#thmOrigin").select_option("all")
         page.locator("#thmSearch").fill("Hierarchy")
@@ -242,6 +242,16 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
         assert page.locator("#anchorsTableBody tr").count() == 39
         assert page.locator("#rgCorpusTableBody tr").count() >= 10
         assert page.locator("#treatyCorpusTableBody tr").count() == 6
+        assert page.locator("#mevAtifTableBody tr").count() == 70
+        assert "70 / 70" in page.locator("#mevAtifCountLbl").inner_text()
+        page.locator("#mevAtifStatus").select_option("dogru")
+        assert "59 / 70" in page.locator("#mevAtifCountLbl").inner_text()
+        page.locator("#mevAtifStatus").select_option("all")
+        page.locator("#mevAtifScope").select_option("core_origin")
+        assert "30 / 30" in page.locator("#mevAtifCountLbl").inner_text()
+        page.locator("#mevAtifScope").select_option("core_target")
+        assert "44 / 44" in page.locator("#mevAtifCountLbl").inner_text()
+        page.locator("#mevAtifScope").select_option("aym")
         page.locator("#rgCorpusFilter").select_option("aym_collision")
         assert page.locator("#rgCorpusTableBody tr").count() >= 10
         page.locator("#rgCorpusFilter").select_option("all")
@@ -364,7 +374,7 @@ def test_bilingual_tr_en_completeness(portal_url: str) -> None:
 
         # 1) Live TR -> EN -> TR switching on index.html
         page.goto(f"{portal_url}/index.html", wait_until="networkidle")
-        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '485'")
+        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '497'")
         assert "Özgün TR" in page.locator("#lblThms").inner_text()
         page.locator("#langBtn").click()
         assert "Original TR" in page.locator("#lblThms").inner_text()
