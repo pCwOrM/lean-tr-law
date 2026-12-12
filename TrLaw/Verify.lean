@@ -361,6 +361,9 @@ on standard Lean 4 foundations (`propext`, `Classical.choice`, `Quot.sound`) or 
 #print axioms TrLaw.Logic.Hukum.veya_ihlal_ihlal
 #print axioms TrLaw.Logic.Hukum.yorumUzayi_bos_normBoslugu
 #print axioms TrLaw.Logic.Hukum.yorumUzayi_tek_korur
+#print axioms TrLaw.Logic.Hukum.yorumUzayi_tek_aynen_korur
+#print axioms TrLaw.Logic.Hukum.yorumUzayi_tek_eksikOlgu_korunur
+#print axioms TrLaw.Logic.Hukum.yorumUzayi_coklu_eksikOlgu_acikDoku_olmaz
 #print axioms TrLaw.Logic.Readings.grade_trichotomy
 #print axioms TrLaw.Logic.Readings.genuine_not_drafting
 #print axioms TrLaw.Logic.Readings.sound_not_genuine

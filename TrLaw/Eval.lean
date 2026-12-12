@@ -1,12 +1,12 @@
 import TrLaw
 
 /-!
-# TrLaw.Eval: Deterministic Executable Differential Evaluator (365 Golden Vectors)
+# TrLaw.Eval: Deterministic Executable Differential Evaluator (367 Golden Vectors)
 
 Copyright 2026 ITouch Systems (Cukurova University Technopark).
 Licensed under the Apache License, Version 2.0.
 
-Outputs a deterministic JSON array of 365 golden test vectors across all statutory
+Outputs a deterministic JSON array of 367 golden test vectors across all statutory
 and logic modules so `tools/verify_golden.py` can verify exact Lean-vs-Python parity.
 -/
 
@@ -32,6 +32,12 @@ def sinifStr : HukumSinifi → String
   | .belirsiz => "belirsiz"
   | .catisma => "catisma"
 
+def sebepStr : Hukum → String
+  | .belirsiz .eksikOlgu _ => "eksikOlgu"
+  | .belirsiz .acikDoku _ => "acikDoku"
+  | .belirsiz .normBoslugu _ => "normBoslugu"
+  | h => sinifStr h.sinif
+
 def eserDurumStr : EserKorumaDurumu → String
   | .serbestResmiMevzuat => "serbestResmiMevzuat"
   | .korumaAltinda => "korumaAltinda"
@@ -41,13 +47,15 @@ def vec (id mod out : String) : String :=
   "{\"id\":\"" ++ id ++ "\",\"module\":\"" ++ mod ++ "\",\"output\":\"" ++ out ++ "\"}"
 
 def allVectors : List String :=
-  [ -- OpenTexture (6)
+  [ -- OpenTexture (8)
     vec "ot_01" "OpenTexture" (sinifStr (Hukum.ve (.saglandi ["a"]) (.belirsiz .acikDoku ["b"])).sinif)
   , vec "ot_02" "OpenTexture" (sinifStr (Hukum.ve (.ihlal ["a"]) (.belirsiz .acikDoku ["b"])).sinif)
   , vec "ot_03" "OpenTexture" (sinifStr (Hukum.ve (.catisma ["a"]) (.saglandi ["b"])).sinif)
   , vec "ot_04" "OpenTexture" (sinifStr (Hukum.veya (.saglandi ["a"]) (.belirsiz .eksikOlgu ["b"])).sinif)
   , vec "ot_05" "OpenTexture" (sinifStr (Hukum.veya (.belirsiz .acikDoku ["a"]) (.ihlal ["b"])).sinif)
   , vec "ot_06" "OpenTexture" (sinifStr (Hukum.degil (.belirsiz .acikDoku ["a"])).sinif)
+  , vec "ot_07" "OpenTexture" (sebepStr (Hukum.yorumUzayiDegerlendir [()] (fun _ => m148BireyselBasvuru none 10 false)))
+  , vec "ot_08" "OpenTexture" (sebepStr (Hukum.yorumUzayiDegerlendir [()] (fun _ => m148BireyselBasvuru (some true) 30 true)))
     -- Hierarchy & AYM (4)
   , vec "hi_01" "Hierarchy" (toString (decide (NormRank.anayasa.level > NormRank.ay90InsanHaklari.level)))
   , vec "hi_02" "Hierarchy" (toString (decide (NormRank.ay90InsanHaklari.level > NormRank.kanunVeOhalCBK.level)))

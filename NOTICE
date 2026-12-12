@@ -54,3 +54,10 @@ Third-Party & Upstream Attributions:
    https://github.com/mfurkanakinci/lean-turkish-law) for open-science
    benchmarks and best practices in negative-control fixtures, source-anchor
    pinning, and bounded four-valued open-texture boundaries.
+
+5. Community Code Review & Bug Reports (Acknowledgments)
+   We gratefully acknowledge Shasta (@promptitative,
+   https://x.com/promptitative/status/2131593408133112274) for identifying
+   the singleton reading-space reason erasure in
+   `TrLaw.Logic.Hukum.yorumUzayiDegerlendir` (OpenTexture.lean) and suggesting
+   the `| [r] => eval r` fix.

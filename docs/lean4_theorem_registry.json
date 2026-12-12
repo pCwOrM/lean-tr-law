@@ -1,13 +1,13 @@
 {
   "schema": "werr.lean4_science_bridge.v3",
-  "generated_utc": "2026-12-12T02:23:55Z",
+  "generated_utc": "2026-12-12T08:39:14Z",
   "total_suites": 15,
   "total_files": 88,
   "total_verified_theorems": 1295,
   "external_reference_suites_count": 4,
   "external_reference_files": 72,
-  "external_reference_theorems": 1699,
-  "total_searchable_theorems": 2994,
+  "external_reference_theorems": 1702,
+  "total_searchable_theorems": 2997,
   "zero_sorry_verified": true,
   "suites": [
     {
@@ -3891,7 +3891,7 @@
       "doi": "Upstream CC0-1.0 Public Domain",
       "arxiv": "Core Lean 4 (Zero Mathlib)",
       "files_count": 16,
-      "theorems_count": 121,
+      "theorems_count": 124,
       "real_sorry_files": [],
       "files": [
         "TrLaw/Eval.lean",
@@ -4001,6 +4001,9 @@
         "veya_ihlal_ihlal",
         "yorumUzayi_bos_normBoslugu",
         "yorumUzayi_tek_korur",
+        "yorumUzayi_tek_aynen_korur",
+        "yorumUzayi_tek_eksikOlgu_korunur",
+        "yorumUzayi_coklu_eksikOlgu_acikDoku_olmaz",
         "grade_trichotomy",
         "genuine_not_drafting",
         "sound_not_genuine",

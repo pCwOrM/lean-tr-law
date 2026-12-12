@@ -4,24 +4,24 @@
   "route": "A+B+C",
   "bommarito_level": "L3",
   "files_checked": 36,
-  "total_theorems": 396,
-  "original_trlaw_theorems": 321,
+  "total_theorems": 399,
+  "original_trlaw_theorems": 324,
   "adapted_kernel_theorems": 75,
   "sorry_count": 0,
   "violations": [],
-  "verified_axiom_checks": 393,
+  "verified_axiom_checks": 396,
   "negative_controls_total": 25,
   "negative_controls_passed": 25,
-  "golden_vectors_total": 365,
-  "golden_vectors_passed": 365,
+  "golden_vectors_total": 367,
+  "golden_vectors_passed": 367,
   "source_anchors_total": 39,
   "source_anchors_verified": 39,
   "fault_split": {
-    "kernel_proved_theorems": 396,
-    "original_trlaw_theorems": 321,
+    "kernel_proved_theorems": 399,
+    "original_trlaw_theorems": 324,
     "adapted_cc0_theorems": 75,
     "kernel_rejected_negative_controls": 25,
-    "differential_golden_vectors": 365,
+    "differential_golden_vectors": 367,
     "source_sha256_anchors": 39,
     "llm_only_unverified_findings": 0
   },
@@ -69,7 +69,7 @@
     "TrLaw/Logic/Law.lean": 6,
     "TrLaw/Logic/Measure.lean": 9,
     "TrLaw/Logic/Norm.lean": 2,
-    "TrLaw/Logic/OpenTexture.lean": 22,
+    "TrLaw/Logic/OpenTexture.lean": 25,
     "TrLaw/Logic/Reading.lean": 5,
     "TrLaw/Logic/Refine.lean": 5,
     "TrLaw/Logic/Resolution.lean": 11,
@@ -80,5 +80,5 @@
     "TrLaw/Struct/Basic.lean": 10,
     "TrLaw/Verify.lean": 0
   },
-  "corpus_sha256": "9e02a10c9cb6388dc118a480fe2be8f90d57a32470dc3991bcba155c842bdccf"
+  "corpus_sha256": "18800dd36a8d6bb0aded397a6017a65422c3e3b465d1f1e8e020994274f195ab"
 }

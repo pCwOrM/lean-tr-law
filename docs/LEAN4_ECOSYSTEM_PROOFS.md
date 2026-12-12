@@ -1,12 +1,12 @@
 # WERR / Dagli Lab Canonical Lean 4 Science & Law Bridge Proofs
 
-> **Schema:** `werr.lean4_science_bridge.v3` | **Generated (UTC):** `2026-12-12T02:23:55Z` | **Zero-Sorry Verified:** `True`
+> **Schema:** `werr.lean4_science_bridge.v3` | **Generated (UTC):** `2026-12-12T08:39:14Z` | **Zero-Sorry Verified:** `True`
 
 ## Summary Metrics
 
 - **Original Verified Corpus:** `15` suites | `88` files | **`1,295` machine-checked theorems** (`0 real sorry`)
-- **Indexed External Axiom-Free Reference Libraries (Cited Separately with Upstream Licenses):** `4` libraries | `72` files | **`1,699` verified theorems**
-- **Total Searchable `0 sorry` Theorems:** **`2,994`** across **`11` preserved disciplines** and **`5` verified formal bridges**
+- **Indexed External Axiom-Free Reference Libraries (Cited Separately with Upstream Licenses):** `4` libraries | `72` files | **`1,702` verified theorems**
+- **Total Searchable `0 sorry` Theorems:** **`2,997`** across **`11` preserved disciplines** and **`5` verified formal bridges**
 
 ## 1. Original Verified Suites (`0 real sorry`)
 
@@ -35,7 +35,7 @@
 | `lean-geometry-pde` | `geometry-pde` | `MIT` | 37 | **659** | https://github.com/richardsondx/lean-geometry-pde |
 | `deepmind-paperlib-werr-core` | `multi-domain-deepmind` | `Apache-2.0` | 15 | **630** | https://github.com/google-deepmind/formal-papers |
 | `operatorphoenix-quadro-vc` | `formal-verification-ai` | `Apache-2.0 / CC-BY-4.0` | 4 | **289** | https://github.com/OperatorPhoenix/lean4-standalone-proofs |
-| `lexifina-lean-us-law-logic` | `formal-law-universal` | `CC0-1.0` | 16 | **121** | https://github.com/lexifina/lean-us-law |
+| `lexifina-lean-us-law-logic` | `formal-law-universal` | `CC0-1.0` | 16 | **124** | https://github.com/lexifina/lean-us-law |
 
 ## 3. Verified Formal Bridge Links (`WerrScienceBridge` & `Lean-TR-Law`)
 

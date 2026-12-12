@@ -87,14 +87,14 @@ def test_lean_audit_zero_sorry_zero_violations():
     assert res["violations"] == []
     assert res["sorry_count"] == 0
     assert res["files_checked"] == 36
-    assert res["total_theorems"] == 396
-    assert res["original_trlaw_theorems"] == 321
+    assert res["total_theorems"] == 399
+    assert res["original_trlaw_theorems"] == 324
     assert res["adapted_kernel_theorems"] == 75
-    assert res["verified_axiom_checks"] == 393
+    assert res["verified_axiom_checks"] == 396
     assert res["negative_controls_total"] == 25
     assert res["negative_controls_passed"] == 25
-    assert res["golden_vectors_total"] == 365
-    assert res["golden_vectors_passed"] == 365
+    assert res["golden_vectors_total"] == 367
+    assert res["golden_vectors_passed"] == 367
     assert res["source_anchors_total"] == 39
     assert res["source_anchors_verified"] == 39
     assert res["route"] == "A+B+C"

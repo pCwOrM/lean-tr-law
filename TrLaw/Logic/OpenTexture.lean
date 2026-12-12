@@ -93,20 +93,33 @@ def degil : Hukum → Hukum
   | .belirsiz s gs => .belirsiz s gs
   | .catisma gs => .catisma gs
 
-/-- Evaluate a list of admissible legal readings into a single verdict. -/
+/-- Evaluate a list of admissible legal readings into a single verdict.
+Singleton readings (`[r]`) return `eval r` directly, preserving both `BelirsizlikSebebi`
+and rationale strings (fix credited to Shasta / `@promptitative`,
+https://x.com/promptitative/status/2131593408133112274). Multi-reading spaces preserve
+the sharpest `BelirsizlikSebebi` instead of collapsing `.eksikOlgu` or `.normBoslugu`
+into `.acikDoku`. -/
 def yorumUzayiDegerlendir {R : Type} (yorumlar : List R) (eval : R → Hukum) : Hukum :=
   match yorumlar with
   | [] => .belirsiz .normBoslugu ["Yorum uzayı boş"]
-  | r :: rs =>
-    let verdicts := (r :: rs).map eval
+  | [r] => eval r
+  | r :: r2 :: rs =>
+    let verdicts := (r :: r2 :: rs).map eval
     let hasCatisma := verdicts.any (fun v => v.sinif == .catisma)
     let hasSaglandi := verdicts.any (fun v => v.sinif == .saglandi)
     let hasIhlal := verdicts.any (fun v => v.sinif == .ihlal)
     let hasBelirsiz := verdicts.any (fun v => v.sinif == .belirsiz)
+    let hasAcikDoku := verdicts.any (fun v => match v with | .belirsiz .acikDoku _ => true | _ => false)
+    let hasEksikOlgu := verdicts.any (fun v => match v with | .belirsiz .eksikOlgu _ => true | _ => false)
     if hasCatisma || (hasSaglandi && hasIhlal) then
       .catisma ["Yorumlar arasında doğrudan hüküm çatışması"]
     else if hasBelirsiz then
-      .belirsiz .acikDoku ["En az bir kabul edilebilir yorum açık dokuya bağlı"]
+      if hasAcikDoku then
+        .belirsiz .acikDoku ["En az bir kabul edilebilir yorum açık dokuya bağlı"]
+      else if hasEksikOlgu then
+        .belirsiz .eksikOlgu ["En az bir kabul edilebilir yorumda eksik olgu var"]
+      else
+        .belirsiz .normBoslugu ["En az bir kabul edilebilir yorumda norm boşluğu var"]
     else if hasIhlal then
       .ihlal ["Tüm kabul edilebilir yorumlarda ihlal"]
     else
@@ -200,7 +213,20 @@ theorem yorumUzayi_bos_normBoslugu {R : Type} (eval : R → Hukum) :
 
 theorem yorumUzayi_tek_korur {R : Type} (r : R) (eval : R → Hukum) :
     (yorumUzayiDegerlendir [r] eval).sinif = (eval r).sinif := by
-  cases h : eval r <;> simp [yorumUzayiDegerlendir, sinif, h]
+  simp [yorumUzayiDegerlendir]
+
+theorem yorumUzayi_tek_aynen_korur {R : Type} (r : R) (eval : R → Hukum) :
+    yorumUzayiDegerlendir [r] eval = eval r := rfl
+
+theorem yorumUzayi_tek_eksikOlgu_korunur {R : Type} (r : R) (eval : R → Hukum) (gs : List String)
+    (h : eval r = .belirsiz .eksikOlgu gs) :
+    yorumUzayiDegerlendir [r] eval = .belirsiz .eksikOlgu gs := by
+  simpa [yorumUzayiDegerlendir] using h
+
+theorem yorumUzayi_coklu_eksikOlgu_acikDoku_olmaz {R : Type} (r1 r2 : R) (eval : R → Hukum) (g1 g2 : List String)
+    (h1 : eval r1 = .belirsiz .eksikOlgu g1) (h2 : eval r2 = .belirsiz .eksikOlgu g2) :
+    yorumUzayiDegerlendir [r1, r2] eval = .belirsiz .eksikOlgu ["En az bir kabul edilebilir yorumda eksik olgu var"] := by
+  simp [yorumUzayiDegerlendir, h1, h2, sinif]
 
 end Hukum
 

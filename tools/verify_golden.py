@@ -55,6 +55,8 @@ def expected_vectors() -> Dict[str, str]:
         "ot_04": "saglandi",
         "ot_05": "belirsiz",
         "ot_06": "belirsiz",
+        "ot_07": "eksikOlgu",
+        "ot_08": "acikDoku",
         "hi_01": "true",
         "hi_02": "true",
         "aym_01": "true",

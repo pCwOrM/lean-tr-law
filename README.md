@@ -4,7 +4,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Zero_Mathlib)-purple.svg)](lean-toolchain)
-[![Theorems: 396 Verified](https://img.shields.io/badge/Verified_Theorems-396_(321_Original_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
+[![Theorems: 399 Verified](https://img.shields.io/badge/Verified_Theorems-399_(324_Original_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
 [![Route: A+B+C | L3](https://img.shields.io/badge/Route-A%2BB%2BC_(Bommarito_L3)-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
 [![Negative Controls: 25/25](https://img.shields.io/badge/Negative_Controls-25%2F25_Rejected-10b981.svg)](NegativeControls)
 [![Live Portal](https://img.shields.io/badge/GitHub_Pages-Interactive_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
@@ -67,7 +67,7 @@ Files: 34 | Total: 324 (249 original TR + 75 adapted CC0) | Axiom checks: 68 | N
    - `SurelerHMK6100.lean`: National holidays (Law No. 2429) and Civil Procedure (HMK 6100 m.93/102/104) business-day rollover and judicial recess 7-day extension proofs.
 4. Negative Controls, Differential Parity & Frontier System-2 Auto-Fallback Router:
    - `NegativeControls/NC01..NC25`: 25 deliberately false legal claims rejected by the Lean 4 kernel (`25/25` verified in CI).
-   - `TrLaw/Eval.lean` + `tools/verify_golden.py`: Compiled `lake exe trlaw_eval` binary verified against Python on **365/365** golden test vectors.
+   - `TrLaw/Eval.lean` + `tools/verify_golden.py`: Compiled `lake exe trlaw_eval` binary verified against Python on **367/367** golden test vectors.
    - `tools/system2_router.py` & `docs/js/system2_router.js`: Grounded in Lean 4 System-1 (`docs/theorem_catalog.json`), running multi-model/multi-key Gemini + OpenRouter auto-fallback cascades with a guaranteed zero-key deterministic Lean 4 brief.
 
 ---
@@ -81,7 +81,7 @@ Files: 34 | Total: 324 (249 original TR + 75 adapted CC0) | Axiom checks: 68 | N
 | `source-fidelity` | Verified | `data/source_anchors.json` (`39/39` SHA-256 + verbatim Lean checks) |
 | `versions` | Verified | `TrLaw/Logic/Time.lean`, `TrLaw/Logic/Amend.lean`, `KVKK6698.lean`, `AnayasaReplay.lean` |
 | `calc-properties` | Verified | `TCK5237.lean`, `TCK7LeheKanun.lean`, `IsKanunu4857.lean`, `TBK6098.lean`, `TMK4721Miras.lean`, `TTK6102.lean`, `VUK213KDV3065.lean`, `FSEK5846TKHK6502.lean` |
-| `differential` | Verified | `TrLaw/Eval.lean`, `tools/verify_golden.py` (`365/365` Lean vs Python parity) |
+| `differential` | Verified | `TrLaw/Eval.lean`, `tools/verify_golden.py` (`367/367` Lean vs Python parity) |
 | `procedure` | Verified | `AnayasaM90AIHS.lean` (`m148BireyselBasvuru`), `TTK6102.lean` (`nisapSaglandiMi`), `IsKanunu4857.lean` (`m.26`) |
 | `deontic-types` | Verified | `TrLaw/Logic/Norm.lean`, `TrLaw/Logic/DeonticTR.lean` (`OverrideTR`) |
 | `open-texture` | Verified | `TrLaw/Logic/OpenTexture.lean`, `AnayasaM90AIHS.lean` (`16`-cell space), `IsKanunu4857.lean`, `TBK6098.lean`, `TTK6102.lean` |
@@ -119,3 +119,4 @@ We gratefully acknowledge the open-science communities and researchers whose dat
 - [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) (`CC0-1.0`): Upstream source of the 13-file universal abstract legal logic kernel (`75` adapted `0 sorry` theorems in `TrLaw/Logic/`).
 - [richardsondx/lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (`MIT`): Inspiration for float-free statutory rational arithmetic (`num/den`) and verbatim statutory quote verification.
 - [mfurkanakinci/lean-turkish-law](https://github.com/mfurkanakinci/lean-turkish-law) (`MIT`): Peer Turkish formal-law project whose open-science benchmarks for negative controls, source-anchor pinning, and bounded open-texture boundaries informed best practices in Phase 2.
+- **Shasta ([`@promptitative`](https://x.com/promptitative/status/2131593408133112274)):** Community code review that identified the singleton `BelirsizlikSebebi` erasure in `yorumUzayiDegerlendir` (`TrLaw/Logic/OpenTexture.lean`) and suggested `| [r] => eval r`.
