@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://openrouter.ai http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
 <title>lean-tr-law | Kullanım Kılavuzu</title>
 <link rel="stylesheet" href="css/portal.css">
 </head>
@@ -19,7 +21,7 @@
         <a class="btn" href="halk-dili.html" data-tr="Halk Diliyle" data-en="Plain Language">Halk Diliyle</a>
         <a class="btn" href="ecosystem.html" data-tr="Külliyat" data-en="Corpus">Külliyat</a>
         <button class="btn" id="langBtn" onclick="toggleLang()">EN</button>
-        <a class="btn" href="https://github.com/pCwOrM/lean-tr-law" target="_blank">GitHub</a>
+        <a class="btn" href="https://github.com/pCwOrM/lean-tr-law" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
@@ -112,7 +114,7 @@ python tools/system2_router.py --query "TMK saklı pay oranı nedir?"</pre>
 
   <footer>
     <span data-tr="ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır." data-en="ITouch Systems (Cukurova University Technopark) · Law is not guessed; it is proved.">ITouch Systems (Cukurova University Technopark) · Hukuk tahmin edilmez, kanıtlanır.</span>
-    <span class="footer-links"><a href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a><a href="kilavuz.html" data-tr="Kılavuz" data-en="Guide">Kılavuz</a><a href="teknoloji.html" data-tr="Teknoloji" data-en="Technology">Teknoloji</a><a href="halk-dili.html" data-tr="Halk Diliyle" data-en="Plain Words">Halk Diliyle</a><a href="ecosystem.html" data-tr="Külliyat" data-en="Corpus">Külliyat</a><a class="notice-link" href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" target="_blank">NOTICE</a></span>
+    <span class="footer-links"><a href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a><a href="kilavuz.html" data-tr="Kılavuz" data-en="Guide">Kılavuz</a><a href="teknoloji.html" data-tr="Teknoloji" data-en="Technology">Teknoloji</a><a href="halk-dili.html" data-tr="Halk Diliyle" data-en="Plain Words">Halk Diliyle</a><a href="ecosystem.html" data-tr="Külliyat" data-en="Corpus">Külliyat</a><a class="notice-link" href="https://github.com/pCwOrM/lean-tr-law/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a></span>
   </footer>
 </div>
 <script src="js/nav.js"></script>

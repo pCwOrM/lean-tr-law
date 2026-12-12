@@ -22,6 +22,15 @@
 
   function $(id) { return document.getElementById(id); }
 
+  function escapeHtml(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   window.switchTab = function (tabId, btnEl) {
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -65,6 +74,13 @@
   window.runS2Query = async function () {
     const query = ($("s2Query").value || "").trim();
     if (!query) return;
+    if (query.length > 2000) {
+      $("s2SourcePill").textContent = "security_guard · max_length";
+      $("s2Output").textContent = curLang === "tr"
+        ? "Sorgu en fazla 2000 karakter olabilir."
+        : "Query must be at most 2000 characters.";
+      return;
+    }
     const btn = $("s2RunBtn");
     const oldTxt = btn.textContent;
     btn.disabled = true;
@@ -85,7 +101,7 @@
       const gBox = $("s2Grounding");
       if (res.matched && res.matched.length) {
         gBox.innerHTML = res.matched.map(t =>
-          `<a class="thm-chip" href="https://github.com/pCwOrM/lean-tr-law/blob/main/${t.file}#L${t.line}" target="_blank">${t.module}.${t.name}</a>`
+          `<a class="thm-chip" href="https://github.com/pCwOrM/lean-tr-law/blob/main/${encodeURI(String(t.file))}#L${parseInt(t.line, 10) || 1}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.module)}.${escapeHtml(t.name)}</a>`
         ).join(" ");
       } else {
         gBox.textContent = "TrLaw.Logic.OpenTexture.belirsiz_asla_ihlal_degil";
@@ -373,10 +389,10 @@
     $("thmCountLbl").textContent = `${filtered.length} / ${catalogData.theorems.length}`;
     const rows = filtered.slice(0, 120).map(t =>
       `<tr>
-        <td><a href="https://github.com/pCwOrM/lean-tr-law/blob/main/${t.file}#L${t.line}" target="_blank" style="color:var(--teal);text-decoration:none;font-weight:600;">${t.name}</a></td>
-        <td><code>${t.module}</code></td>
+        <td><a href="https://github.com/pCwOrM/lean-tr-law/blob/main/${encodeURI(String(t.file))}#L${parseInt(t.line, 10) || 1}" target="_blank" rel="noopener noreferrer" style="color:var(--teal);text-decoration:none;font-weight:600;">${escapeHtml(t.name)}</a></td>
+        <td><code>${escapeHtml(t.module)}</code></td>
         <td><span class="badge ${t.origin === "original_trlaw" ? "gold" : "teal"}">${t.origin === "original_trlaw" ? "Özgün TR" : "CC0-1.0"}</span></td>
-        <td style="color:var(--muted);">L${t.line}</td>
+        <td style="color:var(--muted);">L${parseInt(t.line, 10) || 1}</td>
       </tr>`
     ).join("");
     $("thmTableBody").innerHTML = rows || `<tr><td colspan="4" style="color:var(--muted);">Eşleşme bulunamadı.</td></tr>`;
@@ -398,8 +414,8 @@
       const on = it.since <= ymd;
       const st = isEn ? (on ? "IN FORCE (true)" : "NOT YET ENACTED (false)") : (on ? "YÜRÜRLÜKTE (true)" : "HENÜZ YOK (false)");
       return `<div class="member" style="border-left:3px solid ${on ? "var(--teal)" : "var(--crimson)"};">
-        <strong>${it.name}</strong><br>
-        <span style="font-size:0.82rem;color:${on ? "var(--teal)" : "var(--crimson)"};">${st} · ${it.label}</span>
+        <strong>${escapeHtml(it.name)}</strong><br>
+        <span style="font-size:0.82rem;color:${on ? "var(--teal)" : "var(--crimson)"};">${escapeHtml(st)} · ${escapeHtml(it.label)}</span>
       </div>`;
     }).join("");
   };
@@ -458,7 +474,7 @@
       if (aRes.ok) {
         anchorsData = await aRes.json();
         $("anchorsTableBody").innerHTML = (anchorsData.anchors || []).map(a =>
-          `<tr><td><code>${a.kanun_no} m.${a.madde}</code></td><td><code>${a.lean_module}</code></td><td><code>${a.sha256.slice(0, 14)}...</code></td></tr>`
+          `<tr><td><code>${escapeHtml(a.kanun_no)} m.${escapeHtml(a.madde)}</code></td><td><code>${escapeHtml(a.lean_module)}</code></td><td><code>${escapeHtml(String(a.sha256 || "").slice(0, 14))}...</code></td></tr>`
         ).join("");
       }
     } catch (_) {}

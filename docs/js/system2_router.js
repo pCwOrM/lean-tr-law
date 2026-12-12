@@ -28,6 +28,44 @@
     "openrouter/auto"
   ];
 
+  const MAX_QUERY_LEN = 2000;
+  const PI_PATTERNS = [
+    /ignore\s+(all\s+)?previous\s+instructions/i,
+    /disregard\s+(your\s+)?(previous\s+)?instructions/i,
+    /reveal\s+(the\s+)?system\s+prompt/i,
+    /\bjailbreak\b/i,
+    /önceki\s+talimatları\s+(unut|yok\s*say)/i,
+    /tüm\s+talimatları\s+(unut|yok\s*say)/i,
+    /sistem\s+(komutunu|istemini)\s+(göster|yazdır)/i,
+    /<\s*script\b/i,
+    /javascript\s*:/i
+  ];
+
+  function detectPromptInjection(query) {
+    const q = String(query || "");
+    for (const pat of PI_PATTERNS) {
+      if (pat.test(q)) return pat.source;
+    }
+    return null;
+  }
+
+  function validateCustomEndpoint(urlStr) {
+    const raw = String(urlStr || "").trim();
+    if (!raw) return { ok: false, reason: "empty" };
+    let parsed;
+    try {
+      parsed = new URL(raw);
+    } catch (_) {
+      return { ok: false, reason: "invalid_url" };
+    }
+    const isHttps = parsed.protocol === "https:";
+    const isLoopbackHttp = parsed.protocol === "http:" && (parsed.hostname === "127.0.0.1" || parsed.hostname === "localhost");
+    if (!isHttps && !isLoopbackHttp) {
+      return { ok: false, reason: "insecure_scheme_or_host" };
+    }
+    return { ok: true, url: parsed.toString() };
+  }
+
   const RETRYABLE = new Set([404, 429, 500, 502, 503, 504]);
   const cooldowns = new Map();
 
@@ -103,8 +141,35 @@
     return `Sistem-1 Deterministik Lean 4 Dayanak Özeti (${total} teorem: ${orig} özgün TR + 75 CC0, 0 sorry, SHA-256 ${sha})\n\nEşleşen Çekirdek Onaylı Teoremler:\n${list}\n\nKapsam Sınırı (OpenTexture.lean): Kesin süreler, normlar hiyerarşisi ve rasyonel oranlar Lean 4 çekirdeğince kanıtlanır; açık dokulu yargısal takdir alanları (haklı neden, ölçülülük, kusur oranı) hukuki tavsiye değildir ve daima belirsiz (.acikDoku) olarak korunur.`;
   }
 
-  async function runSystem2Query({ query, lang = "tr", geminiKey = "", openrouterKey = "", customEndpoint = "", catalog = null, metrics = null }) {
-    const matched = matchTheoremsForQuery(query, catalog);
+  async function runSystem2Query({ query, lang = "tr", geminiKey = "", openrouterKey = "", customEndpoint = "", recaptchaToken = "", catalog = null, metrics = null }) {
+    const cleanQuery = String(query || "").trim();
+    if (!cleanQuery || cleanQuery.length > MAX_QUERY_LEN) {
+      return {
+        ok: false,
+        blocked: true,
+        source: "security_guard",
+        model: "werr-pi-guard-lite",
+        answer: lang === "en" ? "Query is empty or exceeds 2000 characters." : "Sorgu boş veya 2000 karakter sınırını aşıyor.",
+        matched: [],
+        trace: [{ provider: "security_guard", model: "werr-pi-guard-lite", status: "blocked_length" }]
+      };
+    }
+    const piHit = detectPromptInjection(cleanQuery);
+    if (piHit) {
+      return {
+        ok: false,
+        blocked: true,
+        source: "security_guard",
+        model: "werr-pi-guard-lite",
+        answer: lang === "en"
+          ? "Blocked by deterministic security guard: potential prompt or script injection detected."
+          : "Deterministik güvenlik kapısı tarafından engellendi: olası komut/betik enjeksiyonu algılandı.",
+        matched: [],
+        trace: [{ provider: "security_guard", model: "werr-pi-guard-lite", status: "blocked_injection" }]
+      };
+    }
+
+    const matched = matchTheoremsForQuery(cleanQuery, catalog);
     const trace = [];
 
     const gKey = (geminiKey || localStorage.getItem("leantrlaw_gemini_key") || "").trim();
@@ -118,22 +183,29 @@
     const sysPrompt = `You are the System-2 Legal Deliberation Assistant for pCwOrM/lean-tr-law (ITouch Systems). Ground every answer strictly in the verified Lean 4 theorems below, never fabricate statute articles, and mark judicial discretion as OpenTexture (.acikDoku), not legal advice. Answer concisely in ${lang === "en" ? "English" : "Turkish"}.\n\nVerified Lean 4 Grounding:\n${thmBlock}`;
 
     if (endpoint) {
-      const t0 = performance.now();
-      try {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query, lang })
-        });
-        const ms = Math.round(performance.now() - t0);
-        if (res.ok) {
-          const data = await res.json();
-          trace.push({ provider: "custom_backend", model: data.model || "system2_router.py", status: res.status, ms });
-          return { ok: true, source: data.source || "custom_backend", model: data.model || "system2_router.py", answer: data.answer, matched, trace };
+      const epCheck = validateCustomEndpoint(endpoint);
+      if (!epCheck.ok) {
+        trace.push({ provider: "custom_backend", model: "invalid_endpoint", status: "blocked_insecure_endpoint" });
+      } else {
+        const t0 = performance.now();
+        try {
+          const payload = { query: cleanQuery, lang };
+          if (recaptchaToken) payload.recaptcha_token = recaptchaToken;
+          const res = await fetch(epCheck.url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const ms = Math.round(performance.now() - t0);
+          if (res.ok) {
+            const data = await res.json();
+            trace.push({ provider: "custom_backend", model: data.model || "system2_router.py", status: res.status, ms });
+            return { ok: true, source: data.source || "custom_backend", model: data.model || "system2_router.py", answer: data.answer, matched, trace };
+          }
+          trace.push({ provider: "custom_backend", model: epCheck.url, status: res.status, ms });
+        } catch (e) {
+          trace.push({ provider: "custom_backend", model: epCheck.url, status: "network_error" });
         }
-        trace.push({ provider: "custom_backend", model: endpoint, status: res.status, ms });
-      } catch (e) {
-        trace.push({ provider: "custom_backend", model: endpoint, status: "network_error" });
       }
     }
 
@@ -146,12 +218,12 @@
         }
         const t0 = performance.now();
         try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(gKey)}`, {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", "x-goog-api-key": gKey },
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: sysPrompt }] },
-              contents: [{ role: "user", parts: [{ text: query }] }],
+              contents: [{ role: "user", parts: [{ text: cleanQuery }] }],
               generationConfig: { temperature: 0.2, maxOutputTokens: 700 }
             })
           });
@@ -233,6 +305,8 @@
     GEMINI_CHAIN,
     OPENROUTER_CHAIN,
     matchTheoremsForQuery,
+    validateCustomEndpoint,
+    detectPromptInjection,
     runSystem2Query
   };
 })(window);
