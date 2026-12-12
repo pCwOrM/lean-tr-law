@@ -86,17 +86,21 @@ def test_lean_audit_zero_sorry_zero_violations():
     res = audit_lean_files(run_expensive_checks=True)
     assert res["violations"] == []
     assert res["sorry_count"] == 0
-    assert res["files_checked"] == 36
-    assert res["total_theorems"] == 404
-    assert res["original_trlaw_theorems"] == 329
+    assert res["files_checked"] == 38
+    assert res["total_theorems"] == 416
+    assert res["original_trlaw_theorems"] == 341
     assert res["adapted_kernel_theorems"] == 75
-    assert res["verified_axiom_checks"] == 401
+    assert res["verified_axiom_checks"] == 413
     assert res["negative_controls_total"] == 25
     assert res["negative_controls_passed"] == 25
     assert res["golden_vectors_total"] == 371
     assert res["golden_vectors_passed"] == 371
     assert res["source_anchors_total"] == 39
     assert res["source_anchors_verified"] == 39
+    assert res["corpus_audit"]["treaty_corpus"]["instruments"]["iccpr_articles"] == 53
+    assert res["corpus_audit"]["treaty_corpus"]["instruments"]["echr_en_tr_parity"] is True
+    assert res["corpus_audit"]["resmi_gazete_corpus"]["laws_parsed"] >= 200
+    assert res["corpus_audit"]["resmi_gazete_corpus"]["aym_annulment_pairs"] >= 100
 
 
 def test_system2_router_auto_fallback_and_zero_key():

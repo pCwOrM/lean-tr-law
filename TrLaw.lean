@@ -32,3 +32,5 @@ import TrLaw.Acts.VUK213KDV3065
 import TrLaw.Acts.FSEK5846TKHK6502
 import TrLaw.Acts.SurelerHMK6100
 import TrLaw.Acts.YargitayIctihatTMK1
+import TrLaw.Corpus.TreatyAudit
+import TrLaw.Corpus.ResmiGazeteAudit

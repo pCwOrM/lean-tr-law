@@ -12,7 +12,7 @@
 <div class="wrap">
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.3.3</span></a>
+      <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.4.0</span></a>
       <button class="menu-toggle" id="menuToggleBtn" aria-expanded="false" onclick="toggleMobileMenu()" data-tr="Menü" data-en="Menu">Menü</button>
       <nav class="nav-links" id="portalNavLinks">
         <a class="btn primary active-page" href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a>
@@ -42,15 +42,15 @@
 
   <section class="kpi-row">
     <div class="kpi">
-      <div class="val" id="kpiThms">404</div>
-      <div class="lbl" id="lblThms" data-tr="329 Özgün TR + 75 CC0 (0 sorry)" data-en="329 Original TR + 75 CC0 (0 sorry)">329 Özgün TR + 75 CC0 (0 sorry)</div>
+      <div class="val" id="kpiThms">416</div>
+      <div class="lbl" id="lblThms" data-tr="341 Özgün TR + 75 CC0 (0 sorry)" data-en="341 Original TR + 75 CC0 (0 sorry)">341 Özgün TR + 75 CC0 (0 sorry)</div>
     </div>
     <div class="kpi teal">
-      <div class="val" id="kpiFiles">36</div>
+      <div class="val" id="kpiFiles">38</div>
       <div class="lbl" id="lblFiles" data-tr="Derlenen Lean 4 Modülü (Sıfır Mathlib)" data-en="Lean 4 Modules (Zero Mathlib)">Derlenen Lean 4 Modülü (Sıfır Mathlib)</div>
     </div>
     <div class="kpi">
-      <div class="val" id="kpiAxioms">401 / 401</div>
+      <div class="val" id="kpiAxioms">413 / 413</div>
       <div class="lbl" id="lblAxioms" data-tr="Standart Aksiyom Denetimi (#print axioms)" data-en="Standard Axiom Audit (#print axioms)">Standart Aksiyom Denetimi (#print axioms)</div>
     </div>
     <div class="kpi teal">
@@ -317,9 +317,47 @@
   <section id="tabAudit" class="tab-panel">
     <div class="card">
       <h2 data-tr="Çapraz Doğrulama &amp; Negatif Kontroller" data-en="Differential Parity &amp; Negative Controls">Çapraz Doğrulama &amp; Negatif Kontroller</h2>
-      <p class="desc" id="goldenSummaryLbl">365 / 365 Altın Vektör Birebir Eşleşti</p>
+      <p class="desc" id="goldenSummaryLbl">371 / 371 Altın Vektör Birebir Eşleşti</p>
       <p class="desc" data-tr="25 / 25 kasıtlı yanlış iddia (NegativeControls/NC01..NC25) Lean 4 çekirdeği tarafından reddedilir." data-en="25 / 25 deliberately false legal claims (NegativeControls/NC01..NC25) are rejected by the Lean 4 kernel.">25 / 25 kasıtlı yanlış iddia (<code>NegativeControls/NC01..NC25</code>) Lean 4 çekirdeği tarafından reddedilir.</p>
     </div>
+
+    <div class="card gold-top">
+      <h2 data-tr="Resmî Gazete Külliyat Denetimi (2022–2026 · morfagen/ResmiGazete_Jsonl)" data-en="Official Gazette Corpus Audit (2022–2026 · morfagen/ResmiGazete_Jsonl)">Resmî Gazete Külliyat Denetimi (2022–2026 · morfagen/ResmiGazete_Jsonl)</h2>
+      <p class="desc" id="rgCorpusSummary" data-tr="16.388 Resmî Gazete kaydı, 250 Kanun, 2.377 AYM kararı ve 273 AYM iptal çifti ayrıştırıldı (ResmiGazeteAudit.lean)." data-en="16,388 Official Gazette records, 250 Laws, 2,377 AYM decisions, and 273 AYM annulment pairs parsed (ResmiGazeteAudit.lean).">16.388 Resmî Gazete kaydı, 250 Kanun, 2.377 AYM kararı ve 273 AYM iptal çifti ayrıştırıldı (<code>ResmiGazeteAudit.lean</code>).</p>
+      <p class="desc" data-tr="Not: Aşağıdaki kırık atıf ve AYM iptal çakışması kayıtları, ayrıştırılmış kopya üzerinde Lean 4 çekirdeğiyle doğrulanmış adaylardır; yürürlükteki konsolide mevzuat.gov.tr metinleri karşısında hukukçu incelemesi gerektirir." data-en="Note: Dangling-reference and AYM-annulment collision entries below are kernel-checked candidates over the parsed copy; they require legal review against consolidated mevzuat.gov.tr texts.">Not: Aşağıdaki kırık atıf ve AYM iptal çakışması kayıtları, ayrıştırılmış kopya üzerinde Lean 4 çekirdeğiyle doğrulanmış adaylardır; yürürlükteki konsolide <code>mevzuat.gov.tr</code> metinleri karşısında hukukçu incelemesi gerektirir.</p>
+      <div class="grid-2">
+        <div>
+          <label for="rgCorpusSearch" data-tr="Kanun / AYM Ara" data-en="Search Law / AYM">Kanun / AYM Ara</label>
+          <input type="text" id="rgCorpusSearch" placeholder="Örn: 7538, 2634, 213..." data-placeholder-tr="Örn: 7538, 2634, 213..." data-placeholder-en="e.g. 7538, 2634, 213..." oninput="renderCorpusAudits()">
+        </div>
+        <div>
+          <label for="rgCorpusFilter" data-tr="Bulgu Türü" data-en="Finding Kind">Bulgu Türü</label>
+          <select id="rgCorpusFilter" onchange="renderCorpusAudits()">
+            <option value="all" data-tr="Tümü (AYM Çakışması + Kanun-İçi Aday)" data-en="All (AYM Collisions + Intra-Law Candidates)">Tümü (AYM Çakışması + Kanun-İçi Aday)</option>
+            <option value="aym_collision" data-tr="Yalnızca AYM İptal Çakışması Adayları" data-en="AYM Annulment Collision Candidates Only">Yalnızca AYM İptal Çakışması Adayları</option>
+            <option value="intra_dangling" data-tr="Yalnızca Kanun-İçi Kırık Atıf Adayları" data-en="Intra-Law Dangling Candidates Only">Yalnızca Kanun-İçi Kırık Atıf Adayları</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th data-tr="Tür" data-en="Kind">Tür</th><th data-tr="Kaynak Kanun" data-en="Source Law">Kaynak Kanun</th><th data-tr="Hedef / AYM Kararı" data-en="Target / AYM Ruling">Hedef / AYM Kararı</th><th data-tr="Resmî Kaynak" data-en="Official Link">Resmî Kaynak</th></tr></thead>
+          <tbody id="rgCorpusTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card teal-top">
+      <h2 data-tr="Uluslararası Antlaşma Külliyatı Denetimi (UNTS · UN Docs · CoE)" data-en="International Treaty Corpus Audit (UNTS · UN Docs · CoE)">Uluslararası Antlaşma Külliyatı Denetimi (UNTS · UN Docs · CoE)</h2>
+      <p class="desc" id="treatyCorpusSummary" data-tr="6 resmî PDF ayrıştırıldı: 53/53 ICCPR, 14/14 OP-ICCPR, 59/59 AİHS EN↔TR eşliği, 281/281 atıf çözümlendi (TreatyAudit.lean)." data-en="6 official PDFs parsed: 53/53 ICCPR, 14/14 OP-ICCPR, 59/59 ECHR EN↔TR parity, 281/281 cross-references resolved (TreatyAudit.lean).">6 resmî PDF ayrıştırıldı: 53/53 ICCPR, 14/14 OP-ICCPR, 59/59 AİHS EN↔TR eşliği, 281/281 atıf çözümlendi (<code>TreatyAudit.lean</code>).</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th data-tr="Belge" data-en="Document">Belge</th><th data-tr="Sayfa" data-en="Pages">Sayfa</th><th data-tr="SHA-256 Özeti" data-en="SHA-256 Digest">SHA-256 Özeti</th><th data-tr="Resmî PDF" data-en="Official PDF">Resmî PDF</th></tr></thead>
+          <tbody id="treatyCorpusTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="card">
       <h2 data-tr="Resmî Mevzuat SHA-256 Kaynak Çıpaları (FSEK m.31)" data-en="Official Legislative SHA-256 Source Anchors (FSEK Art. 31)">Resmî Mevzuat SHA-256 Kaynak Çıpaları (FSEK m.31)</h2>
       <div class="table-wrap">
@@ -335,8 +373,8 @@
   <section id="tabPedigree" class="tab-panel">
     <div class="card">
       <h2 data-tr="WERR / Dagli Lab Lean 4 Bilim ve Hukuk Pedigrisi" data-en="WERR / Dagli Lab Lean 4 Science &amp; Law Pedigree">WERR / Dagli Lab Lean 4 Bilim ve Hukuk Pedigrisi</h2>
-      <p class="desc" data-tr="lean-tr-law, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A8^3, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde 2.994 aranabilir 0-sorry teorem barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır." data-en="lean-tr-law is the legal verification pillar of the WERR Lean 4 ecosystem spanning 15 original packages and 4 external axiom-free libraries totaling 2,994 searchable 0-sorry theorems.">
-        <code>lean-tr-law</code>, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A₈³, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde <strong>2.994 aranabilir 0-sorry teorem</strong> barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır.
+      <p class="desc" data-tr="lean-tr-law, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A8^3, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde 3.014 aranabilir 0-sorry teorem barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır." data-en="lean-tr-law is the legal verification pillar of the WERR Lean 4 ecosystem spanning 15 original packages and 4 external axiom-free libraries totaling 3,014 searchable 0-sorry theorems.">
+        <code>lean-tr-law</code>, 15 özgün Lean 4 paketi (Erdős #30, GAP-Lean4, Schönhage, Niemeier A₈³, GDT, Güneş Dili, WerrScienceBridge) ve 4 harici aksiyomsız kütüphane genelinde <strong>3.014 aranabilir 0-sorry teorem</strong> barındıran WERR Lean 4 ekosisteminin hukuk ayağıdır.
       </p>
     </div>
     <div class="card">

@@ -1,22 +1,59 @@
 {
   "repo": "pCwOrM/lean-tr-law",
   "toolchain": "leanprover/lean4:v4.21.0",
-  "files_checked": 36,
-  "total_theorems": 404,
-  "original_trlaw_theorems": 329,
+  "files_checked": 38,
+  "total_theorems": 416,
+  "original_trlaw_theorems": 341,
   "adapted_kernel_theorems": 75,
   "sorry_count": 0,
   "violations": [],
-  "verified_axiom_checks": 401,
+  "verified_axiom_checks": 413,
   "negative_controls_total": 25,
   "negative_controls_passed": 25,
   "golden_vectors_total": 371,
   "golden_vectors_passed": 371,
   "source_anchors_total": 39,
   "source_anchors_verified": 39,
+  "corpus_audit": {
+    "treaty_corpus": {
+      "instruments": {
+        "iccpr_articles": 53,
+        "op_iccpr_articles": 14,
+        "echr_en_articles": 59,
+        "echr_tr_articles": 59,
+        "echr_en_tr_parity": true,
+        "gc29_paragraphs": 17,
+        "gc32_paragraphs": 65,
+        "gc34_paragraphs": 52
+      },
+      "cross_references": {
+        "iccpr_internal_total": 40,
+        "iccpr_internal_unresolved": 0,
+        "echr_internal_total": 68,
+        "echr_internal_unresolved": 0,
+        "gc_to_iccpr_total": 173,
+        "gc_to_iccpr_unresolved": 0,
+        "total_checked": 281,
+        "total_resolved": 281
+      },
+      "pdfs_verified": 6
+    },
+    "resmi_gazete_corpus": {
+      "total_records_scanned": 16388,
+      "laws_parsed": 250,
+      "laws_consecutive_from_1": 236,
+      "aym_decisions_scanned": 2377,
+      "aym_annulment_pairs": 273,
+      "intra_law_refs_checked": 82,
+      "intra_law_refs_resolved": 65,
+      "intra_law_refs_dangling_candidates": 17,
+      "inter_law_refs_extracted": 322,
+      "aym_annulment_collision_candidates": 13
+    }
+  },
   "fault_split": {
-    "kernel_proved_theorems": 404,
-    "original_trlaw_theorems": 329,
+    "kernel_proved_theorems": 416,
+    "original_trlaw_theorems": 341,
     "adapted_cc0_theorems": 75,
     "kernel_rejected_negative_controls": 25,
     "differential_golden_vectors": 371,
@@ -56,6 +93,8 @@
     "TrLaw/Acts/TTK6102.lean": 17,
     "TrLaw/Acts/VUK213KDV3065.lean": 14,
     "TrLaw/Acts/YargitayIctihatTMK1.lean": 17,
+    "TrLaw/Corpus/ResmiGazeteAudit.lean": 5,
+    "TrLaw/Corpus/TreatyAudit.lean": 7,
     "TrLaw/Eval.lean": 0,
     "TrLaw/Logic/AlgebraicLaw.lean": 24,
     "TrLaw/Logic/Amend.lean": 5,
@@ -78,5 +117,5 @@
     "TrLaw/Struct/Basic.lean": 10,
     "TrLaw/Verify.lean": 0
   },
-  "corpus_sha256": "b9cdb56b18899d4acc913d6437e616ead9a3792433499086b85138291d7a8782"
+  "corpus_sha256": "52ffdad51cb1956cc8727f46460a8ed3dfe5e758d6b0bd7780612b80d0aea192"
 }

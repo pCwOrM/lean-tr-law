@@ -56,6 +56,7 @@ ORIGINAL_TRLAW_MARKERS = (
     "TrLaw/Eval.lean",
     "TrLaw/Struct/",
     "TrLaw/Acts/",
+    "TrLaw/Corpus/",
 )
 
 
@@ -203,6 +204,20 @@ def audit_lean_files(run_expensive_checks: bool = True) -> Dict[str, Any]:
         nc_res = {"total": len(list(NC_DIR.glob("NC*.lean"))), "passed": 0, "unexpectedly_accepted": []}
         golden_res = {"total": 0, "passed": 0, "all_passed": False}
 
+    corpus_audit: Dict[str, Any] = {}
+    treaty_json = REPO_ROOT / "data" / "treaty_corpus_audit.json"
+    rg_json = REPO_ROOT / "data" / "rg_corpus_audit.json"
+    if treaty_json.exists():
+        td = json.loads(treaty_json.read_text(encoding="utf-8"))
+        corpus_audit["treaty_corpus"] = {
+            "instruments": td.get("instruments", {}),
+            "cross_references": {k: v for k, v in td.get("cross_references", {}).items() if k != "unresolved_samples"},
+            "pdfs_verified": len(td.get("sources", [])),
+        }
+    if rg_json.exists():
+        rd = json.loads(rg_json.read_text(encoding="utf-8"))
+        corpus_audit["resmi_gazete_corpus"] = rd.get("summary", {})
+
     if ANCHORS_JSON.exists():
         (REPO_ROOT / "docs" / "source_anchors.json").write_text(
             ANCHORS_JSON.read_text(encoding="utf-8"), encoding="utf-8"
@@ -223,6 +238,7 @@ def audit_lean_files(run_expensive_checks: bool = True) -> Dict[str, Any]:
         "golden_vectors_passed": golden_res["passed"],
         "source_anchors_total": anchor_res["total"],
         "source_anchors_verified": anchor_res["verified"],
+        "corpus_audit": corpus_audit,
         "fault_split": {
             "kernel_proved_theorems": total_theorems,
             "original_trlaw_theorems": original_trlaw_theorems,

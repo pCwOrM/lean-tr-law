@@ -19,6 +19,8 @@
   let catalogData = null;
   let anchorsData = null;
   let goldenData = null;
+  let rgAuditData = null;
+  let treatyAuditData = null;
 
   function $(id) { return document.getElementById(id); }
 
@@ -438,7 +440,73 @@
         ? `${goldenData.passed} / ${goldenData.total} Golden Vectors Exact Match (all_passed=${goldenData.all_passed})`
         : `${goldenData.passed} / ${goldenData.total} Altın Vektör Birebir Eşleşti (all_passed=${goldenData.all_passed})`;
     }
+    if (rgAuditData && rgAuditData.summary && $("rgCorpusSummary")) {
+      const s = rgAuditData.summary;
+      $("rgCorpusSummary").textContent = isEn
+        ? `${s.total_records_scanned} Official Gazette records (2022–2026), ${s.laws_parsed} Laws (${s.laws_consecutive_from_1} consecutive), ${s.aym_decisions_scanned} AYM decisions (${s.aym_annulment_pairs} annulment pairs), ${s.intra_law_refs_checked} intra-law refs (${s.intra_law_refs_dangling_candidates} dangling candidates), ${s.aym_annulment_collision_candidates} AYM collision candidates.`
+        : `${s.total_records_scanned} Resmî Gazete kaydı (2022–2026), ${s.laws_parsed} Kanun (${s.laws_consecutive_from_1} ardışık), ${s.aym_decisions_scanned} AYM kararı (${s.aym_annulment_pairs} iptal çifti), ${s.intra_law_refs_checked} kanun-içi atıf (${s.intra_law_refs_dangling_candidates} kırık atıf adayı), ${s.aym_annulment_collision_candidates} AYM iptal çakışması adayı.`;
+    }
+    if (treatyAuditData && treatyAuditData.instruments && treatyAuditData.cross_references && $("treatyCorpusSummary")) {
+      const ins = treatyAuditData.instruments;
+      const cr = treatyAuditData.cross_references;
+      $("treatyCorpusSummary").textContent = isEn
+        ? `${(treatyAuditData.sources || []).length} official PDFs: ${ins.iccpr_articles}/53 ICCPR, ${ins.op_iccpr_articles}/14 OP-ICCPR, ${ins.echr_en_articles}/${ins.echr_tr_articles} ECHR EN↔TR parity, GC 29/32/34 (${ins.gc29_paragraphs}/${ins.gc32_paragraphs}/${ins.gc34_paragraphs} paras), ${cr.total_resolved}/${cr.total_checked} cross-references resolved.`
+        : `${(treatyAuditData.sources || []).length} resmî PDF: ${ins.iccpr_articles}/53 ICCPR, ${ins.op_iccpr_articles}/14 OP-ICCPR, ${ins.echr_en_articles}/${ins.echr_tr_articles} AİHS EN↔TR eşliği, GC 29/32/34 (${ins.gc29_paragraphs}/${ins.gc32_paragraphs}/${ins.gc34_paragraphs} paragraf), ${cr.total_resolved}/${cr.total_checked} atıf çözümlendi.`;
+    }
   }
+
+  window.renderCorpusAudits = function () {
+    const isEn = curLang === "en";
+    const rgBody = $("rgCorpusTableBody");
+    if (rgBody && rgAuditData) {
+      const q = ($("rgCorpusSearch") ? $("rgCorpusSearch").value : "").toLowerCase().trim();
+      const kind = $("rgCorpusFilter") ? $("rgCorpusFilter").value : "all";
+      const rows = [];
+      if (kind === "all" || kind === "aym_collision") {
+        for (const c of (rgAuditData.aym_collision_candidates || [])) {
+          const hay = `${c.src_law} ${c.src_baslik} ${c.tgt_law} ${c.aym_ek}`.toLowerCase();
+          if (q && !hay.includes(q)) continue;
+          const badge = isEn ? "AYM Collision" : "AYM Çakışması";
+          const linkLbl = isEn ? "RG Law / AYM" : "RG Kanun / AYM";
+          rows.push(`<tr>
+            <td><span class="badge gold">${escapeHtml(badge)}</span></td>
+            <td><code>${escapeHtml(c.src_law)} m.${escapeHtml(c.src_art)}</code> <span style="color:var(--muted);font-size:0.8rem;">(${escapeHtml(c.src_tarih)})</span></td>
+            <td><code>${escapeHtml(c.tgt_law)} m.${escapeHtml(c.tgt_art)}</code> · <code>${escapeHtml(c.aym_ek)}</code></td>
+            <td><a href="${encodeURI(String(c.aym_url || c.src_url || "#"))}" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">${escapeHtml(linkLbl)}</a></td>
+          </tr>`);
+        }
+      }
+      if (kind === "all" || kind === "intra_dangling") {
+        for (const d of (rgAuditData.intra_dangling_candidates || [])) {
+          const hay = `${d.kanun_no} ${d.src_art} ${d.tgt_art} ${d.tarih}`.toLowerCase();
+          if (q && !hay.includes(q)) continue;
+          const badge = isEn ? "Intra-Law Candidate" : "Kanun-İçi Aday";
+          const linkLbl = isEn ? "Official Gazette" : "Resmî Gazete";
+          rows.push(`<tr>
+            <td><span class="badge teal">${escapeHtml(badge)}</span></td>
+            <td><code>${escapeHtml(d.kanun_no)} m.${escapeHtml(d.src_art)}</code> <span style="color:var(--muted);font-size:0.8rem;">(${escapeHtml(d.tarih)})</span></td>
+            <td><code>bu Kanun m.${escapeHtml(d.tgt_art)}</code></td>
+            <td><a href="${encodeURI(String(d.url || "#"))}" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">${escapeHtml(linkLbl)}</a></td>
+          </tr>`);
+        }
+      }
+      const emptyMsg = isEn ? "No matching audit candidates." : "Eşleşen denetim adayı bulunamadı.";
+      rgBody.innerHTML = rows.slice(0, 60).join("") || `<tr><td colspan="4" style="color:var(--muted);">${escapeHtml(emptyMsg)}</td></tr>`;
+    }
+
+    const trBody = $("treatyCorpusTableBody");
+    if (trBody && treatyAuditData) {
+      const pdfLbl = isEn ? "Official PDF" : "Resmî PDF";
+      trBody.innerHTML = (treatyAuditData.sources || []).map(s =>
+        `<tr>
+          <td><strong>${escapeHtml(s.label)}</strong></td>
+          <td>${parseInt(s.pages, 10) || 0}</td>
+          <td><code>${escapeHtml(String(s.sha256 || "").slice(0, 14))}...</code></td>
+          <td><a href="${encodeURI(String(s.url || "#"))}" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">${escapeHtml(pdfLbl)}</a></td>
+        </tr>`
+      ).join("");
+    }
+  };
 
   // --- Sync with nav.js global language switcher ---
   window.onPortalLangChange = function (lang) {
@@ -446,6 +514,7 @@
     renderDynamicLabels();
     evalHierarchy(); evalAYM(); evalTCK(); evalLabor(); evalMiras(); evalM90(); evalHMK(); evalParser(); evalTreatyBridge(); evalYargitayGap(); evalReplay();
     renderCatalog();
+    renderCorpusAudits();
   };
 
   // --- Initial Data Hydrate ---
@@ -486,7 +555,22 @@
       }
     } catch (_) {}
 
+    try {
+      const rgRes = await fetch("rg_corpus_audit.json");
+      if (rgRes.ok) {
+        rgAuditData = await rgRes.json();
+      }
+    } catch (_) {}
+
+    try {
+      const trRes = await fetch("treaty_corpus_audit.json");
+      if (trRes.ok) {
+        treatyAuditData = await trRes.json();
+      }
+    } catch (_) {}
+
     renderDynamicLabels();
+    renderCorpusAudits();
     evalHierarchy(); evalAYM(); evalTCK(); evalLabor(); evalMiras(); evalM90(); evalHMK(); evalParser(); evalTreatyBridge(); evalYargitayGap(); evalReplay();
 
     const hashTab = (window.location.hash || "").replace("#", "");

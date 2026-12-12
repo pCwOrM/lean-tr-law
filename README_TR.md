@@ -4,7 +4,7 @@
 
 [![Lisans: Apache-2.0](https://img.shields.io/badge/Lisans-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Sıfır_Mathlib)-purple.svg)](lean-toolchain)
-[![Doğrulanmış Teorem: 404](https://img.shields.io/badge/Doğrulanmış_Teorem-404_(329_Özgün_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
+[![Doğrulanmış Teorem: 416](https://img.shields.io/badge/Doğrulanmış_Teorem-416_(341_Özgün_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
 [![Kapsam: Lean Neyi Kanıtlar](https://img.shields.io/badge/Kapsam-Lean_Neyi_Kanıtlar-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
 [![Negatif Kontrol: 25/25](https://img.shields.io/badge/Negatif_Kontrol-25%2F25_Reddedildi-10b981.svg)](NegativeControls)
 [![Canlı Portal](https://img.shields.io/badge/GitHub_Pages-Etkileşimli_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
@@ -36,7 +36,7 @@ python -m pytest tests -v
 
 **Gözlemlenen Çıktı (`tools/lean_audit.py`):**
 ```text
-Files: 36 | Total: 404 (329 original TR + 75 adapted CC0) | Axiom checks: 401 | NegControls: 25/25 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
+Files: 38 | Total: 416 (341 original TR + 75 adapted CC0) | Axiom checks: 413 | NegControls: 25/25 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
 ```
 
 ---
@@ -51,7 +51,7 @@ Files: 36 | Total: 404 (329 original TR + 75 adapted CC0) | Axiom checks: 401 | 
    - `OpenTexture.lean`: 4-değerli kanıt-taşıyan hüküm tipi (`saglandi`, `ihlal`, `belirsiz (.acikDoku | .eksikOlgu | .normBoslugu)`, `catisma`) ve sonlu yorum uzayı değerlendiricisi (`yorumUzayiDegerlendir`).
    - `AlgebraicLaw.lean`: 6-katmanlı Kelsen hiyerarşisinin katı kısmi sıralaması, kesin `RatTR` denklik/sıralama cebiri, formal Galois bağlantısı (`galois_baglantisi`), WERR `Z/9Z` asal ideal kapalılığı ve genel 4-basamaklı kademeli monotonluk.
    - `Struct/Basic.lean`: `idx : Option Nat` pozisyon tanığıyla O(1) atıf doğrulama (`Atif.tum_saglam`).
-3. El Yazması Kanun ve Antlaşma Organı Modülleri (`TrLaw/Acts/`, Çekirdek Uzantılarla Birlikte `329` Özgün TR Teoremi):
+3. El Yazması Kanun ve Antlaşma Organı Modülleri (`TrLaw/Acts/`, Çekirdek Uzantılarla Birlikte `341` Özgün TR Teoremi):
    - `HumanRightsTreatyBody.lean`: BM İnsan Hakları Komitesi Genel Yorumları (`GC No. 29`, `GC No. 32`, `GC No. 34` mutlak m.19/1 kanaat hakkı), Bireysel Başvuru Görüşleri (`OP-ICCPR m.5` + 180 günlük takip + bağlayıcılık ayrımı), Sonuç Gözlemleri (`ICCPR m.40` takip notları `A`–`E`) ve AİHS çok-maddeli köprüleri (`m.35` Protokol 15 ile 180->120 gün daralması, `m.8–11` ile `GC No. 34` izomorfizmi, rejimler arası derdestlik dışlaması ve `m.46` -> `CMK m.311/1-f` / `HMK m.375/1-i` 365 günlük yargılamanın yenilenmesi köprüsü) için seçilmiş kuralların el yazması Lean 4 modelleri.
    - `Anayasa1982.lean`: m.11, m.90/5, m.104/17, m.153/3 hiyerarşi ve 270 günlük AYM erteleme boşluğu/onarım ispatları.
    - `AnayasaM90AIHS.lean`: AY m.90/5 temel hak antlaşmalarının kanunlara üstünlüğü, AY m.15/2 × AİHS m.15/2 × ICCPR m.4/2 dokunulmaz çekirdek haklar örtüşmesi, AY m.148/3 30 günlük bireysel başvuru değerlendiricisi ve 16 hücreli parametrik yorum uzayı.

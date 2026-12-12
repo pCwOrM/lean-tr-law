@@ -1,0 +1,74 @@
+{
+  "schema": "lean-tr-law.treaty_corpus_audit.v1",
+  "sources": [
+    {
+      "id": "UN_ICCPR_OP",
+      "label": "ICCPR & Optional Protocol (UNTS Vol. 999)",
+      "url": "https://treaties.un.org/doc/publication/unts/volume%20999/volume-999-i-14668-english.pdf",
+      "bytes": 1269768,
+      "pages": 92,
+      "sha256": "65294d97ba26f09761ecc70a07c27d0c288dde1a7fd38f2f0182dfcf62207ab5"
+    },
+    {
+      "id": "UN_GC29",
+      "label": "UN HRC General Comment No. 29 (CCPR/C/21/Rev.1/Add.11)",
+      "url": "https://documents.un.org/api/symbol/access?s=CCPR/C/21/Rev.1/Add.11&l=en&t=pdf",
+      "bytes": 132768,
+      "pages": 8,
+      "sha256": "2d6805d6a057b1f77488ec35ec988d957cadaa41aee4672c732f29874ba7b578"
+    },
+    {
+      "id": "UN_GC32",
+      "label": "UN HRC General Comment No. 32 (CCPR/C/GC/32)",
+      "url": "https://documents.un.org/api/symbol/access?s=CCPR/C/GC/32&l=en&t=pdf",
+      "bytes": 174610,
+      "pages": 18,
+      "sha256": "d9b485ddf7fc96e73862c451ffde31da12c7479f0700e6fd4aa98505274e3911"
+    },
+    {
+      "id": "UN_GC34",
+      "label": "UN HRC General Comment No. 34 (CCPR/C/GC/34)",
+      "url": "https://documents.un.org/api/symbol/access?s=CCPR/C/GC/34&l=en&t=pdf",
+      "bytes": 108031,
+      "pages": 13,
+      "sha256": "802dcf45b45a9f11ee5bf7dc31bcc9a66d62c996679fbb5f2bde027c3418b35c"
+    },
+    {
+      "id": "COE_ECHR_EN",
+      "label": "European Convention on Human Rights (EN)",
+      "url": "https://www.echr.coe.int/documents/d/echr/convention_ENG",
+      "bytes": 1360982,
+      "pages": 34,
+      "sha256": "f4608f7ed2d505debc85866f02290cf1e1c386eb1a605833bd6a3ee4ffb3febe"
+    },
+    {
+      "id": "COE_ECHR_TR",
+      "label": "Avrupa Insan Haklari Sozlesmesi (TR)",
+      "url": "https://www.echr.coe.int/documents/d/echr/convention_TUR",
+      "bytes": 1340602,
+      "pages": 33,
+      "sha256": "711ce5e1cd102ffcfbcffb1f1e931ede879bcbf7f058ad2ff141491a5bc61035"
+    }
+  ],
+  "instruments": {
+    "iccpr_articles": 53,
+    "op_iccpr_articles": 14,
+    "echr_en_articles": 59,
+    "echr_tr_articles": 59,
+    "echr_en_tr_parity": true,
+    "gc29_paragraphs": 17,
+    "gc32_paragraphs": 65,
+    "gc34_paragraphs": 52
+  },
+  "cross_references": {
+    "iccpr_internal_total": 40,
+    "iccpr_internal_unresolved": 0,
+    "echr_internal_total": 68,
+    "echr_internal_unresolved": 0,
+    "gc_to_iccpr_total": 173,
+    "gc_to_iccpr_unresolved": 0,
+    "total_checked": 281,
+    "total_resolved": 281,
+    "unresolved_samples": []
+  }
+}

@@ -4,7 +4,7 @@ This document defines the exact epistemic boundary of `pCwOrM/lean-tr-law` follo
 
 ## 1. Kernel-Verified Claims (`0 sorry`, Standard Axioms Only)
 
-Every theorem in `TrLaw/` compiles under `leanprover/lean4:v4.21.0` with **zero Mathlib dependencies**, **zero `sorry`**, **zero `admit`**, **zero custom `axiom`**, **zero `unsafe`**, **zero `native_decide`**, and **zero `@[implemented_by]`**. Public theorems across every module are audited via `#print axioms` in `TrLaw/Verify.lean` and depend only on standard Lean foundations (`propext`, `Classical.choice`, `Quot.sound`) or zero axioms (`401/401` checks).
+Every theorem in `TrLaw/` compiles under `leanprover/lean4:v4.21.0` with **zero Mathlib dependencies**, **zero `sorry`**, **zero `admit`**, **zero custom `axiom`**, **zero `unsafe`**, **zero `native_decide`**, and **zero `@[implemented_by]`**. Public theorems across every module are audited via `#print axioms` in `TrLaw/Verify.lean` and depend only on standard Lean foundations (`propext`, `Classical.choice`, `Quot.sound`) or zero axioms (`413/413` checks).
 
 The Lean 4 kernel proves:
 1. **Six-Tier Kelsen Norm Hierarchy (`TrLaw/Logic/Hierarchy.lean` & `AlgebraicLaw.lean`):** Strict partial order (`irrefl`, `asymm`, `trans`) across `Anayasa > AY m.90/5 Human Rights Treaties > Kanun / OHAL CBK > Olağan CBK > Yönetmelik > Tebliğ` and consistency restoration under `lex superior` and `lex posterior`.
@@ -44,7 +44,7 @@ The Lean 4 kernel proves:
 
 ## 4. Fault & Metric Split Transparency
 
-- Kernel-Proved Theorems: `329` original TR theorems and `75` adapted CC0-1.0 theorems (`lexifina/lean-us-law`) = `404` total (`0 sorry`) are always counted and reported separately in `docs/verified_metrics.json`.
+- Kernel-Proved Theorems: `341` original TR theorems and `75` adapted CC0-1.0 theorems (`lexifina/lean-us-law`) = `416` total (`0 sorry`) are always counted and reported separately in `docs/verified_metrics.json`.
 - Negative Controls: `25/25` kernel-rejected files under `NegativeControls/`.
 - Runtime / Differential Checks: `371/371` golden vectors and `39/39` source SHA-256 anchors are verified deterministically at runtime, not counted as Lean theorems.
 - LLM-Only Unverified Findings: `0`.

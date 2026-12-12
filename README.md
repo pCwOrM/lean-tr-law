@@ -4,7 +4,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Zero_Mathlib)-purple.svg)](lean-toolchain)
-[![Theorems: 404 Verified](https://img.shields.io/badge/Verified_Theorems-404_(329_Original_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
+[![Theorems: 416 Verified](https://img.shields.io/badge/Verified_Theorems-416_(341_Original_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
 [![Scope: What Lean Proves](https://img.shields.io/badge/Scope-What_Lean_Proves-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
 [![Negative Controls: 25/25](https://img.shields.io/badge/Negative_Controls-25%2F25_Rejected-10b981.svg)](NegativeControls)
 [![Live Portal](https://img.shields.io/badge/GitHub_Pages-Interactive_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
@@ -36,7 +36,7 @@ python -m pytest tests -v
 
 **Observed Output (`tools/lean_audit.py`):**
 ```text
-Files: 36 | Total: 404 (329 original TR + 75 adapted CC0) | Axiom checks: 401 | NegControls: 25/25 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
+Files: 38 | Total: 416 (341 original TR + 75 adapted CC0) | Axiom checks: 413 | NegControls: 25/25 | Golden: 371/371 | Anchors: 39/39 | Violations: 0
 ```
 
 ---
@@ -51,7 +51,7 @@ Files: 36 | Total: 404 (329 original TR + 75 adapted CC0) | Axiom checks: 401 | 
    - `OpenTexture.lean`: Proof-carrying four-valued verdict (`saglandi` / `ihlal` / `belirsiz (.acikDoku | .eksikOlgu | .normBoslugu)` / `catisma`) and finite reading-space evaluator (`yorumUzayiDegerlendir`), keeping open-textured judicial discretion strictly distinct from `false`.
    - `AlgebraicLaw.lean`: Kelsen strict partial order (`irrefl`, `asymm`, `trans`), exact `RatTR` equivalence and ordered algebra, formal Galois connection between obligations and compliant sets (`galois_baglantisi`), WERR `Z/9Z` principal-ideal closure (`zmod9_ideal_add_closed`, `zmod9_ideal_mul_closed`), and general 4-tier piecewise step monotonicity.
    - `Struct/Basic.lean`: Position-witnessed (`idx : Option Nat`) O(1) verification of Turkish `Madde` / `Fikra` / `Bent` cross-references.
-3. Hand-Written Statutory & Treaty-Body Modules (`TrLaw/Acts/`, `329` Original TR Theorems Total with Core Extensions):
+3. Hand-Written Statutory & Treaty-Body Modules (`TrLaw/Acts/`, `341` Original TR Theorems Total with Core Extensions):
    - `HumanRightsTreatyBody.lean`: Hand-written Lean 4 models of selected rules from UN HRC General Comments (`GC No. 29`, `GC No. 32`, `GC No. 34` absolute Art. 19(1) opinion), Individual Views (`OP-ICCPR Art. 5` + 180-day follow-up + Art. 46 vs Views bindingness distinction), Concluding Observations (`ICCPR Art. 40` follow-up grades `A`–`E`), and ECHR multi-article bridges (`Art. 35` Protocol No. 15 180d->120d tightening, `Arts. 8–11` isomorphism with `GC No. 34`, inter-regime *lis pendens* mutex, and `Art. 46` -> Turkish `CMK m.311/1-f` / `HMK m.375/1-i` 365-day retrial bridge).
    - `Anayasa1982.lean`: Core constitutional hierarchy (`m.11`, `m.90/5`, `m.104/17`, `m.153/3`) and live 270-day AYM annulment gap/repair proofs.
    - `AnayasaM90AIHS.lean`: AY m.90/5 human-rights treaty supremacy over domestic statutes, non-derogable core overlap (`AY m.15/2`, `ECHR m.15/2`, `ICCPR m.4/2`), AY m.148/3 30-day individual application evaluator, and a 16-cell parametric reading space.

@@ -411,3 +411,15 @@ on standard Lean 4 foundations (`propext`, `Classical.choice`, `Quot.sound`) or 
 #print axioms TrLaw.Struct.tekrarli_madde_yakalanir
 #print axioms TrLaw.Struct.atlamali_madde_ardisik_degil
 #print axioms TrLaw.Struct.kvkk_36_madde_ardisik
+#print axioms TrLaw.Corpus.TreatyAudit.iccpr_53_articles_parsed
+#print axioms TrLaw.Corpus.TreatyAudit.op_iccpr_14_articles_parsed
+#print axioms TrLaw.Corpus.TreatyAudit.echr_en_tr_59_articles_parity
+#print axioms TrLaw.Corpus.TreatyAudit.iccpr_internal_refs_audit
+#print axioms TrLaw.Corpus.TreatyAudit.echr_internal_refs_audit
+#print axioms TrLaw.Corpus.TreatyAudit.gc_to_iccpr_refs_audit
+#print axioms TrLaw.Corpus.TreatyAudit.treaty_corpus_refs_nonempty
+#print axioms TrLaw.Corpus.ResmiGazeteAudit.rg_laws_nonempty
+#print axioms TrLaw.Corpus.ResmiGazeteAudit.rg_aym_ledger_nonempty
+#print axioms TrLaw.Corpus.ResmiGazeteAudit.rg_intra_refs_audit_exact
+#print axioms TrLaw.Corpus.ResmiGazeteAudit.rg_aym_collisions_verified_in_ledger
+#print axioms TrLaw.Corpus.ResmiGazeteAudit.rg_consecutive_laws_count
