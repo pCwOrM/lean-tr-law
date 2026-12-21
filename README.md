@@ -6,13 +6,14 @@
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Zero_Mathlib)-purple.svg)](lean-toolchain)
 [![Theorems: 527 Verified](https://img.shields.io/badge/Verified_Theorems-527_(452_Original_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
 [![Scope: What Lean Proves](https://img.shields.io/badge/Scope-What_Lean_Proves-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
-[![Negative Controls: 27/27](https://img.shields.io/badge/Negative_Controls-27%2F27_Rejected-10b981.svg)](NegativeControls)
+[![Negative Controls: 30/30](https://img.shields.io/badge/Negative_Controls-30%2F30_Rejected-10b981.svg)](NegativeControls)
 [![Live Portal](https://img.shields.io/badge/GitHub_Pages-Interactive_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
 [![Turkish README](https://img.shields.io/badge/Dil-Türkçe_README-C8933B.svg)](README_TR.md)
 
 `lean-tr-law` models Turkish statutory law as a **machine-checked formal type system, O(1) structural reference graph, universally quantified executable statutory calculators, and bounded four-valued open-texture logic** compiled directly by Core Lean 4 (`0 sorry`, `0` custom axioms, `0` `native_decide`, zero Mathlib).
 
-* Official Legislative Sources (FSEK Art. 31): `mevzuat.gov.tr` and `resmigazete.gov.tr` (public domain legislative texts under Law No. 5846 Art. 31), pinned with **39/39 SHA-256 verbatim source anchors** in [data/source_anchors.json](data/source_anchors.json).
+* Official Legislative Sources (FSEK Art. 31): `mevzuat.gov.tr` and `resmigazete.gov.tr` (public domain legislative texts under Law No. 5846 Art. 31), pinned with **42/42 SHA-256 verbatim source anchors** in [data/source_anchors.json](data/source_anchors.json).
+* Legal RAG Companion Studio (`Mütalai v0.2`): [https://mutalai.werr.io/](https://mutalai.werr.io/) ([`pCwOrM/mutalai`](https://github.com/pCwOrM/mutalai))
 * Epistemic Boundary & Reproducibility: [WHAT_LEAN_PROVES.md](WHAT_LEAN_PROVES.md) | [REPRODUCE.md](REPRODUCE.md)
 * Interactive Web Studio: [https://pcworm.github.io/lean-tr-law/](https://pcworm.github.io/lean-tr-law/)
 * User Guide: [https://pcworm.github.io/lean-tr-law/kilavuz.html](https://pcworm.github.io/lean-tr-law/kilavuz.html)
@@ -36,7 +37,7 @@ python -m pytest tests -v
 
 **Observed Output (`tools/lean_audit.py`):**
 ```text
-Files: 40 | Total: 527 (452 original TR + 75 adapted CC0) | Axiom checks: 506 | NegControls: 30/30 | Golden: 387/387 | Anchors: 42/42 | Violations: 0
+Files: 41 | Total: 527 (452 original TR + 75 adapted CC0) | Axiom checks: 506 | NegControls: 30/30 | Golden: 387/387 | Anchors: 42/42 | Violations: 0
 ```
 
 ---

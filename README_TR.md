@@ -6,13 +6,14 @@
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Sıfır_Mathlib)-purple.svg)](lean-toolchain)
 [![Doğrulanmış Teorem: 527](https://img.shields.io/badge/Doğrulanmış_Teorem-527_(452_Özgün_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
 [![Kapsam: Lean Neyi Kanıtlar](https://img.shields.io/badge/Kapsam-Lean_Neyi_Kanıtlar-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
-[![Negatif Kontrol: 27/27](https://img.shields.io/badge/Negatif_Kontrol-27%2F27_Reddedildi-10b981.svg)](NegativeControls)
+[![Negatif Kontrol: 30/30](https://img.shields.io/badge/Negatif_Kontrol-30%2F30_Reddedildi-10b981.svg)](NegativeControls)
 [![Canlı Portal](https://img.shields.io/badge/GitHub_Pages-Etkileşimli_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
 [![English README](https://img.shields.io/badge/Lang-English_README-C8933B.svg)](README.md)
 
 `lean-tr-law`, Türk mevzuatını istatistiksel LLM tahminlerine bırakmak yerine doğrudan **Core Lean 4 tip kuramı çekirdeği** (`0 sorry`, `0` özel aksiyom, `0` `native_decide`, sıfır Mathlib) tarafından derlenip kanıtlanan biçimsel bir mantık, O(1) yapı grafı, evrensel çalıştırılabilir kanun hesaplayıcıları ve sınırlı dört değerli açık doku mantığı olarak modeller.
 
-* Resmî Mevzuat Kaynakları (FSEK m.31): `mevzuat.gov.tr` ve `resmigazete.gov.tr` (5846 sayılı FSEK m.31 gereği telif dışı resmî metinler), [data/source_anchors.json](data/source_anchors.json) içinde **39/39 SHA-256 birebir kaynak çıpası** ile mühürlenmiştir.
+* Resmî Mevzuat Kaynakları (FSEK m.31): `mevzuat.gov.tr` ve `resmigazete.gov.tr` (5846 sayılı FSEK m.31 gereği telif dışı resmî metinler), [data/source_anchors.json](data/source_anchors.json) içinde **42/42 SHA-256 birebir kaynak çıpası** ile mühürlenmiştir.
+* Hukuk RAG Uygulaması (`Mütalai v0.2`): [https://mutalai.werr.io/](https://mutalai.werr.io/) ([`pCwOrM/mutalai`](https://github.com/pCwOrM/mutalai))
 * Kapsam Sınırı ve Tekrarlanabilirlik: [WHAT_LEAN_PROVES.md](WHAT_LEAN_PROVES.md) | [REPRODUCE.md](REPRODUCE.md)
 * Etkileşimli Web Stüdyosu: [https://pcworm.github.io/lean-tr-law/](https://pcworm.github.io/lean-tr-law/)
 * Kullanım Kılavuzu: [https://pcworm.github.io/lean-tr-law/kilavuz.html](https://pcworm.github.io/lean-tr-law/kilavuz.html)
@@ -36,7 +37,7 @@ python -m pytest tests -v
 
 **Gözlemlenen Çıktı (`tools/lean_audit.py`):**
 ```text
-Files: 40 | Total: 527 (452 original TR + 75 adapted CC0) | Axiom checks: 506 | NegControls: 30/30 | Golden: 387/387 | Anchors: 42/42 | Violations: 0
+Files: 41 | Total: 527 (452 original TR + 75 adapted CC0) | Axiom checks: 506 | NegControls: 30/30 | Golden: 387/387 | Anchors: 42/42 | Violations: 0
 ```
 
 ---

@@ -11,16 +11,19 @@
 lake build
 lake build trlaw_eval
 
-# 2. Verify all public theorems with #print axioms (495/495 unique public checks)
+# 2. Verify all public theorems with #print axioms (506/506 unique public checks)
 lake env lean TrLaw/Verify.lean
 
 # 3. Run the deterministic audit gate:
 #    - Zero sorry / admit / custom axiom / unsafe / native_decide / implemented_by
-#    - 27/27 kernel-rejected negative controls (NegativeControls/NC01..NC27)
-#    - 39/39 official source SHA-256 anchors (data/source_anchors.json -> docs/source_anchors.json)
-#    - 371/371 Lean vs Python differential golden vectors (lake exe trlaw_eval)
+#    - 30/30 kernel-rejected negative controls (NegativeControls/NC01..NC30)
+#    - 42/42 official source SHA-256 anchors (data/source_anchors.json -> docs/source_anchors.json)
+#    - 387/387 Lean vs Python differential golden vectors (lake exe trlaw_eval)
 #    - Updates docs/verified_metrics.json, docs/theorem_catalog.json, docs/golden_vectors_report.json
 python tools/lean_audit.py
+
+# 3b. Optional: Rebuild Lexifina CC0-1.0 temporal & dual-source cross-audit artifacts
+python tools/build_lexifina_temporal_audit.py
 
 # 4. Run the Python & Browser E2E test suite
 python -m pytest tests -v

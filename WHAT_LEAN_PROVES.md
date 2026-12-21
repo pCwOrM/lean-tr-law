@@ -38,7 +38,7 @@ The Lean 4 kernel proves:
 
 ## 3. Explicit Out-of-Scope Boundary (Judicial Discretion & Corpus Scope)
 
-`lean-tr-law` is a formal verification and statutory consistency research tool, **not** legal advice and **not** a substitute for judicial adjudication. `TrLaw/Acts/` models selected statutory and treaty-body provisions by hand (pinned against `39` verbatim official SHA-256 excerpts), while `TrLaw/Corpus/` audits the parsed copies of 6 official UN/CoE PDFs and the 2022-2026 `morfagen/ResmiGazete_Jsonl` archive (whose collision entries remain parser-extracted candidates requiring review against consolidated `mevzuat.gov.tr` texts). The following open-textured judicial questions are explicitly out of scope for machine proof and are encoded as `Belirsiz .acikDoku` in Lean:
+`lean-tr-law` is a formal verification and statutory consistency research tool, **not** legal advice and **not** a substitute for judicial adjudication. `TrLaw/Acts/` models selected statutory and treaty-body provisions by hand (pinned against `42` verbatim official SHA-256 excerpts), while `TrLaw/Corpus/` audits the parsed copies of 6 official UN/CoE PDFs, the 2022-2026 `morfagen/ResmiGazete_Jsonl` archive, the `eonurk/TR-law` (`MIT`) consolidated citation graph (`MevzuatAtifAudit.lean`), and universal temporal-gap / retroactive-bridge invariants over the `lexifina/turkey-law` (`CC0-1.0`) vulnerability dataset (`TemporalAudit.lean`). The following open-textured judicial questions are explicitly out of scope for machine proof and are encoded as `Belirsiz .acikDoku` in Lean:
 - *Hakli neden* (just cause in labor termination, IsK m.24-25)
 - *Durustluk kurali* (good faith, TMK m.2)
 - *Olcululuk* (constitutional proportionality, AY m.13)
@@ -47,7 +47,7 @@ The Lean 4 kernel proves:
 
 ## 4. Fault & Metric Split Transparency
 
-- Kernel-Proved Theorems: `441` original TR theorems and `75` adapted CC0-1.0 theorems (`lexifina/lean-us-law`) = `516` total (`0 sorry`; `495/495` unique public theorems audited via `#print axioms`) are always counted and reported separately in `docs/verified_metrics.json`.
-- Negative Controls: `27/27` kernel-rejected files under `NegativeControls/`.
-- Runtime / Differential Checks: `371/371` golden vectors and `39/39` source SHA-256 anchors are verified deterministically at runtime, not counted as Lean theorems.
+- Kernel-Proved Theorems: `452` original TR theorems and `75` adapted CC0-1.0 theorems (`lexifina/lean-us-law`) = `527` total (`0 sorry`; `506/506` unique public theorems audited via `#print axioms`) are always counted and reported separately in `docs/verified_metrics.json`.
+- Negative Controls: `30/30` kernel-rejected files under `NegativeControls/`.
+- Runtime / Differential Checks: `387/387` golden vectors and `42/42` source SHA-256 anchors are verified deterministically at runtime, not counted as Lean theorems.
 - LLM-Only Unverified Findings: `0`.
