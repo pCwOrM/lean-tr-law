@@ -14,7 +14,7 @@
 `lean-tr-law`, Türk mevzuatını istatistiksel LLM tahminlerine bırakmak yerine doğrudan **Core Lean 4 tip kuramı çekirdeği** (`0 sorry`, `0` özel aksiyom, `0` `native_decide`, sıfır Mathlib) tarafından derlenip kanıtlanan biçimsel bir mantık, O(1) yapı grafı, evrensel çalıştırılabilir kanun hesaplayıcıları ve sınırlı dört değerli açık doku mantığı olarak modeller.
 
 * Resmî Mevzuat Kaynakları (FSEK m.31): `mevzuat.gov.tr` ve `resmigazete.gov.tr` (5846 sayılı FSEK m.31 gereği telif dışı resmî metinler), [data/source_anchors.json](data/source_anchors.json) içinde **42/42 SHA-256 birebir kaynak çıpası** ile mühürlenmiştir.
-* Hukuk RAG Uygulaması (`Mütalai v0.2`): [https://mutalai.werr.io/](https://mutalai.werr.io/) ([`pCwOrM/mutalai`](https://github.com/pCwOrM/mutalai))
+* Hukuk RAG Uygulaması (`Mütalai v0.3`, **37.002** doğrulanmış madde / 1.013 Kanun-KHK-CBK): [https://mutalai.werr.io/](https://mutalai.werr.io/) ([`pCwOrM/mutalai`](https://github.com/pCwOrM/mutalai))
 * Kapsam Sınırı ve Tekrarlanabilirlik: [WHAT_LEAN_PROVES.md](WHAT_LEAN_PROVES.md) | [REPRODUCE.md](REPRODUCE.md)
 * Etkileşimli Web Stüdyosu: [https://pcworm.github.io/lean-tr-law/](https://pcworm.github.io/lean-tr-law/)
 * Kullanım Kılavuzu: [https://pcworm.github.io/lean-tr-law/kilavuz.html](https://pcworm.github.io/lean-tr-law/kilavuz.html)
