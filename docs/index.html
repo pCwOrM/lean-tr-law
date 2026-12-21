@@ -6,31 +6,31 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://openrouter.ai http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <title>lean-tr-law | Türk Mevzuatı İçin Makine Onaylı Doğrulama Stüdyosu</title>
-<meta name="description" content="Machine-checked legal verification studio for Turkish statutory law in pure Core Lean 4 (v4.21.0, zero Mathlib, 0 sorry): 516 theorems (441 original TR + 75 CC0-1.0), 495/495 unique public axiom audits, 28/28 negative controls, 387/387 golden parity vectors, Official Gazette, complete 5,144-act citation graph (1,174 findings), and UN/CoE PDF audits.">
+<meta name="description" content="Machine-checked legal verification studio for Turkish statutory law in pure Core Lean 4 (v4.21.0, zero Mathlib, 0 sorry): 527 theorems (452 original TR + 75 CC0-1.0), 506/506 unique public axiom audits, 30/30 negative controls, 387/387 golden parity vectors, Official Gazette, complete 5,144-act citation graph (1,174 findings), and UN/CoE PDF audits.">
 <link rel="canonical" href="https://pcworm.github.io/lean-tr-law/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="lean-tr-law">
 <meta property="og:url" content="https://pcworm.github.io/lean-tr-law/">
-<meta property="og:title" content="lean-tr-law v0.5.0 | Machine-Checked Turkish Statutory Law in Core Lean 4">
-<meta property="og:description" content="516 kernel-checked theorems (441 original TR + 75 CC0-1.0), 0 sorry, 495/495 public axiom audits, 28/28 negative controls, 387/387 parity vectors, Official Gazette, complete 5,144-act citation graph (1,174 findings) &amp; UN/CoE PDF audits.">
+<meta property="og:title" content="lean-tr-law v0.6.0 | Machine-Checked Turkish Statutory Law in Core Lean 4">
+<meta property="og:description" content="527 kernel-checked theorems (452 original TR + 75 CC0-1.0), 0 sorry, 506/506 public axiom audits, 30/30 negative controls, 387/387 parity vectors, Official Gazette, complete 5,144-act citation graph (1,174 findings) &amp; UN/CoE PDF audits.">
 <meta property="og:image" content="https://pcworm.github.io/lean-tr-law/assets/og-card.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="lean-tr-law v0.5.0 verification studio summary card showing 516 theorems, 495/495 public axiom audits, 28/28 negative controls, and 387/387 golden parity vectors in Core Lean 4">
+<meta property="og:image:alt" content="lean-tr-law v0.6.0 verification studio summary card showing 527 theorems, 506/506 public axiom audits, 30/30 negative controls, and 387/387 golden parity vectors in Core Lean 4">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@pCwOrM">
-<meta name="twitter:title" content="lean-tr-law v0.5.0 | Machine-Checked Turkish Statutory Law in Core Lean 4">
-<meta name="twitter:description" content="516 kernel-checked theorems (441 original TR + 75 CC0-1.0), 0 sorry, 495/495 public axiom audits, 28/28 negative controls, 387/387 parity vectors, Official Gazette, complete 5,144-act citation graph (1,174 findings) &amp; UN/CoE PDF audits.">
+<meta name="twitter:title" content="lean-tr-law v0.6.0 | Machine-Checked Turkish Statutory Law in Core Lean 4">
+<meta name="twitter:description" content="527 kernel-checked theorems (452 original TR + 75 CC0-1.0), 0 sorry, 506/506 public axiom audits, 30/30 negative controls, 387/387 parity vectors, Official Gazette, complete 5,144-act citation graph (1,174 findings) &amp; UN/CoE PDF audits.">
 <meta name="twitter:image" content="https://pcworm.github.io/lean-tr-law/assets/og-card.png">
-<meta name="twitter:image:alt" content="lean-tr-law v0.5.0 verification studio summary card">
-<link rel="stylesheet" href="css/portal.css?v=0.5.0-2">
+<meta name="twitter:image:alt" content="lean-tr-law v0.6.0 verification studio summary card">
+<link rel="stylesheet" href="css/portal.css?v=0.6.0-1">
 </head>
 <body data-title-tr="lean-tr-law | Türk Mevzuatı İçin Makine Onaylı Doğrulama Stüdyosu" data-title-en="lean-tr-law | Machine-Checked Legal Verification Studio for Turkish Law">
 <div class="wrap">
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.5.0</span></a>
+      <a class="brand" href="index.html">LEAN-<span class="accent">TR</span>-LAW <span class="ver">v0.6.0</span></a>
       <button class="menu-toggle" id="menuToggleBtn" aria-expanded="false" onclick="toggleMobileMenu()" data-tr="Menü" data-en="Menu">Menü</button>
       <nav class="nav-links" id="portalNavLinks">
         <a class="btn primary active-page" href="index.html" data-tr="Stüdyo" data-en="Studio">Stüdyo</a>
@@ -56,25 +56,25 @@
       <span class="status-pill gold">Core Lean 4 · 0 sorry</span>
       <span class="status-pill teal" data-tr="BM HRC &amp; AİHS Köprüsü" data-en="UN HRC &amp; ECHR Bridge">BM HRC &amp; AİHS Köprüsü</span>
       <span class="status-pill gold" data-tr="Yargıtay YİBK / HGK / CGK (TMK m.1)" data-en="Yargıtay YİBK / HGK / CGK (TMK Art. 1)">Yargıtay YİBK / HGK / CGK (TMK m.1)</span>
-      <a class="status-pill teal" href="vitrin.html" data-tr="53-TET Kanun Vitrini (v0.5.0 Video)" data-en="53-TET Kanun Showcase (v0.5.0 Video)">53-TET Kanun Vitrini (v0.5.0 Video)</a>
+      <a class="status-pill teal" href="vitrin.html" data-tr="53-TET Kanun Vitrini (v0.6.0 Video)" data-en="53-TET Kanun Showcase (v0.6.0 Video)">53-TET Kanun Vitrini (v0.6.0 Video)</a>
     </div>
   </section>
 
   <section class="kpi-row">
     <div class="kpi">
-      <div class="val" id="kpiThms">516</div>
+      <div class="val" id="kpiThms">527</div>
       <div class="lbl" id="lblThms" data-tr="441 Özgün TR + 75 CC0 (0 sorry)" data-en="441 Original TR + 75 CC0 (0 sorry)">441 Özgün TR + 75 CC0 (0 sorry)</div>
     </div>
     <div class="kpi teal">
-      <div class="val" id="kpiFiles">40</div>
+      <div class="val" id="kpiFiles">41</div>
       <div class="lbl" id="lblFiles" data-tr="Derlenen Lean 4 Modülü (Sıfır Mathlib)" data-en="Lean 4 Modules (Zero Mathlib)">Derlenen Lean 4 Modülü (Sıfır Mathlib)</div>
     </div>
     <div class="kpi">
-      <div class="val" id="kpiAxioms">495 / 495</div>
+      <div class="val" id="kpiAxioms">506 / 506</div>
       <div class="lbl" id="lblAxioms" data-tr="Standart Aksiyom Denetimi (#print axioms)" data-en="Standard Axiom Audit (#print axioms)">Standart Aksiyom Denetimi (#print axioms)</div>
     </div>
     <div class="kpi teal">
-      <div class="val" id="kpiNC">28/28 · 387/387</div>
+      <div class="val" id="kpiNC">30/30 · 387/387</div>
       <div class="lbl" id="lblNC" data-tr="Negatif Kontrol &amp; Altın Vektör" data-en="Negative Controls &amp; Golden Parity">Negatif Kontrol &amp; Altın Vektör</div>
     </div>
     <div class="kpi">
@@ -340,7 +340,7 @@
   <!-- TAB 3: LIVE THEOREM EXPLORER -->
   <section id="tabCatalog" class="tab-panel">
     <div class="card">
-      <h2><span data-tr="Canlı Lean 4 Teorem Gezgini" data-en="Live Lean 4 Theorem Explorer">Canlı Lean 4 Teorem Gezgini</span> (<span id="thmCountLbl">516</span>)</h2>
+      <h2><span data-tr="Canlı Lean 4 Teorem Gezgini" data-en="Live Lean 4 Theorem Explorer">Canlı Lean 4 Teorem Gezgini</span> (<span id="thmCountLbl">527</span>)</h2>
       <p class="desc" data-tr="Doğrudan docs/theorem_catalog.json üzerinden tüm çekirdek onaylı teoremler içinde arayın ve GitHub satırına gidin." data-en="Search across all kernel-verified theorems from docs/theorem_catalog.json and jump to exact GitHub lines.">Doğrudan <code>docs/theorem_catalog.json</code> üzerinden tüm çekirdek onaylı teoremler içinde arayın ve GitHub satırına gidin.</p>
       <div class="grid-2">
         <div>
@@ -381,7 +381,7 @@
     <div class="card">
       <h2 data-tr="Çapraz Doğrulama &amp; Negatif Kontroller" data-en="Differential Parity &amp; Negative Controls">Çapraz Doğrulama &amp; Negatif Kontroller</h2>
       <p class="desc" id="goldenSummaryLbl">387 / 387 Altın Vektör Birebir Eşleşti</p>
-      <p class="desc" data-tr="28 / 28 kasıtlı yanlış iddia (NegativeControls/NC01..NC28) Lean 4 çekirdeği tarafından reddedilir." data-en="28 / 28 deliberately false legal claims (NegativeControls/NC01..NC28) are rejected by the Lean 4 kernel.">28 / 28 kasıtlı yanlış iddia (<code>NegativeControls/NC01..NC28</code>) Lean 4 çekirdeği tarafından reddedilir.</p>
+      <p class="desc" data-tr="30 / 30 kasıtlı yanlış iddia (NegativeControls/NC01..NC30) Lean 4 çekirdeği tarafından reddedilir." data-en="30 / 30 deliberately false legal claims (NegativeControls/NC01..NC30) are rejected by the Lean 4 kernel.">30 / 30 kasıtlı yanlış iddia (<code>NegativeControls/NC01..NC30</code>) Lean 4 çekirdeği tarafından reddedilir.</p>
       <p class="desc" style="margin-top:8px;"><a href="kilavuz.html#tabAuditRehberi" style="color:var(--teal);font-weight:700;" data-tr="Bu Sekmenin Detaylı Kullanım &amp; Tablo Sütun Kılavuzu &rarr;" data-en="Detailed User &amp; Column Glossary Guide for This Tab &rarr;">Bu Sekmenin Detaylı Kullanım &amp; Tablo Sütun Kılavuzu &rarr;</a></p>
     </div>
 
@@ -433,6 +433,32 @@
         <table>
           <thead><tr><th data-tr="OpenTexture Hükmü" data-en="OpenTexture Verdict">OpenTexture Hükmü</th><th data-tr="Kaynak Hüküm" data-en="Source Provision">Kaynak Hüküm</th><th data-tr="Hedef Hüküm" data-en="Target Provision">Hedef Hüküm</th><th data-tr="Kusur &amp; İptal Dayanağı" data-en="Defect &amp; Annulment Basis">Kusur &amp; İptal Dayanağı</th></tr></thead>
           <tbody id="mevAtifTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card teal-top" id="lexifinaAuditCard">
+      <h2 data-tr="Zamansal Mevzuat Zafiyeti &amp; Çift-Kaynak Çapraz Denetimi (8.998 İşaret · lexifina/turkey-law CC0-1.0 × Lean 4)" data-en="Temporal Statutory Vulnerability &amp; Dual-Source Cross-Audit (8,998 Flags · lexifina/turkey-law CC0-1.0 × Lean 4)">Zamansal Mevzuat Zafiyeti &amp; Çift-Kaynak Çapraz Denetimi (8.998 İşaret · lexifina/turkey-law CC0-1.0 × Lean 4)</h2>
+      <p class="desc" id="lexTemporalSummary" data-tr="9 kategoride 8.998 mekanik zamansal zafiyet (3.567 kanun metninde), 319 incelenmiş kayıt, 28 itirazdan geçen vaka ve eonurk/TR-law ile 9 ortak kanun kesişimi saf Core Lean 4 zamansal boşluk &amp; geriye yürür köprü teoremleriyle doğrulandı (TemporalAudit.lean)." data-en="8,998 mechanical temporal flags across 9 categories (3,567 in law texts), 319 reviewed records, 28 rebuttal-surviving cases, and 9 statutes overlapping eonurk/TR-law verified with universal Core Lean 4 temporal-gap &amp; retroactive-bridge theorems (TemporalAudit.lean).">9 kategoride 8.998 mekanik zamansal zafiyet (3.567 kanun metninde), 319 incelenmiş kayıt, 28 itirazdan geçen vaka ve <code>eonurk/TR-law</code> ile 9 ortak kanun kesişimi saf Core Lean 4 zamansal boşluk &amp; geriye yürür köprü teoremleriyle doğrulandı (<code>TemporalAudit.lean</code>).</p>
+      <p class="desc" data-html="1" data-tr="Kaynak külliyat: &lt;a href=&quot;https://github.com/lexifina/turkey-law&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; style=&quot;color:var(--teal);&quot;&gt;lexifina/turkey-law&lt;/a&gt; (&lt;strong&gt;CC0-1.0 Kamu Malı + 5846 s.K. FSEK m.31&lt;/strong&gt;, commit 9c398d4, 908 kanun · 280 tarihsel sürüm) · Lean 4 modülü: &lt;a href=&quot;https://github.com/pCwOrM/lean-tr-law/blob/main/TrLaw/Corpus/TemporalAudit.lean&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; style=&quot;color:var(--gold);&quot;&gt;TrLaw/Corpus/TemporalAudit.lean&lt;/a&gt;." data-en="Upstream corpus: &lt;a href=&quot;https://github.com/lexifina/turkey-law&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; style=&quot;color:var(--teal);&quot;&gt;lexifina/turkey-law&lt;/a&gt; (&lt;strong&gt;CC0-1.0 Public Domain + FSEK Law No. 5846 Art. 31&lt;/strong&gt;, commit 9c398d4, 908 laws · 280 with dated history) · Lean 4 module: &lt;a href=&quot;https://github.com/pCwOrM/lean-tr-law/blob/main/TrLaw/Corpus/TemporalAudit.lean&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; style=&quot;color:var(--gold);&quot;&gt;TrLaw/Corpus/TemporalAudit.lean&lt;/a&gt;.">Kaynak külliyat: <a href="https://github.com/lexifina/turkey-law" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">lexifina/turkey-law</a> (<strong>CC0-1.0 Kamu Malı + 5846 s.K. FSEK m.31</strong>, commit 9c398d4, 908 kanun · 280 tarihsel sürüm) · Lean 4 modülü: <a href="https://github.com/pCwOrM/lean-tr-law/blob/main/TrLaw/Corpus/TemporalAudit.lean" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">TrLaw/Corpus/TemporalAudit.lean</a>.</p>
+      <div class="grid-2">
+        <div>
+          <label for="lexTemporalScope" data-tr="Zamansal Denetim Görünümü" data-en="Temporal Audit View">Zamansal Denetim Görünümü</label>
+          <select id="lexTemporalScope" onchange="renderLexifinaAudit()">
+            <option value="categories" data-tr="9 Zafiyet Kategorisi Özeti (8.998 İşaret · 28 İtirazdan Geçen)" data-en="9 Vulnerability Categories Summary (8,998 Flags · 28 Surviving)">9 Zafiyet Kategorisi Özeti (8.998 İşaret · 28 İtirazdan Geçen)</option>
+            <option value="overlap" data-tr="9 Çift-Kaynak Kesişim Kanunu (Lexifina CC0 × eonurk MIT)" data-en="9 Dual-Source Overlap Statutes (Lexifina CC0 × eonurk MIT)">9 Çift-Kaynak Kesişim Kanunu (Lexifina CC0 × eonurk MIT)</option>
+            <option value="surviving" data-tr="28 İtirazdan Geçen Vaka (5307 LPG · 5607 · 5378 · 5543 dahil)" data-en="28 Rebuttal-Surviving Cases (incl. Laws 5307 · 5607 · 5378 · 5543)">28 İtirazdan Geçen Vaka (5307 LPG · 5607 · 5378 · 5543 dahil)</option>
+          </select>
+        </div>
+        <div>
+          <label for="lexTemporalSearch"><span data-tr="Kanun / Kategori / Dedektör Ara" data-en="Search Law / Category / Detector">Kanun / Kategori / Dedektör Ara</span> (<span id="lexTemporalCountLbl">9 / 9</span>)</label>
+          <input type="text" id="lexTemporalSearch" placeholder="Örn: 5307, 5543, 5378, repeal_gap, aynı gün..." data-placeholder-tr="Örn: 5307, 5543, 5378, repeal_gap, aynı gün..." data-placeholder-en="e.g. 5307, 5543, 5378, repeal_gap, same_day..." oninput="renderLexifinaAudit()">
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead id="lexTemporalHead"><tr><th>Kategori</th><th>Toplam İşaret</th><th>Kanun Metninde</th><th>İncelenen / İtirazdan Geçen</th></tr></thead>
+          <tbody id="lexTemporalTableBody"></tbody>
         </table>
       </div>
     </div>
@@ -516,8 +542,8 @@
   </footer>
 </div>
 
-<script src="js/nav.js?v=0.5.0-2"></script>
-<script src="js/system2_router.js?v=0.5.0-2"></script>
-<script src="js/studio.js?v=0.5.0-2"></script>
+<script src="js/nav.js?v=0.6.0-1"></script>
+<script src="js/system2_router.js?v=0.6.0-1"></script>
+<script src="js/studio.js?v=0.6.0-1"></script>
 </body>
 </html>

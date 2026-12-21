@@ -41,7 +41,7 @@ def test_regression_no_negative_controls_inside_trlaw():
     misplaced = list(TRLAW_DIR.rglob("NC*.lean"))
     assert misplaced == [], f"Negative control files must live in NegativeControls/, not TrLaw/: {misplaced}"
     nc_files = sorted((REPO_ROOT / "NegativeControls").glob("NC*.lean"))
-    assert len(nc_files) == 28
+    assert len(nc_files) == 30
 
 
 def test_regression_verify_lean_100pct_unique_public_coverage():
@@ -175,6 +175,7 @@ def test_regression_data_and_docs_json_mirrors_in_sync():
         "treaty_corpus_audit.json",
         "rg_corpus_audit.json",
         "mevzuat_atif_audit.json",
+        "lexifina_temporal_audit.json",
     ]
     for name in mirrored:
         p_data = DATA_DIR / name
@@ -204,6 +205,24 @@ def test_regression_mevzuat_atif_100pct_integrity():
     assert ai["yanlis"] * 1000 < 1174 * 5
 
 
+def test_regression_lexifina_temporal_audit_integrity():
+    """Verify 100% lexifina/turkey-law CC0-1.0 temporal audit & dual-source cross-audit invariants."""
+    d = json.loads((DATA_DIR / "lexifina_temporal_audit.json").read_text(encoding="utf-8"))
+    s = d["summary"]
+    assert "CC0-1.0" in d["upstream"]["license"]
+    assert len(d["categories"]) == 9
+    assert s["total_flags"] == 8998
+    assert s["total_in_law_texts"] == 3567
+    assert s["total_model_reviewed"] == 319
+    assert s["total_candidate_defects"] == 34
+    assert s["total_survive_rebuttal"] == 28
+    assert len(d["surviving_cases"]) == 28
+    assert s["cross_audit_overlap_statutes"] == 9
+    assert len(d["cross_audit_overlap"]) == 9
+    overlap_nos = {r["law_no"] for r in d["cross_audit_overlap"]}
+    assert {5543, 5378, 6111}.issubset(overlap_nos)
+
+
 def test_regression_no_stale_versions_or_forbidden_phrasing():
     """Guard against stale version tags, forbidden 'Ticari'/'Commercial' BSL labels, and private vault leaks."""
     html_files = sorted(DOCS_DIR.glob("*.html"))
@@ -213,15 +232,15 @@ def test_regression_no_stale_versions_or_forbidden_phrasing():
     for hf in html_files:
         txt = hf.read_text(encoding="utf-8")
         head = txt.split("</head>", 1)[0]
-        assert "v0.4." not in head, f"Stale v0.4.x meta tag found in <head> of {hf.name}"
-        assert '<span class="ver">v0.5.0</span>' in txt, f"Expected v0.5.0 header badge in {hf.name}"
+        assert "v0.4." not in head and "v0.5." not in head, f"Stale v0.4/v0.5 meta tag found in <head> of {hf.name}"
+        assert '<span class="ver">v0.6.0</span>' in txt, f"Expected v0.6.0 header badge in {hf.name}"
         assert "BSL 1.1 / Ticari" not in txt, f"Forbidden 'BSL 1.1 / Ticari' in {hf.name}"
         assert "BSL 1.1 / Commercial" not in txt, f"Forbidden 'BSL 1.1 / Commercial' in {hf.name}"
         assert priv_vault not in txt, f"Private vault reference leaked in {hf.name}"
         assert priv_repo not in txt, f"Private repo reference leaked in {hf.name}"
 
     cff = (REPO_ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    assert 'version: "0.5.0"' in cff
+    assert 'version: "0.6.0"' in cff
 
     for md_name in ("README.md", "README_TR.md", "WHAT_LEAN_PROVES.md", "REPRODUCE.md", "NOTICE"):
         txt = (REPO_ROOT / md_name).read_text(encoding="utf-8")

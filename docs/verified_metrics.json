@@ -1,15 +1,15 @@
 {
   "repo": "pCwOrM/lean-tr-law",
   "toolchain": "leanprover/lean4:v4.21.0",
-  "files_checked": 40,
-  "total_theorems": 516,
-  "original_trlaw_theorems": 441,
+  "files_checked": 41,
+  "total_theorems": 527,
+  "original_trlaw_theorems": 452,
   "adapted_kernel_theorems": 75,
   "sorry_count": 0,
   "violations": [],
-  "verified_axiom_checks": 495,
-  "negative_controls_total": 28,
-  "negative_controls_passed": 28,
+  "verified_axiom_checks": 506,
+  "negative_controls_total": 30,
+  "negative_controls_passed": 30,
   "golden_vectors_total": 387,
   "golden_vectors_passed": 387,
   "source_anchors_total": 42,
@@ -827,13 +827,61 @@
           }
         ]
       }
+    },
+    "lexifina_temporal_corpus": {
+      "upstream": {
+        "repo": "https://github.com/lexifina/turkey-law",
+        "parent_project": "https://github.com/lexifina/global-law",
+        "license": "CC0-1.0 (tools, layout & vulnerability data) + FSEK Law No. 5846 Art. 31 (legislative texts)",
+        "audit_commit": "9c398d4944beae7bada4325f4dea413ed98feaac",
+        "corpus_checked_on": "2026-10-28",
+        "history_from": "1947-05-14",
+        "sha256": {
+          "corpus.json": "795fec7d5812edfcd71114fe658e44d40bf24f5e517b6d5a9dc917a636f88545",
+          "by_category.csv": "a3aae16598c3fb01eeef20485450c83a4a0a640c3c9faf4c96bff375d5a9dd28",
+          "reviewed.csv": "f36a441eab5efcadde6e282235ea26dc4fe23b5ec3bce509aa490958da323eee"
+        },
+        "epistemic_note": "Mechanical temporal flags and review CSVs originate from lexifina/turkey-law (CC0-1.0). lean-tr-law proves universal temporal-gap and retroactive-bridge invariants in pure Core Lean 4 (distinguishing genuine statutory vacuums from retroactively bridged extensions and routing same-day amendment conflicts to 4-valued OpenTexture), verifies exact accounting over all 8,998 flags / 319 reviewed / 28 rebuttal-surviving records, and cross-audits overlapping laws against eonurk/TR-law (MIT)."
+      },
+      "corpus_scope": {
+        "kanun": 908,
+        "osmanli": 9,
+        "khk": 63,
+        "cbk": 33,
+        "laws_with_dated_history": 280,
+        "historical_versions": 1187
+      },
+      "summary": {
+        "total_categories": 9,
+        "total_flags": 8998,
+        "total_in_law_texts": 3567,
+        "total_model_reviewed": 319,
+        "total_candidate_defects": 34,
+        "total_survive_rebuttal": 28,
+        "review_breakdown": {
+          "candidate_defect": 34,
+          "lawful": 155,
+          "artefact": 130
+        },
+        "detector_breakdown_reviewed": {
+          "dangling_ref": 40,
+          "lapsed_limit": 210,
+          "late_extension": 14,
+          "repeal_gap": 5,
+          "retroactive_date": 40,
+          "same_day_conflict": 10
+        },
+        "surviving_in_statutes": 16,
+        "surviving_distinct_statutes": 11,
+        "cross_audit_overlap_statutes": 9
+      }
     }
   },
   "fault_split": {
-    "kernel_proved_theorems": 516,
-    "original_trlaw_theorems": 441,
+    "kernel_proved_theorems": 527,
+    "original_trlaw_theorems": 452,
     "adapted_cc0_theorems": 75,
-    "kernel_rejected_negative_controls": 28,
+    "kernel_rejected_negative_controls": 30,
     "differential_golden_vectors": 387,
     "source_sha256_anchors": 42,
     "llm_only_unverified_findings": 0
@@ -857,6 +905,7 @@
     "TrLaw/Acts/YargitayIctihatTMK1.lean": 17,
     "TrLaw/Corpus/MevzuatAtifAudit.lean": 13,
     "TrLaw/Corpus/ResmiGazeteAudit.lean": 5,
+    "TrLaw/Corpus/TemporalAudit.lean": 11,
     "TrLaw/Corpus/TreatyAudit.lean": 18,
     "TrLaw/Eval.lean": 0,
     "TrLaw/Logic/AlgebraicLaw.lean": 24,
@@ -880,5 +929,5 @@
     "TrLaw/Struct/Basic.lean": 10,
     "TrLaw/Verify.lean": 0
   },
-  "corpus_sha256": "d85f2f6fa1726e75827be85e0cd1f1dac20277891e41f5de9f3ebe0fad6b2a92"
+  "corpus_sha256": "d9947e9a1951b1e4db05f9f9e3738a347e0cf61d5ece449c52f7c7816931000c"
 }

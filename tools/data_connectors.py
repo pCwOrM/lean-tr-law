@@ -319,6 +319,16 @@ def get_full_dataset_catalog() -> Dict[str, Dict[str, Dict[str, str]]]:
                 "role": "Consolidated mevzuat.gov.tr citation graph (5,144 instruments, 59,783 refs, 1,174 broken refs, 70 AYM-annulled refs, 92 bill-lint checks; commit 8c3f98f)",
             },
         },
+        "channel_b4_lexifina_turkey_law": {
+            "turkey_law_temporal_audit": {
+                "url": "https://github.com/lexifina/turkey-law",
+                "channel": "channel_b4_lexifina_turkey_law",
+                "kind": "git-versioned-law-and-vulnerabilities",
+                "license": "CC0-1.0 + FSEK-m31",
+                "author": "Lexifina (global-law project)",
+                "role": "Git-versioned Turkish statutory history (908 laws, 280 with 1,187 historical versions) + 8,998 temporal/mechanical vulnerability flags across 9 categories (319 reviewed, 28 rebuttal-surviving; commit 9c398d4)",
+            },
+        },
     }
 
 

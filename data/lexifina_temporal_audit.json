@@ -1,0 +1,628 @@
+{
+  "upstream": {
+    "repo": "https://github.com/lexifina/turkey-law",
+    "parent_project": "https://github.com/lexifina/global-law",
+    "license": "CC0-1.0 (tools, layout & vulnerability data) + FSEK Law No. 5846 Art. 31 (legislative texts)",
+    "audit_commit": "9c398d4944beae7bada4325f4dea413ed98feaac",
+    "corpus_checked_on": "2026-10-28",
+    "history_from": "1947-05-14",
+    "sha256": {
+      "corpus.json": "795fec7d5812edfcd71114fe658e44d40bf24f5e517b6d5a9dc917a636f88545",
+      "by_category.csv": "a3aae16598c3fb01eeef20485450c83a4a0a640c3c9faf4c96bff375d5a9dd28",
+      "reviewed.csv": "f36a441eab5efcadde6e282235ea26dc4fe23b5ec3bce509aa490958da323eee"
+    },
+    "epistemic_note": "Mechanical temporal flags and review CSVs originate from lexifina/turkey-law (CC0-1.0). lean-tr-law proves universal temporal-gap and retroactive-bridge invariants in pure Core Lean 4 (distinguishing genuine statutory vacuums from retroactively bridged extensions and routing same-day amendment conflicts to 4-valued OpenTexture), verifies exact accounting over all 8,998 flags / 319 reviewed / 28 rebuttal-surviving records, and cross-audits overlapping laws against eonurk/TR-law (MIT)."
+  },
+  "corpus_scope": {
+    "kanun": 908,
+    "osmanli": 9,
+    "khk": 63,
+    "cbk": 33,
+    "laws_with_dated_history": 280,
+    "historical_versions": 1187
+  },
+  "summary": {
+    "total_categories": 9,
+    "total_flags": 8998,
+    "total_in_law_texts": 3567,
+    "total_model_reviewed": 319,
+    "total_candidate_defects": 34,
+    "total_survive_rebuttal": 28,
+    "review_breakdown": {
+      "candidate_defect": 34,
+      "lawful": 155,
+      "artefact": 130
+    },
+    "detector_breakdown_reviewed": {
+      "dangling_ref": 40,
+      "lapsed_limit": 210,
+      "late_extension": 14,
+      "repeal_gap": 5,
+      "retroactive_date": 40,
+      "same_day_conflict": 10
+    },
+    "surviving_in_statutes": 16,
+    "surviving_distinct_statutes": 11,
+    "cross_audit_overlap_statutes": 9
+  },
+  "categories": [
+    {
+      "category": "Lapsed time limits",
+      "category_tr": "Dolmuş süreler",
+      "flags": 4091,
+      "in_law_texts": 1854,
+      "model_reviewed": 210,
+      "candidate_defects": 15,
+      "survive_rebuttal": 12
+    },
+    {
+      "category": "Repeal gaps",
+      "category_tr": "Yürürlükten kaldırma boşlukları",
+      "flags": 5,
+      "in_law_texts": 5,
+      "model_reviewed": 5,
+      "candidate_defects": 2,
+      "survive_rebuttal": 2
+    },
+    {
+      "category": "Same-day conflicts",
+      "category_tr": "Aynı gün yapılan değişiklikler",
+      "flags": 10,
+      "in_law_texts": 10,
+      "model_reviewed": 10,
+      "candidate_defects": 1,
+      "survive_rebuttal": 1
+    },
+    {
+      "category": "Retroactive or pre-publication dates",
+      "category_tr": "Yayımdan önce yürürlük",
+      "flags": 2093,
+      "in_law_texts": 0,
+      "model_reviewed": 40,
+      "candidate_defects": 0,
+      "survive_rebuttal": 0
+    },
+    {
+      "category": "Empty periods",
+      "category_tr": "Boşlukta kalan dönemler",
+      "flags": 14,
+      "in_law_texts": 14,
+      "model_reviewed": 14,
+      "candidate_defects": 13,
+      "survive_rebuttal": 10
+    },
+    {
+      "category": "References to deleted provisions",
+      "category_tr": "Kaldırılmış hükümlere atıflar",
+      "flags": 124,
+      "in_law_texts": 124,
+      "model_reviewed": 40,
+      "candidate_defects": 3,
+      "survive_rebuttal": 3
+    },
+    {
+      "category": "References to repealed placeholders",
+      "category_tr": "“Mülga” hükümlere atıflar",
+      "flags": 1029,
+      "in_law_texts": 1029,
+      "model_reviewed": 0,
+      "candidate_defects": 0,
+      "survive_rebuttal": 0
+    },
+    {
+      "category": "Dead fines",
+      "category_tr": "Dayanağı kalmamış cezalar",
+      "flags": 30,
+      "in_law_texts": 30,
+      "model_reviewed": 0,
+      "candidate_defects": 0,
+      "survive_rebuttal": 0
+    },
+    {
+      "category": "Dead currencies",
+      "category_tr": "Tedavülden kalkmış para birimleri",
+      "flags": 1602,
+      "in_law_texts": 501,
+      "model_reviewed": 0,
+      "candidate_defects": 0,
+      "survive_rebuttal": 0
+    }
+  ],
+  "cross_audit_overlap": [
+    {
+      "law_no": 2547,
+      "lexifina_surviving_cases": 1,
+      "lexifina_detectors": [
+        "late_extension"
+      ],
+      "eonurk_broken_ref_mentions": 1
+    },
+    {
+      "law_no": 4628,
+      "lexifina_surviving_cases": 1,
+      "lexifina_detectors": [
+        "late_extension"
+      ],
+      "eonurk_broken_ref_mentions": 2
+    },
+    {
+      "law_no": 5084,
+      "lexifina_surviving_cases": 2,
+      "lexifina_detectors": [
+        "late_extension"
+      ],
+      "eonurk_broken_ref_mentions": 2
+    },
+    {
+      "law_no": 5216,
+      "lexifina_surviving_cases": 1,
+      "lexifina_detectors": [
+        "late_extension"
+      ],
+      "eonurk_broken_ref_mentions": 1
+    },
+    {
+      "law_no": 5378,
+      "lexifina_surviving_cases": 1,
+      "lexifina_detectors": [
+        "repeal_gap"
+      ],
+      "eonurk_broken_ref_mentions": 2
+    },
+    {
+      "law_no": 5543,
+      "lexifina_surviving_cases": 1,
+      "lexifina_detectors": [
+        "same_day_conflict"
+      ],
+      "eonurk_broken_ref_mentions": 8
+    },
+    {
+      "law_no": 6111,
+      "lexifina_surviving_cases": 2,
+      "lexifina_detectors": [
+        "dangling_ref",
+        "late_extension"
+      ],
+      "eonurk_broken_ref_mentions": 2
+    },
+    {
+      "law_no": 6352,
+      "lexifina_surviving_cases": 2,
+      "lexifina_detectors": [
+        "dangling_ref"
+      ],
+      "eonurk_broken_ref_mentions": 1
+    },
+    {
+      "law_no": 6446,
+      "lexifina_surviving_cases": 3,
+      "lexifina_detectors": [
+        "late_extension"
+      ],
+      "eonurk_broken_ref_mentions": 3
+    }
+  ],
+  "surviving_cases": [
+    {
+      "category": "Lapsed time limits",
+      "category_tr": "Dolmuş süreler",
+      "detector": "lapsed_limit",
+      "kind": "law",
+      "law_no": 0,
+      "path": "bylaw/resmi-gazete/2017/20171230M2-7/text.md",
+      "date": "2018-12-31",
+      "reference": "Çevrenin Korunması Yönünden Kontrol Altında Tutulan Katı Yakıtların İthalat Denetimi Tebliği (Ürün Güvenliği ve Denetimi: 2018/7)",
+      "review": "candidate_defect",
+      "review_note": "The provision is expressly time-limited and the corpus shows it as still being the applicable text only up to 2018-12-31. If no successor rule extended or replaced it, the text would cease to operate after that date. However, the metadata is inconsistent: the detector says the last change took effect on 2018-01-01, whi",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/bylaw/resmi-gazete/2017/20171230M2-7/text.md",
+      "in_eonurk_broken_refs": false,
+      "eonurk_finding_mentions": 0
+    },
+    {
+      "category": "Lapsed time limits",
+      "category_tr": "Dolmuş süreler",
+      "detector": "lapsed_limit",
+      "kind": "law",
+      "law_no": 0,
+      "path": "bylaw/resmi-gazete/2017/20170603-21/text.md",
+      "date": "2017-08-31",
+      "reference": "Bazı Alacakların Yeniden Yapılandırılmasına Dair 7020 Sayılı Kanun Genel Tebliği (Seri No: 2)",
+      "review": "candidate_defect",
+      "review_note": "The provision appears to create a temporary filing window ending on 2017-08-31, while the cited change took effect on 2017-06-03. That is not inherently a defect, but the text should be checked for whether the deadline is only a transitional grace period or whether the corpus wrongly treats an expired administrative fa",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/bylaw/resmi-gazete/2017/20170603-21/text.md",
+      "in_eonurk_broken_refs": false,
+      "eonurk_finding_mentions": 0
+    },
+    {
+      "category": "Lapsed time limits",
+      "category_tr": "Dolmuş süreler",
+      "detector": "lapsed_limit",
+      "kind": "law",
+      "law_no": 0,
+      "path": "bylaw/resmi-gazete/2018/20181218-4/text.md",
+      "date": "2020-12-31",
+      "reference": "Yataklı Sağlık Tesislerinde Acil Servis Hizmetlerinin Uygulama Usul ve Esasları Hakkında Tebliğde Değişiklik Yapılmasına Dair Tebliğ",
+      "review": "candidate_defect",
+      "review_note": "The text appears to create a time-limited compliance window ending on 31/12/2020. If the corpus truly contains no later amending act, the provision would lapse for later situations, which can leave an unusable or dead rule. However, the detector data is suspicious because it says the last change took effect in 2018 whi",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/bylaw/resmi-gazete/2018/20181218-4/text.md",
+      "in_eonurk_broken_refs": false,
+      "eonurk_finding_mentions": 0
+    },
+    {
+      "category": "Lapsed time limits",
+      "category_tr": "Dolmuş süreler",
+      "detector": "lapsed_limit",
+      "kind": "law",
+      "law_no": 0,
+      "path": "bylaw/resmi-gazete/2017/20170419-10/text.md",
+      "date": "2018-01-01",
+      "reference": "Tehlikeli Madde Güvenlik Danışmanlığı Hakkında Tebliğ (Tebliğ No: TMKTDGM-01)’de Değişiklik Yapılmasına Dair Tebliğ",
+      "review": "candidate_defect",
+      "review_note": "The text creates a temporary exemption until 1/1/2018, but the corpus metadata says the provision’s last in-force change was 2017-04-19. If no later amendment or expiry text was added, the exemption simply lapsed by its own terms, leaving a post-deadline gap between the written limit and the corpus’ in-force timeline. ",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/bylaw/resmi-gazete/2017/20170419-10/text.md",
+      "in_eonurk_broken_refs": false,
+      "eonurk_finding_mentions": 0
+    },
+    {
+      "category": "Lapsed time limits",
+      "category_tr": "Dolmuş süreler",
+      "detector": "lapsed_limit",
+      "kind": "law",
+      "law_no": 0,
+      "path": "council-of-ministers-decision/2009/14754/document.md",
+      "date": "2009-12-31",
+      "reference": "Bakanlar Kurulu Kararı 2009/14754",
+      "review": "candidate_defect",
+      "review_note": "The provision appears to impose a time-bounded regime ending on 2009-12-31, yet the corpus metadata shows the last amending instrument took effect on 2009-03-15. If that end date was not itself enacted in the same text or a later extension, the rule would simply lapse by design; but the mismatch suggests the build may ",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/council-of-ministers-decision/2009/14754/document.md",
+      "in_eonurk_broken_refs": false,
+      "eonurk_finding_mentions": 0
+    },
+    {
+      "category": "Lapsed time limits",
+      "category_tr": "Dolmuş süreler",
+      "detector": "lapsed_limit",
+      "kind": "law",
+      "law_no": 0,
+      "path": "bylaw/resmi-gazete/2017/20170826-3/text.md",
+      "date": "2017-10-20",
+      "reference": "Hayvancılık Desteklemeleri Hakkında Uygulama Esasları Tebliği (No: 2017/32)",
+      "review": "candidate_defect",
+      "review_note": "The provision appears to create a fixed application window ending on 20/10/2017 for calves born in a specified period, but the corpus metadata shows the provision as last changed on 2017-08-26 and still treated as in force only up to that deadline. Under Turkish law, a time-limited administrative support claim can laps",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/bylaw/resmi-gazete/2017/20170826-3/text.md",
+      "in_eonurk_broken_refs": false,
+      "eonurk_finding_mentions": 0
+    },
+    {
+      "category": "Lapsed time limits",
+      "category_tr": "Dolmuş süreler",
+      "detector": "lapsed_limit",
+      "kind": "law",
+      "law_no": 0,
+      "path": "bylaw/resmi-gazete/2018/20181231M4-30/text.md",
+      "date": "2019-03-29",
+      "reference": "Tahsilat Genel Tebliği Seri:B Sıra No:11",
+      "review": "candidate_defect",
+      "review_note": "The text appears to create a time-limited refund right ending on 2019-03-29, but the corpus metadata suggests the provision itself remained the last in-force text from 2018-12-31. If the expiry date is correctly encoded, this is a real sunset; if not, it may be a build/date-label artefact. Turkish regulations/tax commu",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/bylaw/resmi-gazete/2018/20181231M4-30/text.md",
+      "in_eonurk_broken_refs": false,
+      "eonurk_finding_mentions": 0
+    },
+    {
+      "category": "Lapsed time limits",
+      "category_tr": "Dolmuş süreler",
+      "detector": "lapsed_limit",
+      "kind": "law",
+      "law_no": 0,
+      "path": "bylaw/resmi-gazete/2018/20180328-6/text.md",
+      "date": "2019-01-01",
+      "reference": "Su Isıtıcıları ve Sıcak Su Depolama Tankları ile İlgili Çevreye Duyarlı Tasarım Gereklerine Dair Tebliğ (SGM: 2018/4)",
+      "review": "candidate_defect",
+      "review_note": "The text creates a temporary grandfathering clause that expressly bars market-access restrictions only until 1/1/2019 for certain water heaters. That expiry is inherent in the provision, not a corpus error; after that date the rule simply lapses by its own terms, unless another provision continues it.",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/bylaw/resmi-gazete/2018/20180328-6/text.md",
+      "in_eonurk_broken_refs": false,
+      "eonurk_finding_mentions": 0
+    },
+    {
+      "category": "Lapsed time limits",
+      "category_tr": "Dolmuş süreler",
+      "detector": "lapsed_limit",
+      "kind": "other",
+      "law_no": 0,
+      "path": "norm/epdk/electricity/2020/9534/metin.md",
+      "date": "2020-12-31",
+      "reference": "Rüzgar enerjisine dayalı önlisans başvurularının ikinci bir duyuruya kadar ertelenmesine",
+      "review": "candidate_defect",
+      "review_note": "The provision appears to be a genuine sunset clause: it expressly limits the measure to 2020-12-31, while the text remained in force until 2020-09-22. That creates a potential gap after the deadline if no replacement rule was adopted, but this is not a build artefact on the face of the data.",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/norm/epdk/electricity/2020/9534/metin.md",
+      "in_eonurk_broken_refs": false,
+      "eonurk_finding_mentions": 0
+    },
+    {
+      "category": "Lapsed time limits",
+      "category_tr": "Dolmuş süreler",
+      "detector": "lapsed_limit",
+      "kind": "other",
+      "law_no": 0,
+      "path": "decision/rekabet/2010/10-56-1073-402/karar.md",
+      "date": "2010-09-18",
+      "reference": "Rekabet Kurulu",
+      "review": "candidate_defect",
+      "review_note": "The quoted rule sets a transitional deadline ending 18.09.2010, yet the corpus shows the provision last changed effective 2010-08-26. That is not a contradiction in itself; the deadline can still be valid after the last amendment. But the evidence is insufficient to rule out a build/date artefact, because the detector ",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/decision/rekabet/2010/10-56-1073-402/karar.md",
+      "in_eonurk_broken_refs": false,
+      "eonurk_finding_mentions": 0
+    },
+    {
+      "category": "Lapsed time limits",
+      "category_tr": "Dolmuş süreler",
+      "detector": "lapsed_limit",
+      "kind": "other",
+      "law_no": 0,
+      "path": "norm/gib/private-ruling/2015/47285862-155-1-2013-12-10/text.txt",
+      "date": "2015-12-31",
+      "reference": "GIB private ruling 47285862-155[1-2013/12-]-10",
+      "review": "candidate_defect",
+      "review_note": "The text itself ties the rule to a cutoff date, but the legal source shown is a private ruling, not the statute that creates the deadline. This could be a corpus-label or build artefact, and the evidence does not yet show a true statutory lapse gap in Turkish law.",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/norm/gib/private-ruling/2015/47285862-155-1-2013-12-10/text.txt",
+      "in_eonurk_broken_refs": false,
+      "eonurk_finding_mentions": 0
+    },
+    {
+      "category": "Lapsed time limits",
+      "category_tr": "Dolmuş süreler",
+      "detector": "lapsed_limit",
+      "kind": "other",
+      "law_no": 0,
+      "path": "election/ysk/principle/2005/478/karar.md",
+      "date": "2006-01-01",
+      "reference": "Yüksek Seçim Kurulu 2005/478",
+      "review": "candidate_defect",
+      "review_note": "The text appears to create a temporary election freeze for the newly established Çiftlik Mahallesi until 01.01.2006, and the provision then expires. In Turkish law, an administrative election board decision can validly set a time-limited rule, so the expiry is not itself unlawful. However, the corpus note that the last",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/election/ysk/principle/2005/478/karar.md",
+      "in_eonurk_broken_refs": false,
+      "eonurk_finding_mentions": 0
+    },
+    {
+      "category": "Repeal gaps",
+      "category_tr": "Yürürlükten kaldırma boşlukları",
+      "detector": "repeal_gap",
+      "kind": "law",
+      "law_no": 5607,
+      "path": "law/2007/5607/madde-5.md",
+      "date": "2013-04-11",
+      "reference": "Kanun 6455 -> Kanun 7242",
+      "review": "candidate_defect",
+      "review_note": "This looks like a genuine temporal gap in the corpus for Article 5: the provision was removed by Law 6455 in 2013 and only restored by Law 7242 in 2020. Under Turkey’s legality principle (TCK m. 2; no crime or penalty without law) and the rule that penal provisions are interpreted restrictively, the absence of the text",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/law/2007/5607/madde-5.md",
+      "in_eonurk_broken_refs": false,
+      "eonurk_finding_mentions": 0
+    },
+    {
+      "category": "Repeal gaps",
+      "category_tr": "Yürürlükten kaldırma boşlukları",
+      "detector": "repeal_gap",
+      "kind": "law",
+      "law_no": 5378,
+      "path": "law/2005/5378/madde-16.md",
+      "date": "2013-05-03",
+      "reference": "Kanun 6462 -> Kanun 6518 (AİLE VE SOSYAL POLİTİKALAR BAKANLIĞININ TEŞKİLAT VE GÖREVLER)",
+      "review": "candidate_defect",
+      "review_note": "The corpus shows a true temporal void in Article 16 between repeal by Law 6462 and re-enactment by Law 6518. Under Turkish legislative practice, if a repealed provision is later restored, the interim period is normally a real legislative gap unless another text covered the same rule. That gap could matter because the a",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/law/2005/5378/madde-16.md",
+      "in_eonurk_broken_refs": true,
+      "eonurk_finding_mentions": 2
+    },
+    {
+      "category": "Same-day conflicts",
+      "category_tr": "Aynı gün yapılan değişiklikler",
+      "detector": "same_day_conflict",
+      "kind": "law",
+      "law_no": 5543,
+      "path": "law/2006/5543/gecici-madde-4.md",
+      "date": "2013-05-29",
+      "reference": "Kanun 6486; İSKAN KANUNU",
+      "review": "candidate_defect",
+      "review_note": "The texts appear to create a real sequencing ambiguity: the 2013 amendment in Law 6486 and the older Geçici Madde 4 both regulate the same site, but the corpus shows a malformed merged paragraph at fıkra (4), so it is unclear whether the demolition/hand-over duty applies as amended on the same day or whether the prior ",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/law/2006/5543/gecici-madde-4.md",
+      "in_eonurk_broken_refs": true,
+      "eonurk_finding_mentions": 8
+    },
+    {
+      "category": "Empty periods",
+      "category_tr": "Boşlukta kalan dönemler",
+      "detector": "late_extension",
+      "kind": "law",
+      "law_no": 6446,
+      "path": "law/2013/6446/gecici-madde-6.md",
+      "date": "2015-12-31",
+      "reference": "Kanun 7451",
+      "review": "candidate_defect",
+      "review_note": "The temporary rule for funding general lighting expired at the end of 2015 and, unless the 2023 amendment was expressly retroactive, there was a real gap until 10 April 2023.",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/law/2013/6446/gecici-madde-6.md",
+      "in_eonurk_broken_refs": true,
+      "eonurk_finding_mentions": 3
+    },
+    {
+      "category": "Empty periods",
+      "category_tr": "Boşlukta kalan dönemler",
+      "detector": "late_extension",
+      "kind": "law",
+      "law_no": 6446,
+      "path": "law/2013/6446/gecici-madde-1.md",
+      "date": "2015-12-31",
+      "reference": "Kanun 7257",
+      "review": "candidate_defect",
+      "review_note": "The electricity price-equalization mechanism expired at end-2015 and, on this record, was only revived prospectively in late 2020, so there was a real five-year gap when the regime was not legally in force.",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/law/2013/6446/gecici-madde-1.md",
+      "in_eonurk_broken_refs": true,
+      "eonurk_finding_mentions": 3
+    },
+    {
+      "category": "Empty periods",
+      "category_tr": "Boşlukta kalan dönemler",
+      "detector": "late_extension",
+      "kind": "law",
+      "law_no": 6446,
+      "path": "law/2013/6446/gecici-madde-1.md",
+      "date": "2015-12-31",
+      "reference": "Kanun 7257",
+      "review": "candidate_defect",
+      "review_note": "The temporary electricity price equalisation rule really lapsed after 31 Dec 2015 and was only revived in late 2020, so there was a multi-year gap where the special scheme was not in force.",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/law/2013/6446/gecici-madde-1.md",
+      "in_eonurk_broken_refs": true,
+      "eonurk_finding_mentions": 3
+    },
+    {
+      "category": "Empty periods",
+      "category_tr": "Boşlukta kalan dönemler",
+      "detector": "late_extension",
+      "kind": "law",
+      "law_no": 2547,
+      "path": "law/1981/2547/gecici-madde-55.md",
+      "date": "2015-12-31",
+      "reference": "Kanun 6656",
+      "review": "candidate_defect",
+      "review_note": "The temporary extension appears to have expired at the end of 2015 and only been renewed from 9 January 2016, leaving an eight-day gap where the special rule likely did not apply.",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/law/1981/2547/gecici-madde-55.md",
+      "in_eonurk_broken_refs": true,
+      "eonurk_finding_mentions": 1
+    },
+    {
+      "category": "Empty periods",
+      "category_tr": "Boşlukta kalan dönemler",
+      "detector": "late_extension",
+      "kind": "law",
+      "law_no": 6111,
+      "path": "law/2011/6111/gecici-madde-12.md",
+      "date": "2016-01-01",
+      "reference": "Kanun 6656",
+      "review": "candidate_defect",
+      "review_note": "This special aquaculture leasing rule likely lapsed for about eight days before the 2015 amendment extended it to 2020.",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/law/2011/6111/gecici-madde-12.md",
+      "in_eonurk_broken_refs": true,
+      "eonurk_finding_mentions": 2
+    },
+    {
+      "category": "Empty periods",
+      "category_tr": "Boşlukta kalan dönemler",
+      "detector": "late_extension",
+      "kind": "law",
+      "law_no": 5084,
+      "path": "law/2004/5084/madde-3.md",
+      "date": "2008-12-31",
+      "reference": "Kanun 5838 (BAZI KANUNLARDA DEĞİŞİKLİK YAPILMASI HAKKINDA KANUN)",
+      "review": "candidate_defect",
+      "review_note": "The tax withholding incentive appears to have expired at the end of 2008 and was only extended from late February 2009, so there was likely a short break in the benefit.",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/law/2004/5084/madde-3.md",
+      "in_eonurk_broken_refs": true,
+      "eonurk_finding_mentions": 2
+    },
+    {
+      "category": "Empty periods",
+      "category_tr": "Boşlukta kalan dönemler",
+      "detector": "late_extension",
+      "kind": "law",
+      "law_no": 5084,
+      "path": "law/2004/5084/madde-4.md",
+      "date": "2008-12-31",
+      "reference": "Kanun 5838 (BAZI KANUNLARDA DEĞİŞİKLİK YAPILMASI HAKKINDA KANUN)",
+      "review": "candidate_defect",
+      "review_note": "A payroll premium subsidy appears to have expired at the end of 2008 and was only extended from 28 Feb 2009, leaving a possible gap where the subsidy was unavailable.",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/law/2004/5084/madde-4.md",
+      "in_eonurk_broken_refs": true,
+      "eonurk_finding_mentions": 2
+    },
+    {
+      "category": "Empty periods",
+      "category_tr": "Boşlukta kalan dönemler",
+      "detector": "late_extension",
+      "kind": "law",
+      "law_no": 5216,
+      "path": "law/2004/5216/gecici-madde-3.md",
+      "date": "2005-06-30",
+      "reference": "Kanun 5568",
+      "review": "candidate_defect",
+      "review_note": "The special set-off rule expired in mid-2005 and was only revived at the end of 2006, so there was a real gap unless the 2006 amendment was meant to apply back to the earlier date.",
+      "url": "https://github.com/lexifina/turkey-law/blob/d24873e7e0c3756a58d7cc62db40136b65cc61a8/kanun/5216/gecici-madde-3.md",
+      "in_eonurk_broken_refs": true,
+      "eonurk_finding_mentions": 1
+    },
+    {
+      "category": "Empty periods",
+      "category_tr": "Boşlukta kalan dönemler",
+      "detector": "late_extension",
+      "kind": "law",
+      "law_no": 5307,
+      "path": "law/2005/5307/gecici-madde-7.md",
+      "date": "2006-03-31",
+      "reference": "Kanun 5522",
+      "review": "candidate_defect",
+      "review_note": "The subsidy rule lapsed on 31 March 2006 and was only extended on 24 June 2006, so there was a real gap unless the amendment was expressly retroactive, which this text does not show.",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/law/2005/5307/gecici-madde-7.md",
+      "in_eonurk_broken_refs": false,
+      "eonurk_finding_mentions": 0
+    },
+    {
+      "category": "Empty periods",
+      "category_tr": "Boşlukta kalan dönemler",
+      "detector": "late_extension",
+      "kind": "law",
+      "law_no": 4628,
+      "path": "law/2001/4628/madde-2.md",
+      "date": "2001-06-30",
+      "reference": "Kanun 4694",
+      "review": "candidate_defect",
+      "review_note": "The power to act under this temporary rule seems to have expired on 30 June 2001 and was only revived on 11 July 2001, leaving an 11-day legal gap if the amendment was not backdated.",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/law/2001/4628/madde-2.md",
+      "in_eonurk_broken_refs": true,
+      "eonurk_finding_mentions": 2
+    },
+    {
+      "category": "References to deleted provisions",
+      "category_tr": "Kaldırılmış hükümlere atıflar",
+      "detector": "dangling_ref",
+      "kind": "law",
+      "law_no": 6352,
+      "path": "law/2012/6352/gecici-madde-2.md",
+      "date": "2012-07-05",
+      "reference": "10 (law/2012/6352/madde-10.md, last in the record 2012-07-05)",
+      "review": "candidate_defect",
+      "review_note": "Geçici Madde 2 still refers to “Terörle Mücadele Kanununun 10 uncu maddesi,” but in the corpus that provision is represented by a later amendment text as Article 10 of Law No. 6352, not by a clear current TMK Article 10 text. This looks like a citation/renumbering mismatch in the build unless the corpus intentionally u",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/law/2012/6352/gecici-madde-2.md",
+      "in_eonurk_broken_refs": true,
+      "eonurk_finding_mentions": 1
+    },
+    {
+      "category": "References to deleted provisions",
+      "category_tr": "Kaldırılmış hükümlere atıflar",
+      "detector": "dangling_ref",
+      "kind": "law",
+      "law_no": 6352,
+      "path": "law/2012/6352/madde-105.md",
+      "date": "2012-07-05",
+      "reference": "6 (law/2012/6352/madde-6.md, last in the record 2012-07-05)",
+      "review": "candidate_defect",
+      "review_note": "The repeal clause in Article 105 points to Article 6 of the same amending act, but the cited Article 6 is not a repealed provision; it is a positive amendment to the Execution and Bankruptcy Act. This looks like a drafting/corpus inconsistency or mislinked cross-reference, not a clear legal nullity in the statute text ",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/law/2012/6352/madde-105.md",
+      "in_eonurk_broken_refs": true,
+      "eonurk_finding_mentions": 1
+    },
+    {
+      "category": "References to deleted provisions",
+      "category_tr": "Kaldırılmış hükümlere atıflar",
+      "detector": "dangling_ref",
+      "kind": "law",
+      "law_no": 6111,
+      "path": "law/2011/6111/madde-5.md",
+      "date": "2011-02-25",
+      "reference": "30 (law/2011/6111/madde-30.md, last in the record 2011-02-25)",
+      "review": "candidate_defect",
+      "review_note": "The citation is not internally impossible: Article 5(1)(a)(2) clearly refers to Article 30 of the same Act, and the versioning data show Article 30 existed in the same record when Article 5 was last changed. The apparent mismatch is likely a corpus/build artifact caused by label or date drift, not a legal void in the s",
+      "url": "https://github.com/lexifina/turkey-law/blob/9c398d4944beae7bada4325f4dea413ed98feaac/law/2011/6111/madde-5.md",
+      "in_eonurk_broken_refs": true,
+      "eonurk_finding_mentions": 2
+    }
+  ]
+}

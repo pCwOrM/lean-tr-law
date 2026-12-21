@@ -128,7 +128,7 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
         page.on("pageerror", lambda err: page_errors.append(str(err)))
 
         page.goto(f"{portal_url}/index.html", wait_until="networkidle")
-        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '516'")
+        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '527'")
 
         # Tab 1: System-2 Query & Key management
         page.locator("button:has-text('TMK Saklı Pay')").click()
@@ -207,13 +207,13 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
         page.locator("button.tab-btn[onclick*='tabCatalog']").click()
         metrics = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
         assert metrics["sw"] <= metrics["iw"] + 1
-        assert "516 / 516" in page.locator("#thmCountLbl").inner_text()
+        assert "527 / 527" in page.locator("#thmCountLbl").inner_text()
 
         page.locator("#thmOrigin").select_option("original_trlaw")
-        assert "441 / 516" in page.locator("#thmCountLbl").inner_text()
+        assert "452 / 527" in page.locator("#thmCountLbl").inner_text()
 
         page.locator("#thmOrigin").select_option("adapted_cc0")
-        assert "75 / 516" in page.locator("#thmCountLbl").inner_text()
+        assert "75 / 527" in page.locator("#thmCountLbl").inner_text()
 
         page.locator("#thmOrigin").select_option("all")
         page.locator("#thmSearch").fill("Hierarchy")
@@ -253,6 +253,17 @@ def test_index_functional_tabs_simulators_and_i18n(portal_url: str) -> None:
         assert "30 / 30" in page.locator("#mevAtifCountLbl").inner_text()
         page.locator("#mevAtifScope").select_option("core_target")
         assert "44 / 44" in page.locator("#mevAtifCountLbl").inner_text()
+
+        # Lexifina CC0-1.0 Temporal & Dual-Source Cross-Audit card
+        assert "9 / 9" in page.locator("#lexTemporalCountLbl").inner_text()
+        assert page.locator("#lexTemporalTableBody tr").count() == 9
+        page.locator("#lexTemporalScope").select_option("overlap")
+        assert "9 / 9" in page.locator("#lexTemporalCountLbl").inner_text()
+        assert page.locator("#lexTemporalTableBody tr").count() == 9
+        page.locator("#lexTemporalScope").select_option("surviving")
+        assert "28 / 28" in page.locator("#lexTemporalCountLbl").inner_text()
+        assert page.locator("#lexTemporalTableBody tr").count() == 28
+        page.locator("#lexTemporalScope").select_option("categories")
         page.locator("#mevAtifScope").select_option("bills_92")
         assert "92 / 92" in page.locator("#mevAtifCountLbl").inner_text()
         page.locator("#mevAtifScope").select_option("all_1174")
@@ -381,7 +392,7 @@ def test_bilingual_tr_en_completeness(portal_url: str) -> None:
 
         # 1) Live TR -> EN -> TR switching on index.html
         page.goto(f"{portal_url}/index.html", wait_until="networkidle")
-        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '516'")
+        page.wait_for_function("() => document.getElementById('kpiThms')?.textContent.trim() === '527'")
         assert "Özgün TR" in page.locator("#lblThms").inner_text()
         page.locator("#langBtn").click()
         assert "Original TR" in page.locator("#lblThms").inner_text()

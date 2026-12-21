@@ -86,13 +86,13 @@ def test_lean_audit_zero_sorry_zero_violations():
     res = audit_lean_files(run_expensive_checks=True)
     assert res["violations"] == []
     assert res["sorry_count"] == 0
-    assert res["files_checked"] == 40
-    assert res["total_theorems"] == 516
-    assert res["original_trlaw_theorems"] == 441
+    assert res["files_checked"] == 41
+    assert res["total_theorems"] == 527
+    assert res["original_trlaw_theorems"] == 452
     assert res["adapted_kernel_theorems"] == 75
-    assert res["verified_axiom_checks"] == 495
-    assert res["negative_controls_total"] == 28
-    assert res["negative_controls_passed"] == 28
+    assert res["verified_axiom_checks"] == 506
+    assert res["negative_controls_total"] == 30
+    assert res["negative_controls_passed"] == 30
     assert res["golden_vectors_total"] == 387
     assert res["golden_vectors_passed"] == 387
     assert res["source_anchors_total"] == 42
@@ -136,6 +136,14 @@ def test_lean_audit_zero_sorry_zero_violations():
     assert len(full_mev["all_findings"]) == 1174
     assert len(full_mev["all_topics"]) == 43
     assert len(full_mev["bills_audit"]["laws"]) == 92
+    lex = res["corpus_audit"]["lexifina_temporal_corpus"]
+    assert "CC0-1.0" in lex["upstream"]["license"]
+    assert lex["summary"]["total_categories"] == 9
+    assert lex["summary"]["total_flags"] == 8998
+    assert lex["summary"]["total_in_law_texts"] == 3567
+    assert lex["summary"]["total_model_reviewed"] == 319
+    assert lex["summary"]["total_survive_rebuttal"] == 28
+    assert lex["summary"]["cross_audit_overlap_statutes"] == 9
 
 
 def test_rg_delta_pipeline_deterministic_selftest():
@@ -173,8 +181,10 @@ def test_data_connectors_aym_turkish_casing_and_full_catalog():
         "channel_b1_morfagen",
         "channel_b2_boun_tabilab",
         "channel_b3_eonurk_tr_law",
+        "channel_b4_lexifina_turkey_law",
     }
     assert catalog["channel_b3_eonurk_tr_law"]["mevzuat_citation_graph"]["license"] == "MIT"
+    assert "CC0-1.0" in catalog["channel_b4_lexifina_turkey_law"]["turkey_law_temporal_audit"]["license"]
     assert len(catalog["channel_a2_official_treaties"]) == 6
     assert "ResmiGazete_Jsonl" in catalog["channel_b1_morfagen"]
     assert "TabiBERT" in catalog["channel_b2_boun_tabilab"]

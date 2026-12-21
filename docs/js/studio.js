@@ -22,6 +22,7 @@
   let rgAuditData = null;
   let treatyAuditData = null;
   let mevAtifData = null;
+  let lexTemporalData = null;
 
   function $(id) { return document.getElementById(id); }
 
@@ -674,6 +675,72 @@
     body.innerHTML = rows || `<tr><td colspan="4" style="color:var(--muted);">${escapeHtml(emptyMsg)}</td></tr>`;
   };
 
+  window.renderLexifinaAudit = function () {
+    const body = $("lexTemporalTableBody");
+    const head = $("lexTemporalHead");
+    if (!body || !lexTemporalData) return;
+    const isEn = curLang === "en";
+    const scope = $("lexTemporalScope") ? $("lexTemporalScope").value : "categories";
+    const q = ($("lexTemporalSearch") ? $("lexTemporalSearch").value : "").trim().toLowerCase();
+
+    if (scope === "categories") {
+      if (head) {
+        head.innerHTML = isEn
+          ? "<tr><th>Category</th><th>Total Flags</th><th>In Law Texts</th><th>Reviewed / Surviving</th></tr>"
+          : "<tr><th>Zafiyet Kategorisi</th><th>Toplam İşaret</th><th>Kanun Metninde</th><th>İncelenen / İtirazdan Geçen</th></tr>";
+      }
+      const list = lexTemporalData.categories || [];
+      const filtered = list.filter(c => !q || `${c.category} ${c.category_tr}`.toLowerCase().includes(q));
+      if ($("lexTemporalCountLbl")) $("lexTemporalCountLbl").textContent = `${filtered.length} / ${list.length}`;
+      body.innerHTML = filtered.map(c => `<tr>
+        <td><strong>${escapeHtml(isEn ? c.category : c.category_tr)}</strong></td>
+        <td><code>${escapeHtml(c.flags)}</code></td>
+        <td><code>${escapeHtml(c.in_law_texts)}</code></td>
+        <td><span class="badge ${c.survive_rebuttal > 0 ? "gold" : "teal"}">${escapeHtml(c.model_reviewed)} / ${escapeHtml(c.survive_rebuttal)}</span></td>
+      </tr>`).join("") || `<tr><td colspan="4" style="color:var(--muted);">${isEn ? "No matching categories." : "Eşleşen kategori bulunamadı."}</td></tr>`;
+      return;
+    }
+
+    if (scope === "overlap") {
+      if (head) {
+        head.innerHTML = isEn
+          ? "<tr><th>Statute</th><th>Lexifina Surviving Cases</th><th>Temporal Detectors</th><th>eonurk/TR-law Broken-Ref Mentions</th></tr>"
+          : "<tr><th>Kanun No</th><th>Lexifina Vaka</th><th>Zamansal Dedektör</th><th>eonurk/TR-law Bozuk Atıf</th></tr>";
+      }
+      const list = lexTemporalData.cross_audit_overlap || [];
+      const filtered = list.filter(r => !q || `${r.law_no} ${(r.lexifina_detectors || []).join(" ")}`.toLowerCase().includes(q));
+      if ($("lexTemporalCountLbl")) $("lexTemporalCountLbl").textContent = `${filtered.length} / ${list.length}`;
+      body.innerHTML = filtered.map(r => `<tr>
+        <td><code>Kanun ${escapeHtml(r.law_no)}</code></td>
+        <td><span class="badge gold">${escapeHtml(r.lexifina_surviving_cases)}</span></td>
+        <td><code>${escapeHtml((r.lexifina_detectors || []).join(", "))}</code></td>
+        <td><span class="badge teal">${escapeHtml(r.eonurk_broken_ref_mentions)}</span></td>
+      </tr>`).join("") || `<tr><td colspan="4" style="color:var(--muted);">${isEn ? "No matching overlap statutes." : "Eşleşen ortak kanun bulunamadı."}</td></tr>`;
+      return;
+    }
+
+    if (head) {
+      head.innerHTML = isEn
+        ? "<tr><th>Detector</th><th>Date &amp; Path</th><th>Reference</th><th>Cross-Audit &amp; Note</th></tr>"
+        : "<tr><th>Dedektör</th><th>Tarih &amp; Dosya</th><th>Referans</th><th>Çapraz Denetim &amp; Not</th></tr>";
+    }
+    const list = lexTemporalData.surviving_cases || [];
+    const filtered = list.filter(r => !q || `${r.detector} ${r.category} ${r.category_tr} ${r.law_no || ""} ${r.path} ${r.date} ${r.reference} ${r.review_note}`.toLowerCase().includes(q));
+    if ($("lexTemporalCountLbl")) $("lexTemporalCountLbl").textContent = `${filtered.length} / ${list.length}`;
+    body.innerHTML = filtered.map(r => {
+      const badgeCls = r.detector === "same_day_conflict" ? "teal" : "gold";
+      const overlapTag = r.in_eonurk_broken_refs
+        ? (isEn ? `[Also in eonurk/TR-law: ${r.eonurk_finding_mentions}] ` : `[eonurk/TR-law kesişimi: ${r.eonurk_finding_mentions}] `)
+        : "";
+      return `<tr>
+        <td><span class="badge ${badgeCls}">${escapeHtml(r.detector)}</span></td>
+        <td><code>${escapeHtml(r.date)}</code><br><span style="font-size:0.78rem;color:var(--muted);">${escapeHtml(r.path)}</span></td>
+        <td style="font-size:0.84rem;">${escapeHtml(r.reference)}</td>
+        <td style="font-size:0.8rem;color:var(--muted);">${escapeHtml(overlapTag)}${escapeHtml(r.review_note.slice(0, 170))}</td>
+      </tr>`;
+    }).join("") || `<tr><td colspan="4" style="color:var(--muted);">${isEn ? "No matching cases." : "Eşleşen vaka bulunamadı."}</td></tr>`;
+  };
+
   // --- Sync with nav.js global language switcher ---
   window.onPortalLangChange = function (lang) {
     curLang = lang;
@@ -681,6 +748,7 @@
     evalHierarchy(); evalAYM(); evalTCK(); evalLabor(); evalMiras(); evalM90(); evalHMK(); evalParser(); evalTreatyBridge(); evalYargitayGap(); evalDeniz(); evalOpenTextureBits(); evalReplay();
     renderCatalog();
     renderCorpusAudits();
+    renderLexifinaAudit();
   };
 
   // --- Initial Data Hydrate ---
@@ -742,8 +810,16 @@
       }
     } catch (_) {}
 
+    try {
+      const lexRes = await fetch("lexifina_temporal_audit.json");
+      if (lexRes.ok) {
+        lexTemporalData = await lexRes.json();
+      }
+    } catch (_) {}
+
     renderDynamicLabels();
     renderCorpusAudits();
+    renderLexifinaAudit();
     evalHierarchy(); evalAYM(); evalTCK(); evalLabor(); evalMiras(); evalM90(); evalHMK(); evalParser(); evalTreatyBridge(); evalYargitayGap(); evalDeniz(); evalOpenTextureBits(); evalReplay();
 
     const hashTab = (window.location.hash || "").replace("#", "");

@@ -4,7 +4,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Lean 4.21.0](https://img.shields.io/badge/Lean-v4.21.0_(Zero_Mathlib)-purple.svg)](lean-toolchain)
-[![Theorems: 516 Verified](https://img.shields.io/badge/Verified_Theorems-516_(441_Original_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
+[![Theorems: 527 Verified](https://img.shields.io/badge/Verified_Theorems-527_(452_Original_TR_%2B_75_CC0)-brightgreen.svg)](TrLaw/Verify.lean)
 [![Scope: What Lean Proves](https://img.shields.io/badge/Scope-What_Lean_Proves-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
 [![Negative Controls: 27/27](https://img.shields.io/badge/Negative_Controls-27%2F27_Rejected-10b981.svg)](NegativeControls)
 [![Live Portal](https://img.shields.io/badge/GitHub_Pages-Interactive_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
@@ -36,7 +36,7 @@ python -m pytest tests -v
 
 **Observed Output (`tools/lean_audit.py`):**
 ```text
-Files: 40 | Total: 516 (441 original TR + 75 adapted CC0) | Axiom checks: 495 | NegControls: 28/28 | Golden: 387/387 | Anchors: 42/42 | Violations: 0
+Files: 40 | Total: 527 (452 original TR + 75 adapted CC0) | Axiom checks: 506 | NegControls: 30/30 | Golden: 387/387 | Anchors: 42/42 | Violations: 0
 ```
 
 ---
@@ -60,7 +60,7 @@ Files: 40 | Total: 516 (441 original TR + 75 adapted CC0) | Axiom checks: 495 | 
    - `TCK5237.lean` & `TCK7LeheKanun.lean`: Penal Code Art. 31 age brackets proved gap-free for all `Nat`, float-free rational fractions (`1/6`, `1/3`, `1/2`, `1/4..3/4`), and Art. 7 *lex mitior* global minimality across arbitrary amendment chains (`List Nat`).
    - `IsKanunu4857.lean`: Labor Law No. 4857 notice periods (`m.17`), annual leave floors and underground bonus (`m.53`), overtime multipliers (`m.41`), 1475 Art. 14 severance ceiling, and Art. 26 forfeiture with `hakliNeden` open-texture boundary.
    - `TBK6098.lean`: Code of Obligations prescription grids (`m.146`, `m.147`, `m.72`), exact rational Art. 344 lease increase cap (`min sozlesmeOrani tufe12`), Art. 28 gabin, and Art. 162-167 joint-liability conservation.
-   - `TMK4721Miras.lean`: Civil Code inheritance shares (`m.495-499`) with exact sum-to-1 conservation and Art. 506 reserved shares (*sakli pay*) + reduction (*tenkis*) bounds.
+   - `TMK4721Miras.lean`: Civil Code inheritance shares (`m.506-499`) with exact sum-to-1 conservation and Art. 506 reserved shares (*sakli pay*) + reduction (*tenkis*) bounds.
    - `TTK6102.lean`: Commercial Code A.S. general assembly quorums (`m.418`, `m.421`), 10-year book retention (`m.82`), and Book 5 Maritime carrier SDR liability ceilings, 1-year prescription, and collision open-texture (`m.1186`, `m.1188`, `m.1286`).
    - `VUK213KDV3065.lean`: Tax Procedure Law 5-year assessment/retention subsumption (`VUK m.114/253` vs `TTK m.82`), tax loss penalty ordering (`m.344`), and exact rational VAT brackets (`1%`, `10%`, `20%`).
    - `FSEK5846TKHK6502.lean`: 70-year copyright term (`m.27`), permanent exemption of official legislation (`m.31`), and Consumer Protection distance withdrawal (`14` / `365` days, `m.48`) and defect presumption (`m.10`, `m.12`).

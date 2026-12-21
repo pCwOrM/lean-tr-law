@@ -505,3 +505,14 @@ on standard Lean 4 foundations (`propext`, `Classical.choice`, `Quot.sound`) or 
 #print axioms TrLaw.Acts.TTK6102Deniz.montro_m21_savas_tehdidi_acik_doku
 #print axioms TrLaw.Acts.TTK6102Deniz.montro_m14_15000_ton_asimi_ihlal
 #print axioms TrLaw.Acts.TTK6102Deniz.montro_m18_21_gun_asimi_ihlal
+#print axioms TrLaw.Corpus.TemporalAudit.gercek_bosluk_gunu_var
+#print axioms TrLaw.Corpus.TemporalAudit.geriye_yurur_kopru_boslugu_kapatir
+#print axioms TrLaw.Corpus.TemporalAudit.yururlukten_kaldirma_boslugu_var
+#print axioms TrLaw.Corpus.TemporalAudit.ayni_gun_catisma_acik_doku
+#print axioms TrLaw.Corpus.TemporalAudit.kanun5307_gecici7_gercek_bosluk
+#print axioms TrLaw.Corpus.TemporalAudit.geriye_yurur_uzatma_saglandi
+#print axioms TrLaw.Corpus.TemporalAudit.lexifina_8998_flags_accounting_exact
+#print axioms TrLaw.Corpus.TemporalAudit.lexifina_319_reviews_partition_exact
+#print axioms TrLaw.Corpus.TemporalAudit.rebuttal_survival_under_ten_percent
+#print axioms TrLaw.Corpus.TemporalAudit.dual_source_cross_audit_9_statutes_exact
+#print axioms TrLaw.Corpus.TemporalAudit.temporal_yorumOzeti5_preserves_open_texture

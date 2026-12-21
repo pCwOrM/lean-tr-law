@@ -315,6 +315,14 @@ def audit_lean_files(run_expensive_checks: bool = True) -> Dict[str, Any]:
             "summary": md.get("summary", {}),
             "bills_audit": md.get("bills_audit", {}),
         }
+    lex_json = REPO_ROOT / "data" / "lexifina_temporal_audit.json"
+    if lex_json.exists():
+        ld = json.loads(lex_json.read_text(encoding="utf-8"))
+        corpus_audit["lexifina_temporal_corpus"] = {
+            "upstream": ld.get("upstream", {}),
+            "corpus_scope": ld.get("corpus_scope", {}),
+            "summary": ld.get("summary", {}),
+        }
 
     if ANCHORS_JSON.exists():
         (REPO_ROOT / "docs" / "source_anchors.json").write_text(

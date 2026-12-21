@@ -60,6 +60,15 @@ Third-Party & Upstream Attributions:
      1,174 broken findings, 70 AYM-annulled references, and 92 bill checks;
      graph.json SHA-256 396cfc57294973fabc803bee3dda48b95e59006893a40f948aa3b97964aafc74)
      verified inside `TrLaw/Corpus/MevzuatAtifAudit.lean`.
+   - lexifina/turkey-law (CC0-1.0 Public Domain for tools, layout & vulnerability
+     CSVs + Law No. 5846 FSEK Art. 31 for official Turkish legislative texts;
+     https://github.com/lexifina/turkey-law, part of lexifina/global-law, audit
+     commit 9c398d4944beae7bada4325f4dea413ed98feaac): upstream git-versioned
+     Turkish statutory corpus (908 in-force laws, 280 with 1,187 historical
+     versions) and temporal/mechanical vulnerability dataset (8,998 flags across
+     9 categories, 319 reviewed, 28 rebuttal-surviving) verified with universal
+     temporal-gap & retroactive-bridge theorems and dual-source cross-audit
+     against `eonurk/TR-law` inside `TrLaw/Corpus/TemporalAudit.lean`.
 
 5. Community Code Review & Bug Reports (Acknowledgments)
    - Shasta (@promptitative):

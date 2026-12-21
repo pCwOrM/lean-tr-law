@@ -1,7 +1,7 @@
 {
   "repo": "pCwOrM/lean-tr-law",
-  "total_theorems": 516,
-  "original_trlaw_theorems": 441,
+  "total_theorems": 527,
+  "original_trlaw_theorems": 452,
   "adapted_kernel_theorems": 75,
   "theorems": [
     {
@@ -1955,6 +1955,83 @@
       "module": "TrLaw.Corpus.ResmiGazeteAudit",
       "file": "TrLaw/Corpus/ResmiGazeteAudit.lean",
       "line": 577,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "gercek_bosluk_gunu_var",
+      "module": "TrLaw.Corpus.TemporalAudit",
+      "file": "TrLaw/Corpus/TemporalAudit.lean",
+      "line": 46,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "geriye_yurur_kopru_boslugu_kapatir",
+      "module": "TrLaw.Corpus.TemporalAudit",
+      "file": "TrLaw/Corpus/TemporalAudit.lean",
+      "line": 55,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "yururlukten_kaldirma_boslugu_var",
+      "module": "TrLaw.Corpus.TemporalAudit",
+      "file": "TrLaw/Corpus/TemporalAudit.lean",
+      "line": 68,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "ayni_gun_catisma_acik_doku",
+      "module": "TrLaw.Corpus.TemporalAudit",
+      "file": "TrLaw/Corpus/TemporalAudit.lean",
+      "line": 78,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "kanun5307_gecici7_gercek_bosluk",
+      "module": "TrLaw.Corpus.TemporalAudit",
+      "file": "TrLaw/Corpus/TemporalAudit.lean",
+      "line": 88,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "geriye_yurur_uzatma_saglandi",
+      "module": "TrLaw.Corpus.TemporalAudit",
+      "file": "TrLaw/Corpus/TemporalAudit.lean",
+      "line": 94,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "lexifina_8998_flags_accounting_exact",
+      "module": "TrLaw.Corpus.TemporalAudit",
+      "file": "TrLaw/Corpus/TemporalAudit.lean",
+      "line": 185,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "lexifina_319_reviews_partition_exact",
+      "module": "TrLaw.Corpus.TemporalAudit",
+      "file": "TrLaw/Corpus/TemporalAudit.lean",
+      "line": 194,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "rebuttal_survival_under_ten_percent",
+      "module": "TrLaw.Corpus.TemporalAudit",
+      "file": "TrLaw/Corpus/TemporalAudit.lean",
+      "line": 199,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "dual_source_cross_audit_9_statutes_exact",
+      "module": "TrLaw.Corpus.TemporalAudit",
+      "file": "TrLaw/Corpus/TemporalAudit.lean",
+      "line": 204,
+      "origin": "original_trlaw"
+    },
+    {
+      "name": "temporal_yorumOzeti5_preserves_open_texture",
+      "module": "TrLaw.Corpus.TemporalAudit",
+      "file": "TrLaw/Corpus/TemporalAudit.lean",
+      "line": 213,
       "origin": "original_trlaw"
     },
     {
