@@ -8,6 +8,7 @@
 [![Scope: What Lean Proves](https://img.shields.io/badge/Scope-What_Lean_Proves-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
 [![Negative Controls: 30/30](https://img.shields.io/badge/Negative_Controls-30%2F30_Rejected-10b981.svg)](NegativeControls)
 [![Live Portal](https://img.shields.io/badge/GitHub_Pages-Interactive_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
+[![Origin Tech: Listed](https://img.shields.io/badge/Origin_Tech-Featured_Dev_Tool-f97316.svg)](https://origintech.live/products/lean-tr-law?o=489a746)
 [![Turkish README](https://img.shields.io/badge/Dil-Türkçe_README-C8933B.svg)](README_TR.md)
 
 `lean-tr-law` models Turkish statutory law as a **machine-checked formal type system, O(1) structural reference graph, universally quantified executable statutory calculators, and bounded four-valued open-texture logic** compiled directly by Core Lean 4 (`0 sorry`, `0` custom axioms, `0` `native_decide`, zero Mathlib).
@@ -20,6 +21,7 @@
 * Technology & Architecture: [https://pcworm.github.io/lean-tr-law/teknoloji.html](https://pcworm.github.io/lean-tr-law/teknoloji.html)
 * Plain-Language Guide: [https://pcworm.github.io/lean-tr-law/halk-dili.html](https://pcworm.github.io/lean-tr-law/halk-dili.html)
 * Technology Corpus & References: [https://pcworm.github.io/lean-tr-law/ecosystem.html](https://pcworm.github.io/lean-tr-law/ecosystem.html)
+* External Directory Listing: [Origin Tech (`origintech.live`)](https://origintech.live/products/lean-tr-law?o=489a746)
 * Turkish Documentation: [README_TR.md](README_TR.md)
 
 ---

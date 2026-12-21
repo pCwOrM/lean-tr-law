@@ -8,6 +8,7 @@
 [![Kapsam: Lean Neyi Kanıtlar](https://img.shields.io/badge/Kapsam-Lean_Neyi_Kanıtlar-0ea5e9.svg)](WHAT_LEAN_PROVES.md)
 [![Negatif Kontrol: 30/30](https://img.shields.io/badge/Negatif_Kontrol-30%2F30_Reddedildi-10b981.svg)](NegativeControls)
 [![Canlı Portal](https://img.shields.io/badge/GitHub_Pages-Etkileşimli_Portal-teal.svg)](https://pcworm.github.io/lean-tr-law/)
+[![Origin Tech: Listelendi](https://img.shields.io/badge/Origin_Tech-Öne_Çıkan_Araç-f97316.svg)](https://origintech.live/products/lean-tr-law?o=489a746)
 [![English README](https://img.shields.io/badge/Lang-English_README-C8933B.svg)](README.md)
 
 `lean-tr-law`, Türk mevzuatını istatistiksel LLM tahminlerine bırakmak yerine doğrudan **Core Lean 4 tip kuramı çekirdeği** (`0 sorry`, `0` özel aksiyom, `0` `native_decide`, sıfır Mathlib) tarafından derlenip kanıtlanan biçimsel bir mantık, O(1) yapı grafı, evrensel çalıştırılabilir kanun hesaplayıcıları ve sınırlı dört değerli açık doku mantığı olarak modeller.
@@ -20,6 +21,7 @@
 * Teknoloji ve Mimari: [https://pcworm.github.io/lean-tr-law/teknoloji.html](https://pcworm.github.io/lean-tr-law/teknoloji.html)
 * Halk Diliyle Anlatım: [https://pcworm.github.io/lean-tr-law/halk-dili.html](https://pcworm.github.io/lean-tr-law/halk-dili.html)
 * Teknoloji Külliyatı ve Kaynakça: [https://pcworm.github.io/lean-tr-law/ecosystem.html](https://pcworm.github.io/lean-tr-law/ecosystem.html)
+* Harici Geliştirici Dizini: [Origin Tech (`origintech.live`)](https://origintech.live/products/lean-tr-law?o=489a746)
 * İngilizce Dokümantasyon: [README.md](README.md)
 
 ---
