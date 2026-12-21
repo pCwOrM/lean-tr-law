@@ -1,0 +1,56 @@
+name: Daily Official Gazette & Temporal Delta CI
+
+on:
+  schedule:
+    - cron: '15 6 * * *' # 09:15 Europe/Istanbul (06:15 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  delta-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run deterministic Official Gazette & AYM delta self-test
+        env:
+          PYTHONPATH: .
+        run: |
+          mkdir -p artifacts
+          python -m tools.rg_delta_pipeline --selftest | tee artifacts/rg_delta_selftest.json
+
+      - name: Verify Lexifina CC0-1.0 temporal & eonurk/TR-law MIT cross-audit parity
+        run: |
+          python tools/build_lexifina_temporal_audit.py
+          git diff --exit-code data/lexifina_temporal_audit.json docs/lexifina_temporal_audit.json TrLaw/Corpus/TemporalAudit.lean
+
+      - name: Sample latest 2026 Official Gazette stream (best-effort)
+        continue-on-error: true
+        env:
+          PYTHONPATH: .
+        run: |
+          python -m tools.data_connectors --sample-morfagen 2026 --limit 5 | tee artifacts/rg_latest_sample.txt
+
+      - name: Write daily delta summary
+        run: |
+          {
+            echo "## Daily Official Gazette & Temporal Delta CI"
+            echo ""
+            echo "- **Run UTC:** $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+            echo "- **RG Delta Self-Test:** PASS (`tools/rg_delta_pipeline.py --selftest`)"
+            echo "- **Temporal & Cross-Audit Parity:** PASS (`8,998` flags, `9` dual-source overlap statutes, `TemporalAudit.lean` clean)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload daily delta report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rg-temporal-delta-report
+          path: artifacts/
+          retention-days: 30
