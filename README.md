@@ -44,7 +44,7 @@ Files: 41 | Total: 527 (452 original TR + 75 adapted CC0) | Axiom checks: 506 | 
 
 ---
 
-## Architecture (Turkish Civil-Law Core + Gunes Dili + WERR Stack)
+## Architecture (Turkish Civil-Law Core + Sun Language + WERR Stack)
 
 1. Universal Logic Core (`TrLaw/Logic/`): 13 zero-Mathlib modules adapted from `lexifina/lean-us-law` (`CC0-1.0`, `75` theorems), proving deontic consistency, 1D Helly interval compliance, three-grade interpretation, and finite-grid universal quantification.
 2. Original Turkish Civil-Law & Open-Texture Extensions (`TrLaw/Logic/` & `TrLaw/Struct/`):
@@ -54,7 +54,7 @@ Files: 41 | Total: 527 (452 original TR + 75 adapted CC0) | Axiom checks: 506 | 
    - `OpenTexture.lean`: Proof-carrying four-valued verdict (`saglandi` / `ihlal` / `belirsiz (.acikDoku | .eksikOlgu | .normBoslugu)` / `catisma`), finite reading-space evaluator (`yorumUzayiDegerlendir`), Shasta's Myhill-Nerode non-compositionality proof (`yorumUzayi_yalniz_hukumle_birlesmez`), and a constant-storage O(1) 6-bit commutative idempotent monoid (`YorumOzeti`) proved homomorphic over batch concatenation and equivalent to `yorumUzayiDegerlendir`.
    - `AlgebraicLaw.lean`: Kelsen strict partial order (`irrefl`, `asymm`, `trans`), exact `RatTR` equivalence and ordered algebra, formal Galois connection between obligations and compliant sets (`galois_baglantisi`), WERR `Z/9Z` principal-ideal closure (`zmod9_ideal_add_closed`, `zmod9_ideal_mul_closed`), and general 4-tier piecewise step monotonicity.
    - `Struct/Basic.lean`: Position-witnessed (`idx : Option Nat`) O(1) verification of Turkish `Madde` / `Fikra` / `Bent` cross-references.
-3. Hand-Written Statutory, Treaty-Body & Corpus-Audit Modules (`TrLaw/Acts/` & `TrLaw/Corpus/`, `371` Original TR Theorems Total with Core Extensions):
+3. Hand-Written Statutory, Treaty-Body & Corpus-Audit Modules (`TrLaw/Acts/` & `TrLaw/Corpus/`, `452` Original TR Theorems Total with Core Extensions):
    - `HumanRightsTreatyBody.lean`: Hand-written Lean 4 models of selected rules from UN HRC General Comments (`GC No. 29`, `GC No. 32`, `GC No. 34` absolute Art. 19(1) opinion), Individual Views (`OP-ICCPR Art. 5` + 180-day follow-up + Art. 46 vs Views bindingness distinction), Concluding Observations (`ICCPR Art. 40` follow-up grades `A`–`E`), and ECHR multi-article bridges (`Art. 35` Protocol No. 15 180d->120d tightening, `Arts. 8–11` isomorphism with `GC No. 34`, inter-regime *lis pendens* mutex, and `Art. 46` -> Turkish `CMK m.311/1-f` / `HMK m.375/1-i` 365-day retrial bridge).
    - `Anayasa1982.lean`: Core constitutional hierarchy (`m.11`, `m.90/5`, `m.104/17`, `m.153/3`) and live 270-day AYM annulment gap/repair proofs.
    - `AnayasaM90AIHS.lean`: AY m.90/5 human-rights treaty supremacy over domestic statutes, non-derogable core overlap (`AY m.15/2`, `ECHR m.15/2`, `ICCPR m.4/2`), AY m.148/3 30-day individual application evaluator, and a 16-cell parametric reading space.
@@ -70,25 +70,27 @@ Files: 41 | Total: 527 (452 original TR + 75 adapted CC0) | Axiom checks: 506 | 
    - `SurelerHMK6100.lean`: National holidays (Law No. 2429) and Civil Procedure (HMK 6100 m.93/102/104) business-day rollover and judicial recess 7-day extension proofs.
    - `TrLaw/Corpus/TreatyAudit.lean` (`tools/build_treaty_corpus.py`): Parses 6 official UN/CoE PDFs pinned by SHA-256 (`53/53` ICCPR, `14/14` OP-ICCPR, `59/59` ECHR EN/TR parity, GC 29/32/34), proves BOTH target existence (`refTargetExists`) and literal verbatim source-text containment (`refGroundedInSource`) for all `205/205` extracted cross-references (`20` ICCPR + `33` ECHR + `152` GC-to-ICCPR), proves source-text hygiene (`source_units_no_unts_chrome`, `source_units_no_un_doc_chrome`, `echr_units_no_spread_page_nums`), and logs 1966 UNTS scan OCR errata transparently in `data/treaty_corpus_audit.json`.
    - `TrLaw/Corpus/ResmiGazeteAudit.lean` (`tools/build_rg_corpus_audit.py`): Scans 5 years (`2022-2026`, `16,388` records) of `morfagen/ResmiGazete_Jsonl`, parsing `250` Laws (`146` standalone + `104` amendment) and `700` norm-review AYM decisions (`254` annulment pairs), verifying `14/14` standalone intra-law citations and `13` parser-extracted AYM collision candidates (explicitly marked for legal review against consolidated `mevzuat.gov.tr` texts).
+   - `TrLaw/Corpus/MevzuatAtifAudit.lean` (`tools/build_mevzuat_atif_audit.py`): Verifies the `eonurk/TR-law` (`MIT`) consolidated `mevzuat.gov.tr` citation graph (`5,144` acts, `59,783` citations, `1,174` broken-reference findings, `70` AYM annulments) against Kelsen hierarchy and 4-valued `OpenTexture`.
+   - `TrLaw/Corpus/TemporalAudit.lean` (`tools/build_lexifina_temporal_audit.py`): Proves day-indexed effective-window gap properties (`gercek_bosluk_gunu_var`, `kanun5307_gecici7_gercek_bosluk`) and exact `9`-statute cross-audit overlap with `eonurk/TR-law` over the SHA-256 pinned `lexifina/turkey-law` (`CC0-1.0`) temporal snapshot.
 4. Negative Controls, Differential Parity & Frontier System-2 Auto-Fallback Router:
-   - `NegativeControls/NC01..NC27`: 27 deliberately false legal claims rejected by the Lean 4 kernel (`27/27` verified in CI, including `NC26`-`NC27` rejecting fabricated treaty citations not present in source article text).
-   - `TrLaw/Eval.lean` + `tools/verify_golden.py`: Compiled `lake exe trlaw_eval` binary verified against Python on **371/371** golden test vectors.
+   - `NegativeControls/NC01..NC30`: 30 deliberately false legal claims rejected by the Lean 4 kernel (`30/30` verified in CI, including `NC26`-`NC27` rejecting fabricated treaty citations and `NC28`-`NC30` rejecting temporal-gap and axiom/reference violations).
+   - `TrLaw/Eval.lean` + `tools/verify_golden.py`: Compiled `lake exe trlaw_eval` binary verified against Python on **387/387** golden test vectors.
    - `tools/system2_router.py` & `docs/js/system2_router.js`: Grounded in Lean 4 System-1 (`docs/theorem_catalog.json`), running multi-model/multi-key Gemini + OpenRouter auto-fallback cascades with a guaranteed zero-key deterministic Lean 4 brief.
 
 ---
 
 ## Scope & Limitations
 
-- `TrLaw/Acts/` contains hand-written formal models of selected statutory and treaty-body provisions (pinned against `39` verbatim official SHA-256 excerpts in [data/source_anchors.json](data/source_anchors.json)), not an automated full-statute or full-treaty corpus audit.
+- `TrLaw/Acts/` contains hand-written formal models of selected statutory and treaty-body provisions (pinned against `42` verbatim official SHA-256 excerpts in [data/source_anchors.json](data/source_anchors.json)), not an automated full-statute or full-treaty corpus audit.
 - Open-textured judicial standards (good faith, just cause, constitutional proportionality, collision fault shares) remain explicitly marked as `.belirsiz .acikDoku` in `TrLaw/Logic/OpenTexture.lean` and are never treated as machine-decidable (`WHAT_LEAN_PROVES.md`).
-- All runtime checks (`27/27` kernel-rejected negative controls, `371/371` differential golden vectors, and `0` unverified LLM-only claims) are reported separately in [docs/verified_metrics.json](docs/verified_metrics.json).
+- All runtime checks (`30/30` kernel-rejected negative controls, `387/387` differential golden vectors, and `0` unverified LLM-only claims) are reported separately in [docs/verified_metrics.json](docs/verified_metrics.json).
 
 ---
 
 ## 3-Layer Open-Core Licensing & Team
 
 - Open Core & Pilot Legislation (this repo): `Apache-2.0` (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
-- Enterprise Runtime & Sector Compliance Packs: `ITouch Systems (BSL 1.1)` (Constant-Storage `O(1) / 24-Byte` WERR routing, full Gunes Dili engine, live Official Gazette / AYM early-warning API, Werracle compliance).
+- Enterprise Runtime & Sector Compliance Packs: `ITouch Systems (BSL 1.1)` (Constant-Storage `O(1) / 24-Byte` WERR routing, full Sun Language engine, live Official Gazette / AYM early-warning API, Werracle compliance).
 - Rights Holder & Single Affiliation: `ITouch Systems (Cukurova University Technopark)`
 - Contact: `ask@answerr.me`
 
@@ -115,3 +117,5 @@ We gratefully acknowledge the open-science communities and researchers whose dat
 - [eonurk/TR-law](https://github.com/eonurk/TR-law) (`MIT`, Copyright (c) 2026 E O Karakaslar, `@eonurkara`): Upstream consolidated `mevzuat.gov.tr` citation-graph dataset (`5,144` acts, `59,783` citations, `1,174` broken-reference findings, `70` AYM-annulled citations, `92` bill checks, commit `8c3f98f`), verified against our Kelsen hierarchy, AYM annulment, and 4-valued `OpenTexture` / `YorumOzeti5` kernel in `TrLaw/Corpus/MevzuatAtifAudit.lean`.
 - **Shasta ([`@promptitative`](https://x.com/promptitative/status/2131593408133112274), [batch-merge proof](https://x.com/promptitative/status/2131744352619855907), [PDF text-layer audit](https://x.com/promptitative/status/2131759765797920789), & [13-state / 5-bit OR compression](https://x.com/promptitative/status/2131774565479002223)):** Community code review identifying (a) singleton `BelirsizlikSebebi` erasure in `yorumUzayiDegerlendir` (`| [r] => eval r`), (b) non-compositionality of projected 4-valued verdicts under batch merging (`yorumUzayi_yalniz_hukumle_birlesmez` + `YorumOzeti`), (c) PDF text-layer chrome and 1966 UNTS scan OCR glyphs in `TreatyAudit.lean` (kernel hygiene proofs + `known_scanned_pdf_ocr_errata`), and (d) the exact 13-state Myhill-Nerode quotient (4 bits custom merge) and 5-bit bitwise-OR compression (`YorumOzeti5`, `MinimalOzet`, plus our matching lower bounds `minimal_state_count_lower_bound` for `n < 13` and `bitwise_or_width_lower_bound` for `w < 5`).
 - **Lukasz Szoszkiewicz ([`@lszoszk`](https://github.com/pCwOrM/lean-tr-law/issues/1), Adam Mickiewicz University):** Peer review in Issue #1 identifying UNTS Vol. 999 reservation leakage and Art. 4(2) parenthetical truncation in `TrLaw/Corpus/TreatyAudit.lean`, and recommending source-article text grounding (implemented in v0.4.1 with bi-directional kernel verification across ICCPR, ECHR, and UN HRC General Comments plus `NC26`-`NC27`).
+- **[lexifina/turkey-law](https://github.com/lexifina/turkey-law) (`CC0-1.0` + FSEK Art. 31, commit `9c398d4`):** Upstream Git-versioned Turkish statutory corpus (`1,013` in-force acts / `36,954` articles) and mechanical temporal audit findings (`8,998` flags, `319` reviewed, `28` rebuttal-surviving), powering `TrLaw/Corpus/TemporalAudit.lean` and the `Mutalai v0.3` full-corpus RAG index.
+- **Dan Hawkley ([`@thinkthoughts`](https://github.com/pCwOrM/lean-tr-law/pull/2)):** External PR #2 replacing line-by-line axiom scanning in `tools/lean_audit.py` with a strict multiline `#print axioms` parser reconciled against `TrLaw/Verify.lean` plus `18` adversarial tests (`tests/test_axiom_report_gate.py`).
