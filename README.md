@@ -14,7 +14,7 @@
 `lean-tr-law` models Turkish statutory law as a **machine-checked formal type system, O(1) structural reference graph, universally quantified executable statutory calculators, and bounded four-valued open-texture logic** compiled directly by Core Lean 4 (`0 sorry`, `0` custom axioms, `0` `native_decide`, zero Mathlib).
 
 * Official Legislative Sources (FSEK Art. 31): `mevzuat.gov.tr` and `resmigazete.gov.tr` (public domain legislative texts under Law No. 5846 Art. 31), pinned with **42/42 SHA-256 verbatim source anchors** in [data/source_anchors.json](data/source_anchors.json).
-* Legal RAG Companion Studio (`Mutalai v0.3`, **37,002** verified articles / 1,013 in-force acts): [https://mutalai.werr.io/](https://mutalai.werr.io/) ([`pCwOrM/mutalai`](https://github.com/pCwOrM/mutalai))
+* Legal RAG Companion Studio (`Mutalai v0.3`, **36,996** verified articles / 1,013 in-force acts): [https://mutalai.werr.io/](https://mutalai.werr.io/) ([`pCwOrM/mutalai`](https://github.com/pCwOrM/mutalai))
 * Epistemic Boundary & Reproducibility: [WHAT_LEAN_PROVES.md](WHAT_LEAN_PROVES.md) | [REPRODUCE.md](REPRODUCE.md)
 * Interactive Web Studio: [https://pcworm.github.io/lean-tr-law/](https://pcworm.github.io/lean-tr-law/)
 * User Guide: [https://pcworm.github.io/lean-tr-law/kilavuz.html](https://pcworm.github.io/lean-tr-law/kilavuz.html)
